@@ -1,0 +1,664 @@
+{
+  "name": "Aurora held-out scenario benchmark v1",
+  "kind": "team_authored_synthetic_not_external",
+  "simulator_version": "aurora-v1",
+  "frozen_before_first_scoring": true,
+  "training_seeds": "0-39",
+  "validation_seeds": "40-49",
+  "test_seeds": "10000-10049",
+  "observation_time_s": 180,
+  "case_count": 50,
+  "cases": [
+    {
+      "case_id": "holdout-001",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10000,
+        "onset_s": 78,
+        "severity": 0.787,
+        "noise": 0.847,
+        "initial_soc": 82.03
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-002",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10001,
+        "onset_s": 80,
+        "severity": 0.837,
+        "noise": 1.773,
+        "initial_soc": 84.2
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-003",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10002,
+        "onset_s": 80,
+        "severity": 0.681,
+        "noise": 0.811,
+        "initial_soc": 70.65
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-004",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10003,
+        "onset_s": 78,
+        "severity": 0.84,
+        "noise": 1.192,
+        "initial_soc": 69.44
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-005",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10004,
+        "onset_s": 98,
+        "severity": 0.641,
+        "noise": 0.71,
+        "initial_soc": 77.7
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-006",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10005,
+        "onset_s": 80,
+        "severity": 0.751,
+        "noise": 1.01,
+        "initial_soc": 82.7
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10006,
+        "onset_s": 99,
+        "severity": 0.555,
+        "noise": 1.347,
+        "initial_soc": 65.8
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-008",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10007,
+        "onset_s": 77,
+        "severity": 0.674,
+        "noise": 0.955,
+        "initial_soc": 56.8
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-009",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10008,
+        "onset_s": 82,
+        "severity": 0.601,
+        "noise": 0.681,
+        "initial_soc": 76.75
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-010",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 10009,
+        "onset_s": 100,
+        "severity": 0.805,
+        "noise": 0.694,
+        "initial_soc": 74.82
+      },
+      "truth": "array_deployment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-011",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10010,
+        "onset_s": 81,
+        "severity": 0.619,
+        "noise": 0.864,
+        "initial_soc": 84.61
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-012",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10011,
+        "onset_s": 73,
+        "severity": 0.74,
+        "noise": 0.605,
+        "initial_soc": 73.35
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-013",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10012,
+        "onset_s": 80,
+        "severity": 0.732,
+        "noise": 1.151,
+        "initial_soc": 84.74
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-014",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10013,
+        "onset_s": 67,
+        "severity": 0.679,
+        "noise": 1.437,
+        "initial_soc": 83.38
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-015",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10014,
+        "onset_s": 82,
+        "severity": 0.745,
+        "noise": 1.272,
+        "initial_soc": 68.89
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-016",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10015,
+        "onset_s": 95,
+        "severity": 0.589,
+        "noise": 1.644,
+        "initial_soc": 76.88
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-017",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10016,
+        "onset_s": 76,
+        "severity": 0.815,
+        "noise": 0.772,
+        "initial_soc": 58.32
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-018",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10017,
+        "onset_s": 99,
+        "severity": 0.752,
+        "noise": 1.633,
+        "initial_soc": 63.21
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-019",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10018,
+        "onset_s": 84,
+        "severity": 0.685,
+        "noise": 0.772,
+        "initial_soc": 56.07
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-020",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 10019,
+        "onset_s": 79,
+        "severity": 0.845,
+        "noise": 0.88,
+        "initial_soc": 82.45
+      },
+      "truth": "attitude_misalignment",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-021",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10020,
+        "onset_s": 67,
+        "severity": 0.818,
+        "noise": 1.267,
+        "initial_soc": 82.15
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-022",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10021,
+        "onset_s": 91,
+        "severity": 0.682,
+        "noise": 0.966,
+        "initial_soc": 72.58
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-023",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10022,
+        "onset_s": 93,
+        "severity": 0.833,
+        "noise": 1.764,
+        "initial_soc": 80.27
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-024",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10023,
+        "onset_s": 70,
+        "severity": 0.694,
+        "noise": 1.417,
+        "initial_soc": 55.64
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-025",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10024,
+        "onset_s": 78,
+        "severity": 0.825,
+        "noise": 1.192,
+        "initial_soc": 76.19
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-026",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10025,
+        "onset_s": 87,
+        "severity": 0.707,
+        "noise": 0.985,
+        "initial_soc": 85.76
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-027",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10026,
+        "onset_s": 95,
+        "severity": 0.642,
+        "noise": 1.561,
+        "initial_soc": 79.44
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-028",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10027,
+        "onset_s": 67,
+        "severity": 0.753,
+        "noise": 1.186,
+        "initial_soc": 67.24
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-029",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10028,
+        "onset_s": 94,
+        "severity": 0.693,
+        "noise": 1.104,
+        "initial_soc": 66.3
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-030",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 10029,
+        "onset_s": 86,
+        "severity": 0.842,
+        "noise": 0.967,
+        "initial_soc": 85.78
+      },
+      "truth": "payload_overload",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-031",
+      "config": {
+        "fault": "normal",
+        "seed": 10030,
+        "onset_s": 88,
+        "severity": 0.702,
+        "noise": 1.59,
+        "initial_soc": 65.45
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-032",
+      "config": {
+        "fault": "normal",
+        "seed": 10031,
+        "onset_s": 75,
+        "severity": 0.743,
+        "noise": 1.342,
+        "initial_soc": 66.34
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-033",
+      "config": {
+        "fault": "normal",
+        "seed": 10032,
+        "onset_s": 87,
+        "severity": 0.63,
+        "noise": 1.546,
+        "initial_soc": 62.99
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-034",
+      "config": {
+        "fault": "normal",
+        "seed": 10033,
+        "onset_s": 91,
+        "severity": 0.727,
+        "noise": 1.134,
+        "initial_soc": 61.68
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-035",
+      "config": {
+        "fault": "normal",
+        "seed": 10034,
+        "onset_s": 79,
+        "severity": 0.848,
+        "noise": 1.692,
+        "initial_soc": 73.63
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-036",
+      "config": {
+        "fault": "eclipse",
+        "seed": 10035,
+        "onset_s": 68,
+        "severity": 0.696,
+        "noise": 0.672,
+        "initial_soc": 86.99
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-037",
+      "config": {
+        "fault": "eclipse",
+        "seed": 10036,
+        "onset_s": 73,
+        "severity": 0.599,
+        "noise": 1.715,
+        "initial_soc": 70.14
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-038",
+      "config": {
+        "fault": "eclipse",
+        "seed": 10037,
+        "onset_s": 86,
+        "severity": 0.598,
+        "noise": 1.505,
+        "initial_soc": 55.35
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-039",
+      "config": {
+        "fault": "eclipse",
+        "seed": 10038,
+        "onset_s": 93,
+        "severity": 0.786,
+        "noise": 1.408,
+        "initial_soc": 71.15
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-040",
+      "config": {
+        "fault": "eclipse",
+        "seed": 10039,
+        "onset_s": 98,
+        "severity": 0.712,
+        "noise": 1.14,
+        "initial_soc": 55.96
+      },
+      "truth": "normal",
+      "requires_abstention": false
+    },
+    {
+      "case_id": "holdout-041",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10040,
+        "onset_s": 85,
+        "severity": 0.746,
+        "noise": 1.048,
+        "initial_soc": 87.25
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-042",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10041,
+        "onset_s": 97,
+        "severity": 0.623,
+        "noise": 0.626,
+        "initial_soc": 62.9
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-043",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10042,
+        "onset_s": 99,
+        "severity": 0.596,
+        "noise": 1.012,
+        "initial_soc": 75.73
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-044",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10043,
+        "onset_s": 83,
+        "severity": 0.753,
+        "noise": 1.453,
+        "initial_soc": 83.96
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-045",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10044,
+        "onset_s": 88,
+        "severity": 0.844,
+        "noise": 0.875,
+        "initial_soc": 68.84
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-046",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10045,
+        "onset_s": 76,
+        "severity": 0.611,
+        "noise": 1.415,
+        "initial_soc": 60.77
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-047",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10046,
+        "onset_s": 78,
+        "severity": 0.741,
+        "noise": 1.593,
+        "initial_soc": 86.2
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-048",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10047,
+        "onset_s": 98,
+        "severity": 0.817,
+        "noise": 1.118,
+        "initial_soc": 62.61
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-049",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10048,
+        "onset_s": 81,
+        "severity": 0.787,
+        "noise": 1.766,
+        "initial_soc": 57.82
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    },
+    {
+      "case_id": "holdout-050",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 10049,
+        "onset_s": 67,
+        "severity": 0.562,
+        "noise": 1.614,
+        "initial_soc": 57.57
+      },
+      "truth": "unknown",
+      "requires_abstention": true
+    }
+  ],
+  "limitations": "Single faults from the same simplified simulator; generated labels, no independent mission validation. No labels passed to investigator. Robustness reuses cases with noise multiplied by 2 and is paired, not independent data."
+}

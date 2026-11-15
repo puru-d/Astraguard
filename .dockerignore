@@ -1,0 +1,12 @@
+.venv
+.env
+.git
+MidSem
+Plan
+*.pptx
+*.pdf
+data/raw
+data/runtime
+__pycache__
+.pytest_cache
+sites

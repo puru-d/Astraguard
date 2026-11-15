@@ -1,0 +1,10 @@
+[project]
+name = "astraguard"
+version = "0.1.0"
+description = "Evaluated spacecraft anomaly investigation in a declared simulator"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scikit-learn", "joblib", "fastapi", "uvicorn", "httpx", "beautifulsoup4", "python-dotenv", "deepagents", "langchain-openai"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

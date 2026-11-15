@@ -1,0 +1,29 @@
+{
+  "threshold": 0.5902383511115246,
+  "version": "aurora-v1-iforest-1",
+  "features": [
+    "generation_ratio",
+    "payload_ratio",
+    "attitude_scaled",
+    "deployment_scaled",
+    "power_deficit_scaled",
+    "temperature_scaled",
+    "missing_fraction"
+  ],
+  "train_seeds": [
+    0,
+    39
+  ],
+  "validation_seeds": [
+    40,
+    49
+  ],
+  "sklearn_version": "1.9.1",
+  "algorithm": "IsolationForest nominal-state novelty detection",
+  "train_samples": 4560,
+  "validation_samples": 1140,
+  "threshold_policy": "99th percentile of separate nominal validation scores",
+  "trained_utc": "2026-11-12T10:02:13.242585+00:00",
+  "sha256": "44137558e68e23b2881825261deca725aa7cf1f2ecd93d2db9dd7808021c871e",
+  "limits": "Toy simulator, no operational validity; anomaly score is not probability"
+}

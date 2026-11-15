@@ -1,0 +1,150 @@
+{
+  "dataset": "NASA SMAP/MSL Telemanom, six-channel preselected pilot subset",
+  "original": "https://github.com/khundman/telemanom",
+  "protocol": "Per-channel first signal column only. First 70% train fits model/scaler; last 30% train sets 99th percentile threshold. Official test used only for scoring. Features causal. No point adjustment. Labels inclusive. Event recall requires >=1 flagged sample in true interval; delay conditional on detected events. This is not the full published benchmark or mission-wide performance.",
+  "python": "3.13.5",
+  "sklearn": "1.9.1",
+  "results": [
+    {
+      "channel": "P-1",
+      "spacecraft": "SMAP",
+      "train_points": 2872,
+      "test_points": 8505,
+      "labelled_anomaly_points": 751,
+      "isolation_forest": {
+        "precision": 0.05405405405405406,
+        "recall": 0.007989347536617843,
+        "f1": 0.013921113689095127
+      },
+      "robust_threshold": {
+        "precision": 0.027522935779816515,
+        "recall": 0.0039946737683089215,
+        "f1": 0.0069767441860465115
+      },
+      "average_precision": 0.11005292159491809,
+      "event_recall": 1.0,
+      "delays_samples_detected_events": [
+        41,
+        211,
+        15
+      ],
+      "threshold": 0.624142438795593
+    },
+    {
+      "channel": "P-4",
+      "spacecraft": "SMAP",
+      "train_points": 2609,
+      "test_points": 7783,
+      "labelled_anomaly_points": 443,
+      "isolation_forest": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "robust_threshold": {
+        "precision": 1.0,
+        "recall": 0.033860045146726865,
+        "f1": 0.06550218340611354
+      },
+      "average_precision": 0.0569189258640627,
+      "event_recall": 0.0,
+      "delays_samples_detected_events": [],
+      "threshold": 0.5000000000000007
+    },
+    {
+      "channel": "T-1",
+      "spacecraft": "SMAP",
+      "train_points": 2875,
+      "test_points": 8612,
+      "labelled_anomaly_points": 1536,
+      "isolation_forest": {
+        "precision": 0.22857142857142856,
+        "recall": 0.010416666666666666,
+        "f1": 0.019925280199252802
+      },
+      "robust_threshold": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "average_precision": 0.1566880243971347,
+      "event_recall": 1.0,
+      "delays_samples_detected_events": [
+        9,
+        9
+      ],
+      "threshold": 0.6388699939547697
+    },
+    {
+      "channel": "T-4",
+      "spacecraft": "MSL",
+      "train_points": 2272,
+      "test_points": 2217,
+      "labelled_anomaly_points": 69,
+      "isolation_forest": {
+        "precision": 0.05555555555555555,
+        "recall": 0.014492753623188406,
+        "f1": 0.022988505747126436
+      },
+      "robust_threshold": {
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "f1": 0.1095890410958904
+      },
+      "average_precision": 0.04542773002334381,
+      "event_recall": 1.0,
+      "delays_samples_detected_events": [
+        40
+      ],
+      "threshold": 0.690510617628589
+    },
+    {
+      "channel": "M-1",
+      "spacecraft": "MSL",
+      "train_points": 2209,
+      "test_points": 2277,
+      "labelled_anomaly_points": 1141,
+      "isolation_forest": {
+        "precision": 0.09090909090909091,
+        "recall": 0.0008764241893076249,
+        "f1": 0.001736111111111111
+      },
+      "robust_threshold": {
+        "precision": 0.0703125,
+        "recall": 0.02366345311130587,
+        "f1": 0.03540983606557377
+      },
+      "average_precision": 0.33171414034541136,
+      "event_recall": 1.0,
+      "delays_samples_detected_events": [
+        0
+      ],
+      "threshold": 0.7224463264167228
+    },
+    {
+      "channel": "P-10",
+      "spacecraft": "MSL",
+      "train_points": 4308,
+      "test_points": 6100,
+      "labelled_anomaly_points": 131,
+      "isolation_forest": {
+        "precision": 0.07669616519174041,
+        "recall": 0.7938931297709924,
+        "f1": 0.1398789509078682
+      },
+      "robust_threshold": {
+        "precision": 0.06989247311827956,
+        "recall": 0.7938931297709924,
+        "f1": 0.12847436689314393
+      },
+      "average_precision": 0.13211808511529313,
+      "event_recall": 1.0,
+      "delays_samples_detected_events": [
+        27
+      ],
+      "threshold": 0.6254296723973493
+    }
+  ],
+  "macro_iforest_f1": 0.03307499360907561,
+  "macro_threshold_f1": 0.05765869527446136
+}

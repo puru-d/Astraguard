@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+    "path": "knowledge/references/nasa-power.html",
+    "bytes": 477187,
+    "sha256": "3af5f0805590718f72bd6c7391f8566497361127cf2eeb95ec211ba6412c6786",
+    "retrieved_utc": "2026-11-12T09:59:23.972125+00:00"
+  },
+  {
+    "url": "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/",
+    "path": "knowledge/references/nasa-attitude.html",
+    "bytes": 516112,
+    "sha256": "94b1969c0df9851287731811ab83741b008fa16d872595926dd308408ef57a1f",
+    "retrieved_utc": "2026-11-12T09:59:25.721408+00:00"
+  }
+]
