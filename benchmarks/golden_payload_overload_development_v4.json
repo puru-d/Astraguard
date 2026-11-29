@@ -1,0 +1,4689 @@
+{
+  "name": "Payload overload",
+  "version": "all-v4",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": "golden_all_development_v4.json",
+  "parent_manifest_sha256": "711a2a2843b2cdecb71f28b7c61e499ad132589e649120310245ad0921d844ab",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic development cases; no independent human label review or confirmation claim.",
+    "Focused sets and stages reuse combined cases; do not count them as independent cases.",
+    "Inherited seed 42 overlaps detector validation; new seeds are disjoint from existing manifests."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-load-003",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 20002,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic excess demand with otherwise nominal deployment and pointing.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Confirm negative power balance and that shedding nonessential demand stabilizes it."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-02",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70021,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-03",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70022,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-04",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70023,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-05",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70024,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-06",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70025,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-07",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70026,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-08",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70027,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-09",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70028,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-10",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70029,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-001",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240126,
+        "severity": 0.6983,
+        "noise": 0.374,
+        "onset_s": 73,
+        "initial_soc": 63.398,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-002",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240127,
+        "severity": 0.6964,
+        "noise": 0.511,
+        "onset_s": 85,
+        "initial_soc": 66.282,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-003",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240128,
+        "severity": 0.4584,
+        "noise": 0.697,
+        "onset_s": 69,
+        "initial_soc": 76.098,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-004",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240129,
+        "severity": 0.6637,
+        "noise": 0.355,
+        "onset_s": 87,
+        "initial_soc": 80.816,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-005",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240130,
+        "severity": 0.6334,
+        "noise": 0.705,
+        "onset_s": 98,
+        "initial_soc": 64.352,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-006",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240131,
+        "severity": 0.579,
+        "noise": 0.769,
+        "onset_s": 71,
+        "initial_soc": 63.506,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-007",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240132,
+        "severity": 0.7194,
+        "noise": 0.812,
+        "onset_s": 90,
+        "initial_soc": 55.178,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-008",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240133,
+        "severity": 0.5331,
+        "noise": 0.423,
+        "onset_s": 79,
+        "initial_soc": 69.87,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-009",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240134,
+        "severity": 0.6832,
+        "noise": 0.929,
+        "onset_s": 88,
+        "initial_soc": 68.819,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-010",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240135,
+        "severity": 0.6397,
+        "noise": 0.347,
+        "onset_s": 99,
+        "initial_soc": 72.605,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-011",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240136,
+        "severity": 0.4459,
+        "noise": 0.317,
+        "onset_s": 96,
+        "initial_soc": 64.972,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-012",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240137,
+        "severity": 0.6142,
+        "noise": 0.946,
+        "onset_s": 68,
+        "initial_soc": 86.413,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-013",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240138,
+        "severity": 0.5314,
+        "noise": 1.033,
+        "onset_s": 102,
+        "initial_soc": 79.055,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-014",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240139,
+        "severity": 0.4779,
+        "noise": 1.139,
+        "onset_s": 109,
+        "initial_soc": 51.774,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-015",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240140,
+        "severity": 0.4345,
+        "noise": 0.854,
+        "onset_s": 100,
+        "initial_soc": 59.112,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-016",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240141,
+        "severity": 0.5918,
+        "noise": 0.643,
+        "onset_s": 69,
+        "initial_soc": 58.7,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-017",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240142,
+        "severity": 0.6355,
+        "noise": 0.452,
+        "onset_s": 103,
+        "initial_soc": 52.573,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-018",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240143,
+        "severity": 0.6514,
+        "noise": 1.124,
+        "onset_s": 93,
+        "initial_soc": 69.318,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-019",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240144,
+        "severity": 0.5887,
+        "noise": 0.673,
+        "onset_s": 71,
+        "initial_soc": 68.945,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-020",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240145,
+        "severity": 0.6129,
+        "noise": 0.848,
+        "onset_s": 67,
+        "initial_soc": 54.375,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-021",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240146,
+        "severity": 0.431,
+        "noise": 1.004,
+        "onset_s": 110,
+        "initial_soc": 79.595,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-022",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240147,
+        "severity": 0.5321,
+        "noise": 0.374,
+        "onset_s": 88,
+        "initial_soc": 52.695,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-023",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240148,
+        "severity": 0.4897,
+        "noise": 0.661,
+        "onset_s": 78,
+        "initial_soc": 74.709,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-024",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240149,
+        "severity": 0.5037,
+        "noise": 0.689,
+        "onset_s": 80,
+        "initial_soc": 75.071,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-025",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240150,
+        "severity": 0.5422,
+        "noise": 0.4,
+        "onset_s": 66,
+        "initial_soc": 60.681,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-026",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240151,
+        "severity": 0.6825,
+        "noise": 1.133,
+        "onset_s": 69,
+        "initial_soc": 57.831,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-027",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240152,
+        "severity": 0.5028,
+        "noise": 0.487,
+        "onset_s": 65,
+        "initial_soc": 56.238,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-028",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240153,
+        "severity": 0.6932,
+        "noise": 1.024,
+        "onset_s": 89,
+        "initial_soc": 76.759,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-029",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240154,
+        "severity": 0.4634,
+        "noise": 0.529,
+        "onset_s": 100,
+        "initial_soc": 58.044,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-030",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240155,
+        "severity": 0.5133,
+        "noise": 0.443,
+        "onset_s": 100,
+        "initial_soc": 74.992,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-031",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240156,
+        "severity": 0.3105,
+        "noise": 0.22,
+        "onset_s": 109,
+        "initial_soc": 26.258,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-032",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240157,
+        "severity": 0.3012,
+        "noise": 0.234,
+        "onset_s": 96,
+        "initial_soc": 26.511,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-033",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240158,
+        "severity": 0.3361,
+        "noise": 0.097,
+        "onset_s": 87,
+        "initial_soc": 26.608,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-034",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240159,
+        "severity": 0.2936,
+        "noise": 0.109,
+        "onset_s": 104,
+        "initial_soc": 25.778,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-035",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240160,
+        "severity": 0.2592,
+        "noise": 0.242,
+        "onset_s": 85,
+        "initial_soc": 26.398,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-036",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240161,
+        "severity": 0.2354,
+        "noise": 0.132,
+        "onset_s": 70,
+        "initial_soc": 25.98,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-037",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240162,
+        "severity": 0.2895,
+        "noise": 0.18,
+        "onset_s": 93,
+        "initial_soc": 27.112,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-038",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240163,
+        "severity": 0.2146,
+        "noise": 0.249,
+        "onset_s": 84,
+        "initial_soc": 26.706,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-039",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240164,
+        "severity": 0.3016,
+        "noise": 0.196,
+        "onset_s": 87,
+        "initial_soc": 27.481,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-040",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240165,
+        "severity": 0.3138,
+        "noise": 0.227,
+        "onset_s": 96,
+        "initial_soc": 26.217,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-041",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240166,
+        "severity": 0.9254,
+        "noise": 2.017,
+        "onset_s": 86,
+        "initial_soc": 39.701,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-042",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240167,
+        "severity": 0.8064,
+        "noise": 2.027,
+        "onset_s": 70,
+        "initial_soc": 36.596,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-043",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240168,
+        "severity": 0.8332,
+        "noise": 1.84,
+        "onset_s": 83,
+        "initial_soc": 37.008,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-044",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240169,
+        "severity": 0.8235,
+        "noise": 2.007,
+        "onset_s": 88,
+        "initial_soc": 40.012,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-045",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240170,
+        "severity": 0.886,
+        "noise": 1.958,
+        "onset_s": 70,
+        "initial_soc": 44.901,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-046",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240171,
+        "severity": 0.9189,
+        "noise": 1.766,
+        "onset_s": 69,
+        "initial_soc": 42.802,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-047",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240172,
+        "severity": 0.8408,
+        "noise": 1.79,
+        "onset_s": 86,
+        "initial_soc": 42.653,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-048",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240173,
+        "severity": 0.851,
+        "noise": 1.791,
+        "onset_s": 67,
+        "initial_soc": 43.053,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-049",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240174,
+        "severity": 0.8685,
+        "noise": 1.884,
+        "onset_s": 67,
+        "initial_soc": 41.171,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-rules_only-050",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240175,
+        "severity": 0.8817,
+        "noise": 1.695,
+        "onset_s": 79,
+        "initial_soc": 36.633,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-001",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240176,
+        "severity": 0.6967,
+        "noise": 0.934,
+        "onset_s": 72,
+        "initial_soc": 69.472,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-002",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240177,
+        "severity": 0.5561,
+        "noise": 1.094,
+        "onset_s": 95,
+        "initial_soc": 68.698,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-003",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240178,
+        "severity": 0.6368,
+        "noise": 1.023,
+        "onset_s": 108,
+        "initial_soc": 77.367,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-004",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240179,
+        "severity": 0.5489,
+        "noise": 0.791,
+        "onset_s": 94,
+        "initial_soc": 79.165,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-005",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240180,
+        "severity": 0.5329,
+        "noise": 0.798,
+        "onset_s": 102,
+        "initial_soc": 54.77,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-006",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240181,
+        "severity": 0.6351,
+        "noise": 0.6,
+        "onset_s": 91,
+        "initial_soc": 52.026,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-007",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240182,
+        "severity": 0.6279,
+        "noise": 0.691,
+        "onset_s": 104,
+        "initial_soc": 83.897,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-008",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240183,
+        "severity": 0.291,
+        "noise": 0.091,
+        "onset_s": 104,
+        "initial_soc": 26.236,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-009",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240184,
+        "severity": 0.2912,
+        "noise": 0.052,
+        "onset_s": 68,
+        "initial_soc": 27.714,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-010",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240185,
+        "severity": 0.2551,
+        "noise": 0.096,
+        "onset_s": 79,
+        "initial_soc": 25.61,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-011",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240186,
+        "severity": 0.869,
+        "noise": 1.752,
+        "onset_s": 74,
+        "initial_soc": 37.904,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-012",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240187,
+        "severity": 0.9457,
+        "noise": 1.635,
+        "onset_s": 90,
+        "initial_soc": 37.533,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-013",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240188,
+        "severity": 0.9254,
+        "noise": 2.06,
+        "onset_s": 104,
+        "initial_soc": 43.203,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import json
 import os
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -7,8 +8,17 @@ from .config import ROOT
 from .schemas import CreateIncident, InvestigateRequest, DecisionRequest
 from .service import IncidentService, Conflict
 from .knowledge import corpus
+from .golden_dashboard import GoldenDashboard, EvaluationRequest
 
-app = FastAPI(title="AstraGuard AI", version="0.1.0", description="Synthetic mission operations and separate real telemetry benchmark")
+golden = GoldenDashboard()
+
+@asynccontextmanager
+async def lifespan(app):
+    golden.startup()
+    yield
+    golden.shutdown()
+
+app = FastAPI(title="AstraGuard AI", version="0.1.0", description="Synthetic mission operations and separate real telemetry benchmark", lifespan=lifespan)
 service = IncidentService()
 
 @app.exception_handler(KeyError)
@@ -34,10 +44,59 @@ def results():
     result = {}
     for name in ("real_telemetry_results", "synthetic_results", "comparison_results", "repeatability_results"):
         path = ROOT / "reports" / (name + ".json")
-        result[name] = json.loads(path.read_text()) if path.exists() else None
+        try:
+            result[name] = json.loads(path.read_text()) if path.exists() else None
+        except (ValueError, OSError):
+            result[name] = None
+        if result[name] is not None and not isinstance(result[name], dict):
+            result[name] = None
         if name == "repeatability_results" and result[name]:
             result[name].pop("trials", None)
     return result
+
+def golden_error(error):
+    if isinstance(error, (FileNotFoundError, KeyError)):
+        raise HTTPException(status_code=404, detail="Golden case or report not found") from error
+    if isinstance(error, ValueError):
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    raise HTTPException(status_code=503, detail="Golden evaluation unavailable; check local model and manifest configuration") from error
+
+@app.get("/api/golden/cases")
+def golden_cases(manifest: str | None = None):
+    try:
+        return golden.catalog(manifest)
+    except (ValueError, OSError, RuntimeError) as error:
+        golden_error(error)
+
+@app.get("/api/golden/reports")
+def golden_reports(manifest: str | None = None):
+    try:
+        return golden.reports(manifest)
+    except (ValueError, OSError, RuntimeError) as error:
+        golden_error(error)
+
+@app.get("/api/golden/reports/{filename}")
+def golden_report(filename: str):
+    try:
+        return golden.read_report(filename)
+    except (ValueError, OSError, KeyError) as error:
+        golden_error(error)
+
+@app.post("/api/golden/evaluations", status_code=202)
+def golden_evaluate(request: EvaluationRequest):
+    try:
+        return golden.start(request)
+    except Conflict:
+        raise
+    except (ValueError, OSError, KeyError, RuntimeError) as error:
+        golden_error(error)
+
+@app.get("/api/golden/evaluations/{evaluation_id}")
+def golden_evaluation(evaluation_id: str):
+    try:
+        return golden.evaluation(evaluation_id)
+    except (ValueError, OSError, KeyError) as error:
+        golden_error(error)
 
 @app.get("/api/incidents")
 def list_incidents():

@@ -1,0 +1,791 @@
+{
+  "name": "Aurora battery degradation confirmation candidate set",
+  "version": "battery-v1",
+  "simulator_version": "aurora-v1",
+  "partition": "confirmation_candidate",
+  "status": "draft",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic simulation assumptions; no operational battery validation.",
+    "Draft labels require independent review; hidden capacity is never investigator input.",
+    "No commands or recovery claim. Existing detector is unchanged.",
+    "Confirmation candidates must not be evaluated before review and freeze.",
+    "Window evidence validates reference conditions, not every natural-language assertion."
+  ],
+  "cases": [
+    {
+      "case_id": "battery-confirmation_candidate-001",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60000,
+        "severity": 0.7,
+        "noise": 0.8,
+        "onset_s": 105,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": 750.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-002",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60001,
+        "severity": 0.7,
+        "noise": 1.4,
+        "onset_s": 105,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": 750.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-003",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60002,
+        "severity": 0.7,
+        "noise": 0.8,
+        "onset_s": 105,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": 450.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-004",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60003,
+        "severity": 0.7,
+        "noise": 1.4,
+        "onset_s": 105,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": 450.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-005",
+      "config": {
+        "fault": "eclipse",
+        "seed": 60004,
+        "severity": 0.7,
+        "noise": 0.8,
+        "onset_s": 105,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_eclipse synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 0.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "lt",
+            "value": 1.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-006",
+      "config": {
+        "fault": "eclipse",
+        "seed": 60005,
+        "severity": 0.7,
+        "noise": 1.4,
+        "onset_s": 105,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_eclipse synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 0.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "lt",
+            "value": 1.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-007",
+      "config": {
+        "fault": "normal",
+        "seed": 60006,
+        "severity": 0.7,
+        "noise": 0.8,
+        "onset_s": 105,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_sunlight synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-008",
+      "config": {
+        "fault": "normal",
+        "seed": 60007,
+        "severity": 0.7,
+        "noise": 1.4,
+        "onset_s": 105,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_sunlight synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-009",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60008,
+        "severity": 0.7,
+        "noise": 0.8,
+        "onset_s": 105,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": 750.0,
+        "missing": [
+          "battery_soc_pct"
+        ]
+      },
+      "provenance": "Team-authored missing synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 0.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-010",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60009,
+        "severity": 0.7,
+        "noise": 1.4,
+        "onset_s": 105,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": 750.0,
+        "missing": [
+          "solar_input_w"
+        ]
+      },
+      "provenance": "Team-authored missing synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 0.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-011",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60010,
+        "severity": 0.7,
+        "noise": 0.8,
+        "onset_s": 105,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": 450.0,
+        "missing": [
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Team-authored missing synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 0.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    },
+    {
+      "case_id": "battery-confirmation_candidate-012",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 60011,
+        "severity": 0.7,
+        "noise": 1.4,
+        "onset_s": 105,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": 450.0,
+        "missing": [
+          "battery_soc_pct",
+          "solar_input_w"
+        ]
+      },
+      "provenance": "Team-authored missing synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 0.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      }
+    }
+  ]
+}

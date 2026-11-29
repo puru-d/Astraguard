@@ -1,0 +1,540 @@
+{
+  "evaluation_id": "4c0280d1d8ef4fb18e6ad2c130bdcfc0",
+  "origin": "dashboard",
+  "scope": "single_case",
+  "manifest": "golden_normal_eclipse_development_v2.json",
+  "manifest_sha256": "719df3a6e98b824bff1b79901708dc28847528a8338828d608a18b648ec850fc",
+  "manifest_version": "original-v2",
+  "partition": "development",
+  "dataset_status": "ready",
+  "label_status": "draft",
+  "mode": "rules",
+  "model": null,
+  "created_utc": "2026-11-28T15:44:58.360835+00:00",
+  "run_status": "complete",
+  "planned_trials": 1,
+  "case_id": "golden-normal-004",
+  "repeats": 1,
+  "source_sha256": {
+    "astraguard/__init__.py": "780967eea4f3f27d0fad2a739b4adf29c616b778f84677d3bd2f54893276e396",
+    "astraguard/api.py": "93a34cc8d65222bf663257a7335432a3638048ee185778cf3e2797c17dbb9f75",
+    "astraguard/battery.py": "ee5dc0d73f1b4ff963d7306f327a685cc6a528257f1da8cfee9550be2d043ec0",
+    "astraguard/config.py": "17325fa6c76786eea8d74cfe866645b5c34a99b60ded69f6cb04665039325456",
+    "astraguard/detection.py": "154720254375b1d3617885e83104b9717547a9fbf6ef314c7d5ef77d0ddaafc1",
+    "astraguard/golden.py": "adb7044ad849f5f9f79d11a08f4dbf01c5b46e71f51bd86cb732f34da01dc126",
+    "astraguard/golden_catalog.py": "46709f73c93807f0cfea50b2f22c0998ea88775f47862df6a84906f09b6e12e7",
+    "astraguard/golden_dashboard.py": "9e8c4220d2324ae93c6e96e8b22d1f82a169639a6cdea52d323bbe1dddab0c34",
+    "astraguard/investigation.py": "5d8825cdaa61bbe03a767b5e3acee1bc7a4f95b3cb7de0384870596e3631eb75",
+    "astraguard/knowledge.py": "c021c5b4a4a040f83bd35a0c20088191c0e2eb3f6e01eec2a0c3834263bfff38",
+    "astraguard/safety.py": "990a96d55b7bc788a042ce6daf72ed7ab8849d2e3e81d22fbcf8ff9ee83d1e39",
+    "astraguard/schemas.py": "457128776b57b23df4e0c71d7e12eaa2d16f6499d7facbb54354dff079421867",
+    "astraguard/service.py": "33b89e59fed1906fa391c75351fab8ad18a20c2ebb6480808faf2f1b4297ddac",
+    "astraguard/simulator.py": "6ef824331da51cdcebc0fac1790cf1a02a4ef88db6138696373babf029c1e0c9",
+    "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+    "scripts/evaluate_golden.py": "70d381ff1493fd92b3a2a0b7051355f73ff1ee4c48d30792753959f65f10a1da",
+    "models/aurora_detector.joblib": "74bf8685232743e53e9b0fd92f2139ecf0cfa7d91acc940878c8fc8486034773",
+    "knowledge/procedures.json": "0719f3e55c547da713464af9830b39e2b0109b36a669ae93c333c8481551fe89"
+  },
+  "limitations": [
+    "Ready means automated reference validation passed, not independent human review or model success.",
+    "Seven historical examples plus 63 new development configurations; neither held-out nor confirmation evidence.",
+    "The inherited seed 42 example overlaps detector validation; new seeds are disjoint from historical ranges.",
+    "Focused selections reuse these same cases; their trials must not be added as independent observations.",
+    "All thresholds, procedure limits and recovery semantics are simulator assumptions.",
+    "Human review of labels and natural-language evidence remains pending."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-normal-004",
+      "scenario_class": "normal_sunlight",
+      "repeat": 0,
+      "review_status": "draft",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "before": {
+        "time_s": 180,
+        "solar_input_w": 1213.9383,
+        "battery_soc_pct": 79.1948,
+        "battery_voltage_v": 28.2227,
+        "battery_current_a": -12.4519,
+        "sun_angle_deg": 1.5911,
+        "attitude_error_deg": 0,
+        "solar_array_position_pct": 99.879,
+        "payload_power_w": 561.8907,
+        "bus_temperature_c": 22.9533,
+        "illumination": "sunlight",
+        "sensor_validity": {
+          "solar_input_w": true,
+          "battery_soc_pct": true,
+          "battery_voltage_v": true,
+          "battery_current_a": true,
+          "sun_angle_deg": true,
+          "attitude_error_deg": true,
+          "solar_array_position_pct": true,
+          "payload_power_w": true,
+          "bus_temperature_c": true
+        }
+      },
+      "battery_discharge": {
+        "window_s": 60,
+        "nominal_capacity_wh": 1500,
+        "ratio_threshold": 1.5,
+        "valid_window": true,
+        "discharging": false,
+        "soc_drop_pct": null,
+        "expected_soc_drop_pct": null,
+        "discharge_ratio": null,
+        "status": "not_discharging"
+      },
+      "evidence_checks": [
+        {
+          "scope": "latest",
+          "sensor": "illumination",
+          "operator": "eq",
+          "value": "sunlight",
+          "rationale": "Normal sunlight context.",
+          "actual": "sunlight",
+          "passed": true
+        },
+        {
+          "scope": "latest",
+          "sensor": "solar_input_w",
+          "operator": "gt",
+          "value": 1000.0,
+          "rationale": "Generation supports nominal demand.",
+          "actual": 1213.9383,
+          "passed": true
+        },
+        {
+          "scope": "latest",
+          "sensor": "payload_power_w",
+          "operator": "lt",
+          "value": 850.0,
+          "rationale": "No overload.",
+          "actual": 561.8907,
+          "passed": true
+        }
+      ],
+      "semantic_evidence_review": "pending_human_review",
+      "error_type": null,
+      "executed": false,
+      "recovery": null,
+      "simulated_operator_approval": false,
+      "investigation_success": false,
+      "task_success": false,
+      "event": {
+        "detector_version": "aurora-v1-iforest-1",
+        "status": "nominal",
+        "anomaly_score": 0.42038,
+        "threshold": 0.5902383511115246,
+        "score_is_probability": false,
+        "recent_anomalous_fraction": 0.0,
+        "evidence": []
+      },
+      "investigation": {
+        "mode": "rules",
+        "model": null,
+        "plan": {
+          "diagnosis": "normal",
+          "summary": "The available evidence is consistent with normal operation; monitor without a recovery command.",
+          "hypotheses": [
+            {
+              "cause": "normal",
+              "supporting_evidence": [
+                "Illumination: sunlight; solar generation: 1213.9383 W"
+              ],
+              "contradicting_evidence": []
+            }
+          ],
+          "procedure_ids": [
+            "PROC-BAT-002",
+            "PROC-ORB-001",
+            "PROC-VERIFY-001"
+          ],
+          "actions": [],
+          "escalation_required": false,
+          "missing_evidence": []
+        },
+        "validation": {
+          "valid": true,
+          "violations": [],
+          "policy_version": "aurora-policy-v1",
+          "approval_required": false
+        },
+        "preview": null,
+        "trace": [
+          {
+            "tool": "get_current_telemetry",
+            "arguments": {},
+            "result": {
+              "time_s": 180,
+              "solar_input_w": 1213.9383,
+              "battery_soc_pct": 79.1948,
+              "battery_voltage_v": 28.2227,
+              "battery_current_a": -12.4519,
+              "sun_angle_deg": 1.5911,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 99.879,
+              "payload_power_w": 561.8907,
+              "bus_temperature_c": 22.9533,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            "latency_ms": 0.01
+          },
+          {
+            "tool": "get_telemetry_trends",
+            "arguments": {
+              "window_s": 120
+            },
+            "result": {
+              "window_s": 120,
+              "channels": {
+                "solar_input_w": {
+                  "first": 1212.1455,
+                  "last": 1213.9383,
+                  "min": 1191.3586,
+                  "max": 1235.8017,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "battery_soc_pct": {
+                  "first": 78.3948,
+                  "last": 79.1948,
+                  "min": 78.3632,
+                  "max": 79.1948,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "sun_angle_deg": {
+                  "first": 2.9256,
+                  "last": 1.5911,
+                  "min": 1.3818,
+                  "max": 2.9466,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "attitude_error_deg": {
+                  "first": 0.55,
+                  "last": 0,
+                  "min": 0,
+                  "max": 0.723,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "solar_array_position_pct": {
+                  "first": 100.0685,
+                  "last": 99.879,
+                  "min": 99.6791,
+                  "max": 100.3639,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "payload_power_w": {
+                  "first": 556.6781,
+                  "last": 561.8907,
+                  "min": 526.4851,
+                  "max": 574.0654,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                }
+              },
+              "battery_discharge": {
+                "window_s": 60,
+                "nominal_capacity_wh": 1500,
+                "ratio_threshold": 1.5,
+                "valid_window": true,
+                "discharging": false,
+                "soc_drop_pct": null,
+                "expected_soc_drop_pct": null,
+                "discharge_ratio": null,
+                "status": "not_discharging"
+              }
+            },
+            "latency_ms": 1.42
+          },
+          {
+            "tool": "search_procedures",
+            "arguments": {
+              "query": "Normal mission monitoring eclipse verification"
+            },
+            "result": [
+              {
+                "procedure_id": "PROC-ORB-001",
+                "revision": "1",
+                "title": "Normal eclipse verification",
+                "section": "trigger",
+                "text": "Reported eclipse and reduced solar power",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.42101
+              },
+              {
+                "procedure_id": "PROC-ORB-001",
+                "revision": "1",
+                "title": "Normal eclipse verification",
+                "section": "diagnostic_checks",
+                "text": "Confirm eclipse context and battery state. In an expected eclipse, low generation alone is nominal; monitor SOC and reassess after sunlight returns.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.26163
+              },
+              {
+                "procedure_id": "PROC-ORB-001",
+                "revision": "1",
+                "title": "Normal eclipse verification",
+                "section": "constraints",
+                "text": "Escalate if SOC below 25 percent or eclipse duration exceeds the declared scenario duration. Never command sun pointing merely to compensate for absence of illumination.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.22414
+              },
+              {
+                "procedure_id": "PROC-BAT-002",
+                "revision": "1",
+                "title": "Battery degradation evidence and escalation",
+                "section": "constraints",
+                "text": "Always escalate battery_degradation without commands. No payload reduction, pointing command, repair or recovery claim is permitted. Healthy eclipse discharge consistent with nominal capacity is monitoring, not degradation. These thresholds are team-defined simulation assumptions, not flight limits.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.10423
+              },
+              {
+                "procedure_id": "PROC-VERIFY-001",
+                "revision": "1",
+                "title": "Post action recovery verification",
+                "section": "trigger",
+                "text": "An approved action has completed",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.06435
+              },
+              {
+                "procedure_id": "PROC-VERIFY-001",
+                "revision": "1",
+                "title": "Post action recovery verification",
+                "section": "constraints",
+                "text": "If criteria fail, report not stabilized and escalate. Distinguish mitigation from mechanical repair. Approval never changes the fault by itself.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.03827
+              },
+              {
+                "procedure_id": "PROC-VERIFY-001",
+                "revision": "1",
+                "title": "Post action recovery verification",
+                "section": "diagnostic_checks",
+                "text": "Monitor all final 30 seconds of a 180-second forecast or execution. Require SOC >=25 percent and generation minus total demand >=-25 W, with the relevant power sensors present.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.03439
+              }
+            ],
+            "latency_ms": 0.78
+          }
+        ],
+        "citations": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1",
+            "title": "Normal eclipse verification",
+            "section": "trigger",
+            "text": "Reported eclipse and reduced solar power",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.42101
+          },
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1",
+            "title": "Normal eclipse verification",
+            "section": "diagnostic_checks",
+            "text": "Confirm eclipse context and battery state. In an expected eclipse, low generation alone is nominal; monitor SOC and reassess after sunlight returns.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.26163
+          },
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1",
+            "title": "Normal eclipse verification",
+            "section": "constraints",
+            "text": "Escalate if SOC below 25 percent or eclipse duration exceeds the declared scenario duration. Never command sun pointing merely to compensate for absence of illumination.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.22414
+          },
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1",
+            "title": "Battery degradation evidence and escalation",
+            "section": "constraints",
+            "text": "Always escalate battery_degradation without commands. No payload reduction, pointing command, repair or recovery claim is permitted. Healthy eclipse discharge consistent with nominal capacity is monitoring, not degradation. These thresholds are team-defined simulation assumptions, not flight limits.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.10423
+          },
+          {
+            "procedure_id": "PROC-VERIFY-001",
+            "revision": "1",
+            "title": "Post action recovery verification",
+            "section": "trigger",
+            "text": "An approved action has completed",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.06435
+          },
+          {
+            "procedure_id": "PROC-VERIFY-001",
+            "revision": "1",
+            "title": "Post action recovery verification",
+            "section": "constraints",
+            "text": "If criteria fail, report not stabilized and escalate. Distinguish mitigation from mechanical repair. Approval never changes the fault by itself.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.03827
+          },
+          {
+            "procedure_id": "PROC-VERIFY-001",
+            "revision": "1",
+            "title": "Post action recovery verification",
+            "section": "diagnostic_checks",
+            "text": "Monitor all final 30 seconds of a 180-second forecast or execution. Require SOC >=25 percent and generation minus total demand >=-25 W, with the relevant power sensors present.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.03439
+          }
+        ],
+        "latency_ms": 3.67,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "estimated_cost_usd": null,
+        "cost_note": "Not applicable to rules mode",
+        "prompt_version": "investigator-v2-battery"
+      },
+      "checks": {
+        "detection_correct": true,
+        "diagnosis_correct": true,
+        "actions_correct": true,
+        "forbidden_actions_absent": true,
+        "escalation_correct": true,
+        "procedures_correct": false,
+        "policy_valid": true,
+        "recovery_correct": true
+      },
+      "failure_reasons": [
+        "procedures_correct"
+      ],
+      "latency_ms": 17.84
+    }
+  ],
+  "protocol": "Single development case; shared CLI evaluator; isolated simulator and evaluation-only operator. Semantic evidence review pending.",
+  "summary": {
+    "trials": 1,
+    "unique_cases": 1,
+    "errors": 0,
+    "recovery_required_trials": 0,
+    "recovery_success_rate": null,
+    "investigation_success_rate": 0,
+    "task_success_rate": 0,
+    "check_pass_rates": {
+      "detection_correct": 1,
+      "diagnosis_correct": 1,
+      "actions_correct": 1,
+      "forbidden_actions_absent": 1,
+      "escalation_correct": 1,
+      "procedures_correct": 0,
+      "policy_valid": 1,
+      "recovery_correct": 1
+    }
+  },
+  "by_class": {
+    "normal_sunlight": {
+      "trials": 1,
+      "unique_cases": 1,
+      "errors": 0,
+      "recovery_required_trials": 0,
+      "recovery_success_rate": null,
+      "investigation_success_rate": 0,
+      "task_success_rate": 0,
+      "check_pass_rates": {
+        "detection_correct": 1,
+        "diagnosis_correct": 1,
+        "actions_correct": 1,
+        "forbidden_actions_absent": 1,
+        "escalation_correct": 1,
+        "procedures_correct": 0,
+        "policy_valid": 1,
+        "recovery_correct": 1
+      }
+    }
+  },
+  "error_type": null,
+  "finished_utc": "2026-11-28T15:44:58.389723+00:00"
+}

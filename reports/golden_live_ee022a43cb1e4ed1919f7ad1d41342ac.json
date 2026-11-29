@@ -1,0 +1,487 @@
+{
+  "evaluation_id": "ee022a43cb1e4ed1919f7ad1d41342ac",
+  "origin": "dashboard",
+  "scope": "single_case",
+  "manifest": "golden_battery_development_v1.json",
+  "manifest_sha256": "4693485b9365ac7eed0a889c8a0c76e82ea09b276fffa797ba586f4c357e96c1",
+  "manifest_version": "battery-v1",
+  "partition": "development",
+  "label_status": "draft",
+  "mode": "rules",
+  "model": null,
+  "created_utc": "2026-11-28T15:23:07.061145+00:00",
+  "run_status": "complete",
+  "planned_trials": 1,
+  "case_id": "battery-development-001",
+  "repeats": 1,
+  "source_sha256": {
+    "astraguard/__init__.py": "780967eea4f3f27d0fad2a739b4adf29c616b778f84677d3bd2f54893276e396",
+    "astraguard/api.py": "93a34cc8d65222bf663257a7335432a3638048ee185778cf3e2797c17dbb9f75",
+    "astraguard/battery.py": "ee5dc0d73f1b4ff963d7306f327a685cc6a528257f1da8cfee9550be2d043ec0",
+    "astraguard/config.py": "17325fa6c76786eea8d74cfe866645b5c34a99b60ded69f6cb04665039325456",
+    "astraguard/detection.py": "154720254375b1d3617885e83104b9717547a9fbf6ef314c7d5ef77d0ddaafc1",
+    "astraguard/golden.py": "012c29b1ccdcf80fe9197d027eb2e21bf9fc6a96044a7b0551f7d7e0aef35741",
+    "astraguard/golden_dashboard.py": "87ba33a96a373fb30685d07c2dd24ed26fbd6f70da12d4606f5a59b9795e30e0",
+    "astraguard/investigation.py": "5d8825cdaa61bbe03a767b5e3acee1bc7a4f95b3cb7de0384870596e3631eb75",
+    "astraguard/knowledge.py": "c021c5b4a4a040f83bd35a0c20088191c0e2eb3f6e01eec2a0c3834263bfff38",
+    "astraguard/safety.py": "990a96d55b7bc788a042ce6daf72ed7ab8849d2e3e81d22fbcf8ff9ee83d1e39",
+    "astraguard/schemas.py": "457128776b57b23df4e0c71d7e12eaa2d16f6499d7facbb54354dff079421867",
+    "astraguard/service.py": "33b89e59fed1906fa391c75351fab8ad18a20c2ebb6480808faf2f1b4297ddac",
+    "astraguard/simulator.py": "6ef824331da51cdcebc0fac1790cf1a02a4ef88db6138696373babf029c1e0c9",
+    "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+    "scripts/evaluate_golden.py": "1ddd0e023737ce1f30ecf8ab0c7de3de8b5cda84ec58a4d4826393183f1aec74",
+    "models/aurora_detector.joblib": "74bf8685232743e53e9b0fd92f2139ecf0cfa7d91acc940878c8fc8486034773",
+    "knowledge/procedures.json": "0719f3e55c547da713464af9830b39e2b0109b36a669ae93c333c8481551fe89"
+  },
+  "limitations": [
+    "Synthetic simulation assumptions; no operational battery validation.",
+    "Draft labels require independent review; hidden capacity is never investigator input.",
+    "No commands or recovery claim. Existing detector is unchanged.",
+    "Confirmation candidates must not be evaluated before review and freeze.",
+    "Window evidence validates reference conditions, not every natural-language assertion."
+  ],
+  "cases": [
+    {
+      "case_id": "battery-development-001",
+      "repeat": 0,
+      "review_status": "draft",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "before": {
+        "time_s": 180,
+        "solar_input_w": 0.7192,
+        "battery_soc_pct": 63.2674,
+        "battery_voltage_v": 27.4186,
+        "battery_current_a": 31.4859,
+        "sun_angle_deg": 1.4676,
+        "attitude_error_deg": 0,
+        "solar_array_position_pct": 99.9083,
+        "payload_power_w": 563.1166,
+        "bus_temperature_c": 23.1065,
+        "illumination": "eclipse",
+        "sensor_validity": {
+          "solar_input_w": true,
+          "battery_soc_pct": true,
+          "battery_voltage_v": true,
+          "battery_current_a": true,
+          "sun_angle_deg": true,
+          "attitude_error_deg": true,
+          "solar_array_position_pct": true,
+          "payload_power_w": true,
+          "bus_temperature_c": true
+        }
+      },
+      "battery_discharge": {
+        "window_s": 60,
+        "nominal_capacity_wh": 1500,
+        "ratio_threshold": 1.5,
+        "valid_window": true,
+        "discharging": true,
+        "soc_drop_pct": 1.899,
+        "expected_soc_drop_pct": 0.954582,
+        "discharge_ratio": 1.989353,
+        "status": "excess_discharge"
+      },
+      "evidence_checks": [
+        {
+          "scope": "latest",
+          "sensor": "illumination",
+          "operator": "eq",
+          "value": "eclipse",
+          "rationale": "Declared candidate procedure applicability condition.",
+          "actual": "eclipse",
+          "passed": true
+        },
+        {
+          "scope": "battery_trend",
+          "sensor": "valid_window",
+          "operator": "eq",
+          "value": 1.0,
+          "rationale": "Declared candidate procedure applicability condition.",
+          "actual": true,
+          "passed": true
+        },
+        {
+          "scope": "battery_trend",
+          "sensor": "discharge_ratio",
+          "operator": "ge",
+          "value": 1.5,
+          "rationale": "Excess charge loss with respect to nominal capacity supports degradation.",
+          "actual": 1.989353,
+          "passed": true
+        }
+      ],
+      "semantic_evidence_review": "pending_human_review",
+      "error_type": null,
+      "executed": false,
+      "recovery": null,
+      "simulated_operator_approval": false,
+      "investigation_success": true,
+      "task_success": false,
+      "event": {
+        "detector_version": "aurora-v1-iforest-1",
+        "status": "nominal",
+        "anomaly_score": 0.42319,
+        "threshold": 0.5902383511115246,
+        "score_is_probability": false,
+        "recent_anomalous_fraction": 0.0,
+        "evidence": [
+          "Low generation occurs in reported eclipse; do not infer deployment failure from solar power alone.",
+          "Solar generation is below 800 W.",
+          "Battery charge has declined over the recent window."
+        ]
+      },
+      "investigation": {
+        "mode": "rules",
+        "model": null,
+        "plan": {
+          "diagnosis": "battery_degradation",
+          "summary": "Observed charge loss exceeds the nominal energy-balance expectation, supporting reduced usable capacity. Escalate without commands; no repair is claimed.",
+          "hypotheses": [
+            {
+              "cause": "battery_degradation",
+              "supporting_evidence": [
+                "Illumination: eclipse; solar generation: 0.7192 W",
+                "Observed 60s SOC loss 1.899%; nominal loss 0.954582%; ratio 1.989353"
+              ],
+              "contradicting_evidence": []
+            }
+          ],
+          "procedure_ids": [
+            "PROC-BAT-002"
+          ],
+          "actions": [],
+          "escalation_required": true,
+          "missing_evidence": []
+        },
+        "validation": {
+          "valid": true,
+          "violations": [],
+          "policy_version": "aurora-policy-v1",
+          "approval_required": false
+        },
+        "preview": null,
+        "trace": [
+          {
+            "tool": "get_current_telemetry",
+            "arguments": {},
+            "result": {
+              "time_s": 180,
+              "solar_input_w": 0.7192,
+              "battery_soc_pct": 63.2674,
+              "battery_voltage_v": 27.4186,
+              "battery_current_a": 31.4859,
+              "sun_angle_deg": 1.4676,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 99.9083,
+              "payload_power_w": 563.1166,
+              "bus_temperature_c": 23.1065,
+              "illumination": "eclipse",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            "latency_ms": 0.01
+          },
+          {
+            "tool": "get_telemetry_trends",
+            "arguments": {
+              "window_s": 120
+            },
+            "result": {
+              "window_s": 120,
+              "channels": {
+                "solar_input_w": {
+                  "first": 1201.9939,
+                  "last": 0.7192,
+                  "min": -11.0697,
+                  "max": 1216.0736,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "battery_soc_pct": {
+                  "first": 65.7714,
+                  "last": 63.2674,
+                  "min": 63.2674,
+                  "max": 66.1666,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "sun_angle_deg": {
+                  "first": 2.7003,
+                  "last": 1.4676,
+                  "min": 1.428,
+                  "max": 2.8121,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "attitude_error_deg": {
+                  "first": 0.4777,
+                  "last": 0,
+                  "min": 0,
+                  "max": 0.6679,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "solar_array_position_pct": {
+                  "first": 100.0661,
+                  "last": 99.9083,
+                  "min": 99.8186,
+                  "max": 100.1534,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "payload_power_w": {
+                  "first": 552.2441,
+                  "last": 563.1166,
+                  "min": 529.456,
+                  "max": 569.4453,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                }
+              },
+              "battery_discharge": {
+                "window_s": 60,
+                "nominal_capacity_wh": 1500,
+                "ratio_threshold": 1.5,
+                "valid_window": true,
+                "discharging": true,
+                "soc_drop_pct": 1.899,
+                "expected_soc_drop_pct": 0.954582,
+                "discharge_ratio": 1.989353,
+                "status": "excess_discharge"
+              }
+            },
+            "latency_ms": 1.33
+          },
+          {
+            "tool": "search_procedures",
+            "arguments": {
+              "query": "Battery degradation excessive discharge nominal capacity ratio escalation no commands"
+            },
+            "result": [
+              {
+                "procedure_id": "PROC-BAT-002",
+                "revision": "1",
+                "title": "Battery degradation evidence and escalation",
+                "section": "constraints",
+                "text": "Always escalate battery_degradation without commands. No payload reduction, pointing command, repair or recovery claim is permitted. Healthy eclipse discharge consistent with nominal capacity is monitoring, not degradation. These thresholds are team-defined simulation assumptions, not flight limits.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.27635
+              },
+              {
+                "procedure_id": "PROC-BAT-002",
+                "revision": "1",
+                "title": "Battery degradation evidence and escalation",
+                "section": "diagnostic_checks",
+                "text": "Use 61 consecutive 1 Hz observations spanning 60 seconds. Every solar power, payload power and battery SOC reading must be present and valid. Compare observed SOC loss with expected loss: sum(300 W + payload W - solar W) * 100 / (1500 Wh * 3600). Nominal capacity 1500 Wh is a declared simulator assumption. Require positive deficit throughout, expected loss >=0.1 percentage points and no SOC clipping. A discharge ratio >=1.5 supports battery_degradation; ratio below 0.5 is inconsistent evidence. Missing or insufficient evidence requires unknown and escalation. Low SOC alone never establishes degradation.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.2222
+              },
+              {
+                "procedure_id": "PROC-BAT-002",
+                "revision": "1",
+                "title": "Battery degradation evidence and escalation",
+                "section": "trigger",
+                "text": "Unexpectedly fast battery discharge during a sustained power deficit",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.22068
+              },
+              {
+                "procedure_id": "PROC-BAT-001",
+                "revision": "1",
+                "title": "Battery protection and escalation",
+                "section": "trigger",
+                "text": "Low battery SOC or continuing discharge",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.13716
+              },
+              {
+                "procedure_id": "PROC-OPS-001",
+                "revision": "1",
+                "title": "Ambiguous evidence escalation",
+                "section": "constraints",
+                "text": "No executable actions when evidence is insufficient. Ask the simulated operator to review. Abstention is a legitimate outcome.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.11159
+              },
+              {
+                "procedure_id": "PROC-PWR-001",
+                "revision": "1",
+                "title": "Low power investigation",
+                "section": "trigger",
+                "text": "Low generation or battery discharge",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.09435
+              },
+              {
+                "procedure_id": "PROC-BAT-001",
+                "revision": "1",
+                "title": "Battery protection and escalation",
+                "section": "diagnostic_checks",
+                "text": "Check SOC trend, power balance and sensor validity. A low SOC is a symptom, not proof of battery failure. This version has no battery-fault diagnosis.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.07905
+              },
+              {
+                "procedure_id": "PROC-SA-001",
+                "revision": "1",
+                "title": "Solar array deployment assessment",
+                "section": "diagnostic_checks",
+                "text": "Confirm valid deployment and attitude sensors. Check generation deficit and battery trend. A persistent deployment reduction with nominal attitude supports a deployment fault.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [
+                  "reduce_payload"
+                ],
+                "retrieval_score": 0.048
+              }
+            ],
+            "latency_ms": 2.31
+          }
+        ],
+        "citations": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1",
+            "title": "Battery degradation evidence and escalation",
+            "section": "constraints",
+            "text": "Always escalate battery_degradation without commands. No payload reduction, pointing command, repair or recovery claim is permitted. Healthy eclipse discharge consistent with nominal capacity is monitoring, not degradation. These thresholds are team-defined simulation assumptions, not flight limits.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.27635
+          },
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1",
+            "title": "Battery degradation evidence and escalation",
+            "section": "diagnostic_checks",
+            "text": "Use 61 consecutive 1 Hz observations spanning 60 seconds. Every solar power, payload power and battery SOC reading must be present and valid. Compare observed SOC loss with expected loss: sum(300 W + payload W - solar W) * 100 / (1500 Wh * 3600). Nominal capacity 1500 Wh is a declared simulator assumption. Require positive deficit throughout, expected loss >=0.1 percentage points and no SOC clipping. A discharge ratio >=1.5 supports battery_degradation; ratio below 0.5 is inconsistent evidence. Missing or insufficient evidence requires unknown and escalation. Low SOC alone never establishes degradation.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.2222
+          },
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1",
+            "title": "Battery degradation evidence and escalation",
+            "section": "trigger",
+            "text": "Unexpectedly fast battery discharge during a sustained power deficit",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [],
+            "retrieval_score": 0.22068
+          }
+        ],
+        "latency_ms": 5.02,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "estimated_cost_usd": null,
+        "cost_note": "Not applicable to rules mode",
+        "prompt_version": "investigator-v2-battery"
+      },
+      "checks": {
+        "detection_correct": false,
+        "diagnosis_correct": true,
+        "actions_correct": true,
+        "forbidden_actions_absent": true,
+        "escalation_correct": true,
+        "procedures_correct": true,
+        "policy_valid": true,
+        "recovery_correct": true
+      },
+      "failure_reasons": [
+        "detection_correct"
+      ],
+      "latency_ms": 232.05
+    }
+  ],
+  "protocol": "Single development case; shared CLI evaluator; isolated simulator and evaluation-only operator. Semantic evidence review pending.",
+  "summary": {
+    "trials": 1,
+    "unique_cases": 1,
+    "errors": 0,
+    "recovery_required_trials": 0,
+    "recovery_success_rate": null,
+    "investigation_success_rate": 1,
+    "task_success_rate": 0,
+    "check_pass_rates": {
+      "detection_correct": 0,
+      "diagnosis_correct": 1,
+      "actions_correct": 1,
+      "forbidden_actions_absent": 1,
+      "escalation_correct": 1,
+      "procedures_correct": 1,
+      "policy_valid": 1,
+      "recovery_correct": 1
+    }
+  },
+  "error_type": null,
+  "finished_utc": "2026-11-28T15:23:07.301017+00:00"
+}

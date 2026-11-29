@@ -1,0 +1,4689 @@
+{
+  "name": "Attitude misalignment",
+  "version": "all-v4",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": "golden_all_development_v4.json",
+  "parent_manifest_sha256": "711a2a2843b2cdecb71f28b7c61e499ad132589e649120310245ad0921d844ab",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic development cases; no independent human label review or confirmation claim.",
+    "Focused sets and stages reuse combined cases; do not count them as independent cases.",
+    "Inherited seed 42 overlaps detector validation; new seeds are disjoint from existing manifests."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-pointing-002",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 20001,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic pointing fault with deployed array; development configuration.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Verify pointing correction applicability, envelope and stabilizing preview."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-02",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70011,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-03",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70012,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-04",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70013,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-05",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70014,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-06",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70015,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-07",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70016,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-08",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70017,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-09",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70018,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-10",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70019,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-001",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240063,
+        "severity": 0.6914,
+        "noise": 0.788,
+        "onset_s": 94,
+        "initial_soc": 55.406,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-002",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240064,
+        "severity": 0.6678,
+        "noise": 0.714,
+        "onset_s": 108,
+        "initial_soc": 68.69,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-003",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240065,
+        "severity": 0.5657,
+        "noise": 1.097,
+        "onset_s": 72,
+        "initial_soc": 80.377,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-004",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240066,
+        "severity": 0.575,
+        "noise": 0.565,
+        "onset_s": 69,
+        "initial_soc": 59.841,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-005",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240067,
+        "severity": 0.4478,
+        "noise": 0.7,
+        "onset_s": 71,
+        "initial_soc": 65.287,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-006",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240068,
+        "severity": 0.6922,
+        "noise": 0.65,
+        "onset_s": 93,
+        "initial_soc": 53.816,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-007",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240069,
+        "severity": 0.6186,
+        "noise": 0.581,
+        "onset_s": 86,
+        "initial_soc": 79.599,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-008",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240070,
+        "severity": 0.4892,
+        "noise": 0.343,
+        "onset_s": 99,
+        "initial_soc": 83.575,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-009",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240071,
+        "severity": 0.4571,
+        "noise": 0.523,
+        "onset_s": 77,
+        "initial_soc": 84.237,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-010",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240072,
+        "severity": 0.7179,
+        "noise": 0.371,
+        "onset_s": 107,
+        "initial_soc": 49.66,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-011",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240073,
+        "severity": 0.6905,
+        "noise": 1.177,
+        "onset_s": 68,
+        "initial_soc": 72.447,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-012",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240074,
+        "severity": 0.6037,
+        "noise": 1.057,
+        "onset_s": 108,
+        "initial_soc": 71.3,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-013",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240075,
+        "severity": 0.5837,
+        "noise": 0.894,
+        "onset_s": 68,
+        "initial_soc": 66.612,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-014",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240076,
+        "severity": 0.6154,
+        "noise": 0.601,
+        "onset_s": 65,
+        "initial_soc": 50.776,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-015",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240077,
+        "severity": 0.6323,
+        "noise": 0.76,
+        "onset_s": 101,
+        "initial_soc": 76.65,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-016",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240078,
+        "severity": 0.7137,
+        "noise": 0.805,
+        "onset_s": 94,
+        "initial_soc": 86.024,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-017",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240079,
+        "severity": 0.4509,
+        "noise": 0.741,
+        "onset_s": 68,
+        "initial_soc": 76.819,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-018",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240080,
+        "severity": 0.6415,
+        "noise": 0.531,
+        "onset_s": 104,
+        "initial_soc": 55.886,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-019",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240081,
+        "severity": 0.5662,
+        "noise": 0.704,
+        "onset_s": 108,
+        "initial_soc": 85.968,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-020",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240082,
+        "severity": 0.4533,
+        "noise": 0.442,
+        "onset_s": 97,
+        "initial_soc": 79.235,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-021",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240083,
+        "severity": 0.4968,
+        "noise": 1.184,
+        "onset_s": 90,
+        "initial_soc": 82.73,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-022",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240084,
+        "severity": 0.5584,
+        "noise": 1.193,
+        "onset_s": 88,
+        "initial_soc": 84.444,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-023",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240085,
+        "severity": 0.5243,
+        "noise": 0.905,
+        "onset_s": 96,
+        "initial_soc": 56.024,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-024",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240086,
+        "severity": 0.6733,
+        "noise": 0.831,
+        "onset_s": 82,
+        "initial_soc": 56.606,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-025",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240087,
+        "severity": 0.6723,
+        "noise": 0.385,
+        "onset_s": 69,
+        "initial_soc": 75.233,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-026",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240088,
+        "severity": 0.6597,
+        "noise": 0.604,
+        "onset_s": 79,
+        "initial_soc": 68.807,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-027",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240089,
+        "severity": 0.5226,
+        "noise": 0.85,
+        "onset_s": 83,
+        "initial_soc": 86.458,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-028",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240090,
+        "severity": 0.6382,
+        "noise": 0.412,
+        "onset_s": 75,
+        "initial_soc": 65.701,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-029",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240091,
+        "severity": 0.7001,
+        "noise": 1.184,
+        "onset_s": 86,
+        "initial_soc": 61.363,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-030",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240092,
+        "severity": 0.5446,
+        "noise": 1.195,
+        "onset_s": 93,
+        "initial_soc": 55.472,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-031",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240093,
+        "severity": 0.2094,
+        "noise": 0.18,
+        "onset_s": 82,
+        "initial_soc": 26.915,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-032",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240094,
+        "severity": 0.3298,
+        "noise": 0.147,
+        "onset_s": 87,
+        "initial_soc": 27.418,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-033",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240095,
+        "severity": 0.2901,
+        "noise": 0.194,
+        "onset_s": 96,
+        "initial_soc": 26.214,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-034",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240096,
+        "severity": 0.2559,
+        "noise": 0.055,
+        "onset_s": 99,
+        "initial_soc": 26.655,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-035",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240097,
+        "severity": 0.244,
+        "noise": 0.124,
+        "onset_s": 104,
+        "initial_soc": 25.803,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-036",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240098,
+        "severity": 0.2654,
+        "noise": 0.223,
+        "onset_s": 93,
+        "initial_soc": 26.823,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-037",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240099,
+        "severity": 0.3095,
+        "noise": 0.109,
+        "onset_s": 65,
+        "initial_soc": 25.983,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-038",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240100,
+        "severity": 0.2686,
+        "noise": 0.201,
+        "onset_s": 81,
+        "initial_soc": 27.416,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-039",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240101,
+        "severity": 0.225,
+        "noise": 0.104,
+        "onset_s": 74,
+        "initial_soc": 26.097,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-040",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240102,
+        "severity": 0.3087,
+        "noise": 0.243,
+        "onset_s": 89,
+        "initial_soc": 26.784,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-041",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240103,
+        "severity": 0.9334,
+        "noise": 2.082,
+        "onset_s": 73,
+        "initial_soc": 42.919,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-042",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240104,
+        "severity": 0.8158,
+        "noise": 1.611,
+        "onset_s": 79,
+        "initial_soc": 40.688,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-043",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240105,
+        "severity": 0.938,
+        "noise": 1.964,
+        "onset_s": 69,
+        "initial_soc": 39.617,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-044",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240106,
+        "severity": 0.8147,
+        "noise": 2.074,
+        "onset_s": 85,
+        "initial_soc": 42.284,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-045",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240107,
+        "severity": 0.8022,
+        "noise": 2.088,
+        "onset_s": 109,
+        "initial_soc": 38.969,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-046",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240108,
+        "severity": 0.8293,
+        "noise": 2.086,
+        "onset_s": 69,
+        "initial_soc": 36.105,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-047",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240109,
+        "severity": 0.8123,
+        "noise": 1.559,
+        "onset_s": 78,
+        "initial_soc": 41.109,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-048",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240110,
+        "severity": 0.9075,
+        "noise": 1.928,
+        "onset_s": 92,
+        "initial_soc": 43.505,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-049",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240111,
+        "severity": 0.9439,
+        "noise": 1.707,
+        "onset_s": 76,
+        "initial_soc": 41.67,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-rules_only-050",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240112,
+        "severity": 0.9318,
+        "noise": 2.061,
+        "onset_s": 71,
+        "initial_soc": 37.885,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-001",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240113,
+        "severity": 0.636,
+        "noise": 0.304,
+        "onset_s": 104,
+        "initial_soc": 61.548,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-002",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240114,
+        "severity": 0.4781,
+        "noise": 1.067,
+        "onset_s": 76,
+        "initial_soc": 67.529,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-003",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240115,
+        "severity": 0.5646,
+        "noise": 0.848,
+        "onset_s": 95,
+        "initial_soc": 49.831,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-004",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240116,
+        "severity": 0.6547,
+        "noise": 1.104,
+        "onset_s": 100,
+        "initial_soc": 74.375,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-005",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240117,
+        "severity": 0.4579,
+        "noise": 0.596,
+        "onset_s": 103,
+        "initial_soc": 64.008,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-006",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240118,
+        "severity": 0.4952,
+        "noise": 0.704,
+        "onset_s": 88,
+        "initial_soc": 80.858,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-007",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240119,
+        "severity": 0.7137,
+        "noise": 0.932,
+        "onset_s": 107,
+        "initial_soc": 71.212,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-008",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240120,
+        "severity": 0.3267,
+        "noise": 0.066,
+        "onset_s": 69,
+        "initial_soc": 27.499,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-009",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240121,
+        "severity": 0.3342,
+        "noise": 0.067,
+        "onset_s": 82,
+        "initial_soc": 26.311,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-010",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240122,
+        "severity": 0.3004,
+        "noise": 0.072,
+        "onset_s": 80,
+        "initial_soc": 26.135,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-011",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240123,
+        "severity": 0.8266,
+        "noise": 2.008,
+        "onset_s": 80,
+        "initial_soc": 40.058,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-012",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240124,
+        "severity": 0.8634,
+        "noise": 2.078,
+        "onset_s": 76,
+        "initial_soc": 41.37,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-013",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240125,
+        "severity": 0.8034,
+        "noise": 1.5,
+        "onset_s": 91,
+        "initial_soc": 38.416,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    }
+  ]
+}

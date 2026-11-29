@@ -1,0 +1,4238 @@
+{
+  "name": "Battery degradation",
+  "version": "all-v4",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": "golden_all_development_v4.json",
+  "parent_manifest_sha256": "711a2a2843b2cdecb71f28b7c61e499ad132589e649120310245ad0921d844ab",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic development cases; no independent human label review or confirmation claim.",
+    "Focused sets and stages reuse combined cases; do not count them as independent cases.",
+    "Inherited seed 42 overlaps detector validation; new seeds are disjoint from existing manifests."
+  ],
+  "cases": [
+    {
+      "case_id": "battery-development-001",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 50000,
+        "severity": 0.7,
+        "noise": 0.6,
+        "onset_s": 90,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": 750.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "battery-development-002",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 50001,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": 750.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "battery-development-003",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 50002,
+        "severity": 0.7,
+        "noise": 0.6,
+        "onset_s": 90,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": 450.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "battery-development-004",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 50003,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": 450.0,
+        "missing": []
+      },
+      "provenance": "Team-authored degraded synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-001",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240189,
+        "severity": 0.5944,
+        "noise": 0.646,
+        "onset_s": 93,
+        "initial_soc": 78.588,
+        "battery_capacity_wh": 552.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-002",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240190,
+        "severity": 0.5379,
+        "noise": 0.601,
+        "onset_s": 75,
+        "initial_soc": 60.636,
+        "battery_capacity_wh": 606.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-003",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240191,
+        "severity": 0.465,
+        "noise": 1.099,
+        "onset_s": 108,
+        "initial_soc": 74.79,
+        "battery_capacity_wh": 612.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-004",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240192,
+        "severity": 0.67,
+        "noise": 0.871,
+        "onset_s": 95,
+        "initial_soc": 82.153,
+        "battery_capacity_wh": 627.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-005",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240193,
+        "severity": 0.6146,
+        "noise": 0.389,
+        "onset_s": 83,
+        "initial_soc": 62.191,
+        "battery_capacity_wh": 700.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-006",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240194,
+        "severity": 0.47,
+        "noise": 0.897,
+        "onset_s": 99,
+        "initial_soc": 57.767,
+        "battery_capacity_wh": 692.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-007",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240195,
+        "severity": 0.4622,
+        "noise": 0.982,
+        "onset_s": 84,
+        "initial_soc": 49.637,
+        "battery_capacity_wh": 670.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-008",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240196,
+        "severity": 0.6685,
+        "noise": 1.147,
+        "onset_s": 88,
+        "initial_soc": 57.142,
+        "battery_capacity_wh": 773.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-009",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240197,
+        "severity": 0.5469,
+        "noise": 0.945,
+        "onset_s": 95,
+        "initial_soc": 55.688,
+        "battery_capacity_wh": 693.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-010",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240198,
+        "severity": 0.5112,
+        "noise": 0.892,
+        "onset_s": 77,
+        "initial_soc": 77.102,
+        "battery_capacity_wh": 582.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-011",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240199,
+        "severity": 0.661,
+        "noise": 0.573,
+        "onset_s": 87,
+        "initial_soc": 78.711,
+        "battery_capacity_wh": 700.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-012",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240200,
+        "severity": 0.4901,
+        "noise": 0.339,
+        "onset_s": 94,
+        "initial_soc": 78.817,
+        "battery_capacity_wh": 564.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-013",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240201,
+        "severity": 0.4537,
+        "noise": 1.182,
+        "onset_s": 66,
+        "initial_soc": 85.65,
+        "battery_capacity_wh": 710.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-014",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240202,
+        "severity": 0.5174,
+        "noise": 0.665,
+        "onset_s": 97,
+        "initial_soc": 84.143,
+        "battery_capacity_wh": 771.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-015",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240203,
+        "severity": 0.5191,
+        "noise": 0.647,
+        "onset_s": 97,
+        "initial_soc": 58.854,
+        "battery_capacity_wh": 738.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-016",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240204,
+        "severity": 0.5002,
+        "noise": 0.904,
+        "onset_s": 66,
+        "initial_soc": 71.462,
+        "battery_capacity_wh": 761.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-017",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240205,
+        "severity": 0.6923,
+        "noise": 0.909,
+        "onset_s": 92,
+        "initial_soc": 63.492,
+        "battery_capacity_wh": 717.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-018",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240206,
+        "severity": 0.5979,
+        "noise": 1.057,
+        "onset_s": 82,
+        "initial_soc": 87.316,
+        "battery_capacity_wh": 641.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-019",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240207,
+        "severity": 0.6571,
+        "noise": 0.844,
+        "onset_s": 92,
+        "initial_soc": 59.201,
+        "battery_capacity_wh": 683.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-020",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240208,
+        "severity": 0.541,
+        "noise": 0.397,
+        "onset_s": 95,
+        "initial_soc": 52.634,
+        "battery_capacity_wh": 678.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-021",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240209,
+        "severity": 0.7081,
+        "noise": 0.384,
+        "onset_s": 79,
+        "initial_soc": 70.48,
+        "battery_capacity_wh": 553.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-022",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240210,
+        "severity": 0.7076,
+        "noise": 0.927,
+        "onset_s": 84,
+        "initial_soc": 68.708,
+        "battery_capacity_wh": 775.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-023",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240211,
+        "severity": 0.645,
+        "noise": 0.524,
+        "onset_s": 103,
+        "initial_soc": 83.221,
+        "battery_capacity_wh": 740.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-024",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240212,
+        "severity": 0.504,
+        "noise": 0.788,
+        "onset_s": 94,
+        "initial_soc": 74.539,
+        "battery_capacity_wh": 604.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-025",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240213,
+        "severity": 0.5316,
+        "noise": 0.667,
+        "onset_s": 72,
+        "initial_soc": 63.565,
+        "battery_capacity_wh": 695.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-026",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240214,
+        "severity": 0.533,
+        "noise": 1.113,
+        "onset_s": 106,
+        "initial_soc": 65.381,
+        "battery_capacity_wh": 558.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-027",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240215,
+        "severity": 0.5753,
+        "noise": 0.983,
+        "onset_s": 71,
+        "initial_soc": 56.968,
+        "battery_capacity_wh": 649.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-028",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240216,
+        "severity": 0.4446,
+        "noise": 0.794,
+        "onset_s": 93,
+        "initial_soc": 70.21,
+        "battery_capacity_wh": 636.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-029",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240217,
+        "severity": 0.4412,
+        "noise": 0.323,
+        "onset_s": 67,
+        "initial_soc": 82.812,
+        "battery_capacity_wh": 641.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-030",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240218,
+        "severity": 0.7001,
+        "noise": 0.543,
+        "onset_s": 74,
+        "initial_soc": 69.66,
+        "battery_capacity_wh": 551.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-031",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240219,
+        "severity": 0.7172,
+        "noise": 0.146,
+        "onset_s": 115,
+        "initial_soc": 25.883,
+        "battery_capacity_wh": 855.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-032",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240220,
+        "severity": 0.6961,
+        "noise": 0.104,
+        "onset_s": 120,
+        "initial_soc": 26.056,
+        "battery_capacity_wh": 920.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-033",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240221,
+        "severity": 0.5198,
+        "noise": 0.221,
+        "onset_s": 114,
+        "initial_soc": 25.793,
+        "battery_capacity_wh": 882.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-034",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240222,
+        "severity": 0.7032,
+        "noise": 0.075,
+        "onset_s": 115,
+        "initial_soc": 26.989,
+        "battery_capacity_wh": 880.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-035",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240223,
+        "severity": 0.6525,
+        "noise": 0.238,
+        "onset_s": 119,
+        "initial_soc": 27.139,
+        "battery_capacity_wh": 855.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-036",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240224,
+        "severity": 0.6631,
+        "noise": 0.173,
+        "onset_s": 118,
+        "initial_soc": 26.624,
+        "battery_capacity_wh": 856.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-037",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240225,
+        "severity": 0.5471,
+        "noise": 0.184,
+        "onset_s": 116,
+        "initial_soc": 25.753,
+        "battery_capacity_wh": 888.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-038",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240226,
+        "severity": 0.581,
+        "noise": 0.239,
+        "onset_s": 117,
+        "initial_soc": 26.103,
+        "battery_capacity_wh": 906.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-039",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240227,
+        "severity": 0.4836,
+        "noise": 0.167,
+        "onset_s": 114,
+        "initial_soc": 26.905,
+        "battery_capacity_wh": 883.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-040",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240228,
+        "severity": 0.4588,
+        "noise": 0.053,
+        "onset_s": 120,
+        "initial_soc": 25.835,
+        "battery_capacity_wh": 902.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-041",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240229,
+        "severity": 0.6016,
+        "noise": 1.653,
+        "onset_s": 67,
+        "initial_soc": 38.504,
+        "battery_capacity_wh": 521.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-042",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240230,
+        "severity": 0.6621,
+        "noise": 1.935,
+        "onset_s": 109,
+        "initial_soc": 44.955,
+        "battery_capacity_wh": 527.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-043",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240231,
+        "severity": 0.5755,
+        "noise": 1.513,
+        "onset_s": 97,
+        "initial_soc": 43.794,
+        "battery_capacity_wh": 526.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-044",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240232,
+        "severity": 0.5477,
+        "noise": 1.907,
+        "onset_s": 109,
+        "initial_soc": 40.322,
+        "battery_capacity_wh": 573.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-045",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240233,
+        "severity": 0.5017,
+        "noise": 1.919,
+        "onset_s": 74,
+        "initial_soc": 35.751,
+        "battery_capacity_wh": 448.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-046",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240234,
+        "severity": 0.4897,
+        "noise": 1.641,
+        "onset_s": 72,
+        "initial_soc": 40.296,
+        "battery_capacity_wh": 573.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-047",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240235,
+        "severity": 0.4809,
+        "noise": 1.845,
+        "onset_s": 106,
+        "initial_soc": 41.623,
+        "battery_capacity_wh": 517.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-048",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240236,
+        "severity": 0.4695,
+        "noise": 2.138,
+        "onset_s": 76,
+        "initial_soc": 39.842,
+        "battery_capacity_wh": 542.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-049",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240237,
+        "severity": 0.4436,
+        "noise": 1.561,
+        "onset_s": 94,
+        "initial_soc": 43.47,
+        "battery_capacity_wh": 536.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-rules_only-050",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240238,
+        "severity": 0.5342,
+        "noise": 1.742,
+        "onset_s": 67,
+        "initial_soc": 40.462,
+        "battery_capacity_wh": 575.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-001",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240239,
+        "severity": 0.6889,
+        "noise": 0.474,
+        "onset_s": 84,
+        "initial_soc": 71.314,
+        "battery_capacity_wh": 711.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-002",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240240,
+        "severity": 0.4307,
+        "noise": 0.465,
+        "onset_s": 80,
+        "initial_soc": 60.504,
+        "battery_capacity_wh": 744.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-003",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240241,
+        "severity": 0.5565,
+        "noise": 0.391,
+        "onset_s": 108,
+        "initial_soc": 87.885,
+        "battery_capacity_wh": 651.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-004",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240242,
+        "severity": 0.481,
+        "noise": 0.735,
+        "onset_s": 104,
+        "initial_soc": 52.364,
+        "battery_capacity_wh": 564.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-005",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240243,
+        "severity": 0.7125,
+        "noise": 0.51,
+        "onset_s": 103,
+        "initial_soc": 54.779,
+        "battery_capacity_wh": 752.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-006",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240244,
+        "severity": 0.6807,
+        "noise": 0.969,
+        "onset_s": 109,
+        "initial_soc": 87.149,
+        "battery_capacity_wh": 577.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-007",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240245,
+        "severity": 0.5147,
+        "noise": 0.449,
+        "onset_s": 93,
+        "initial_soc": 58.431,
+        "battery_capacity_wh": 574.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-008",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240246,
+        "severity": 0.4699,
+        "noise": 0.19,
+        "onset_s": 118,
+        "initial_soc": 25.698,
+        "battery_capacity_wh": 933.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-009",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240247,
+        "severity": 0.4783,
+        "noise": 0.153,
+        "onset_s": 114,
+        "initial_soc": 25.701,
+        "battery_capacity_wh": 895.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-010",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240248,
+        "severity": 0.6167,
+        "noise": 0.063,
+        "onset_s": 116,
+        "initial_soc": 26.292,
+        "battery_capacity_wh": 917.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-011",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240249,
+        "severity": 0.6338,
+        "noise": 1.493,
+        "onset_s": 95,
+        "initial_soc": 38.814,
+        "battery_capacity_wh": 503.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-012",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240250,
+        "severity": 0.7007,
+        "noise": 1.678,
+        "onset_s": 84,
+        "initial_soc": 39.403,
+        "battery_capacity_wh": 574.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-013",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240251,
+        "severity": 0.5133,
+        "noise": 1.792,
+        "onset_s": 85,
+        "initial_soc": 44.884,
+        "battery_capacity_wh": 582.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    }
+  ]
+}

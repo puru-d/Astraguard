@@ -33,11 +33,11 @@ def detect(rows, bundle=None):
     evidence = []
     if latest.get("illumination") == "eclipse":
         evidence.append("Low generation occurs in reported eclipse; do not infer deployment failure from solar power alone.")
-    if latest.get("solar_input_w", 1200) < 800:
+    if latest.get("solar_input_w") is not None and latest["solar_input_w"] < 800:
         evidence.append("Solar generation is below 800 W.")
     if latest.get("payload_power_w") is not None and latest["payload_power_w"] > 850:
         evidence.append("Payload demand exceeds 850 W.")
-    if len(rows) >= 30 and rows[-1]["battery_soc_pct"] < rows[-30]["battery_soc_pct"]:
+    if len(rows) >= 30 and rows[-1].get("battery_soc_pct") is not None and rows[-30].get("battery_soc_pct") is not None and rows[-1]["battery_soc_pct"] < rows[-30]["battery_soc_pct"]:
         evidence.append("Battery charge has declined over the recent window.")
     if any(v is False for v in latest["sensor_validity"].values()):
         evidence.append("Some diagnostic sensors are unavailable.")

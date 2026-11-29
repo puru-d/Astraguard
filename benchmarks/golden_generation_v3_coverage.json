@@ -1,0 +1,33 @@
+{
+  "candidate_rejections": [
+    {
+      "group": "array_deployment",
+      "stage": "rules_only",
+      "tier": "stress",
+      "reason": "duplicate effective configuration"
+    }
+  ],
+  "counts": {
+    "rules_only": {
+      "array_deployment": 50,
+      "attitude_misalignment": 50,
+      "payload_overload": 50,
+      "battery_degradation": 50,
+      "normal_sunlight": 50,
+      "expected_eclipse": 50,
+      "missing_evidence": 50,
+      "low_battery_escalation": 50
+    },
+    "comparison": {
+      "array_deployment": 13,
+      "attitude_misalignment": 13,
+      "payload_overload": 13,
+      "battery_degradation": 13,
+      "normal_sunlight": 12,
+      "expected_eclipse": 12,
+      "missing_evidence": 12,
+      "low_battery_escalation": 12
+    }
+  },
+  "note": "Rejected candidates failed reference preflight or uniqueness; no detector or investigator output was used."
+}

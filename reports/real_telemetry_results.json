@@ -2,7 +2,7 @@
   "dataset": "NASA SMAP/MSL Telemanom, six-channel preselected pilot subset",
   "original": "https://github.com/khundman/telemanom",
   "protocol": "Per-channel first signal column only. First 70% train fits model/scaler; last 30% train sets 99th percentile threshold. Official test used only for scoring. Features causal. No point adjustment. Labels inclusive. Event recall requires >=1 flagged sample in true interval; delay conditional on detected events. This is not the full published benchmark or mission-wide performance.",
-  "python": "3.13.5",
+  "python": "3.12.0",
   "sklearn": "1.9.1",
   "results": [
     {
