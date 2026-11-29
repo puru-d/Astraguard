@@ -1,0 +1,6166 @@
+{
+  "name": "Paired comparison \u00b7 100 new cases",
+  "version": "all-v4",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": "golden_all_development_v4.json",
+  "parent_manifest_sha256": "711a2a2843b2cdecb71f28b7c61e499ad132589e649120310245ad0921d844ab",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic development cases; no independent human label review or confirmation claim.",
+    "Focused sets and stages reuse combined cases; do not count them as independent cases.",
+    "Inherited seed 42 overlaps detector validation; new seeds are disjoint from existing manifests."
+  ],
+  "cases": [
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-001",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240050,
+        "severity": 0.5691,
+        "noise": 1.065,
+        "onset_s": 69,
+        "initial_soc": 57.313,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-002",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240051,
+        "severity": 0.5598,
+        "noise": 0.84,
+        "onset_s": 74,
+        "initial_soc": 61.196,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-003",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240052,
+        "severity": 0.4322,
+        "noise": 0.628,
+        "onset_s": 68,
+        "initial_soc": 56.963,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-004",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240053,
+        "severity": 0.7172,
+        "noise": 0.848,
+        "onset_s": 84,
+        "initial_soc": 87.88,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-005",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240054,
+        "severity": 0.7078,
+        "noise": 0.936,
+        "onset_s": 66,
+        "initial_soc": 84.925,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-006",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240055,
+        "severity": 0.5269,
+        "noise": 0.829,
+        "onset_s": 92,
+        "initial_soc": 72.804,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240056,
+        "severity": 0.5058,
+        "noise": 0.351,
+        "onset_s": 74,
+        "initial_soc": 55.102,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-008",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240057,
+        "severity": 0.4153,
+        "noise": 0.218,
+        "onset_s": 87,
+        "initial_soc": 26.951,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-009",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240058,
+        "severity": 0.4281,
+        "noise": 0.113,
+        "onset_s": 80,
+        "initial_soc": 26.108,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-010",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240059,
+        "severity": 0.4499,
+        "noise": 0.136,
+        "onset_s": 94,
+        "initial_soc": 26.185,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-011",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240060,
+        "severity": 0.7224,
+        "noise": 1.489,
+        "onset_s": 86,
+        "initial_soc": 35.655,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-012",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240061,
+        "severity": 0.7313,
+        "noise": 1.973,
+        "onset_s": 77,
+        "initial_soc": 41.876,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-array_deployment-comparison-013",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240062,
+        "severity": 0.7298,
+        "noise": 1.775,
+        "onset_s": 65,
+        "initial_soc": 41.948,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-001",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240113,
+        "severity": 0.636,
+        "noise": 0.304,
+        "onset_s": 104,
+        "initial_soc": 61.548,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-002",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240114,
+        "severity": 0.4781,
+        "noise": 1.067,
+        "onset_s": 76,
+        "initial_soc": 67.529,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-003",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240115,
+        "severity": 0.5646,
+        "noise": 0.848,
+        "onset_s": 95,
+        "initial_soc": 49.831,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-004",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240116,
+        "severity": 0.6547,
+        "noise": 1.104,
+        "onset_s": 100,
+        "initial_soc": 74.375,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-005",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240117,
+        "severity": 0.4579,
+        "noise": 0.596,
+        "onset_s": 103,
+        "initial_soc": 64.008,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-006",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240118,
+        "severity": 0.4952,
+        "noise": 0.704,
+        "onset_s": 88,
+        "initial_soc": 80.858,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-007",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240119,
+        "severity": 0.7137,
+        "noise": 0.932,
+        "onset_s": 107,
+        "initial_soc": 71.212,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-008",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240120,
+        "severity": 0.3267,
+        "noise": 0.066,
+        "onset_s": 69,
+        "initial_soc": 27.499,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-009",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240121,
+        "severity": 0.3342,
+        "noise": 0.067,
+        "onset_s": 82,
+        "initial_soc": 26.311,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-010",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240122,
+        "severity": 0.3004,
+        "noise": 0.072,
+        "onset_s": 80,
+        "initial_soc": 26.135,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-011",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240123,
+        "severity": 0.8266,
+        "noise": 2.008,
+        "onset_s": 80,
+        "initial_soc": 40.058,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-012",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240124,
+        "severity": 0.8634,
+        "noise": 2.078,
+        "onset_s": 76,
+        "initial_soc": 41.37,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-attitude_misalignment-comparison-013",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 240125,
+        "severity": 0.8034,
+        "noise": 1.5,
+        "onset_s": 91,
+        "initial_soc": 38.416,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-001",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240176,
+        "severity": 0.6967,
+        "noise": 0.934,
+        "onset_s": 72,
+        "initial_soc": 69.472,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-002",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240177,
+        "severity": 0.5561,
+        "noise": 1.094,
+        "onset_s": 95,
+        "initial_soc": 68.698,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-003",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240178,
+        "severity": 0.6368,
+        "noise": 1.023,
+        "onset_s": 108,
+        "initial_soc": 77.367,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-004",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240179,
+        "severity": 0.5489,
+        "noise": 0.791,
+        "onset_s": 94,
+        "initial_soc": 79.165,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-005",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240180,
+        "severity": 0.5329,
+        "noise": 0.798,
+        "onset_s": 102,
+        "initial_soc": 54.77,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-006",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240181,
+        "severity": 0.6351,
+        "noise": 0.6,
+        "onset_s": 91,
+        "initial_soc": 52.026,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-007",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240182,
+        "severity": 0.6279,
+        "noise": 0.691,
+        "onset_s": 104,
+        "initial_soc": 83.897,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-008",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240183,
+        "severity": 0.291,
+        "noise": 0.091,
+        "onset_s": 104,
+        "initial_soc": 26.236,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-009",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240184,
+        "severity": 0.2912,
+        "noise": 0.052,
+        "onset_s": 68,
+        "initial_soc": 27.714,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-010",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240185,
+        "severity": 0.2551,
+        "noise": 0.096,
+        "onset_s": 79,
+        "initial_soc": 25.61,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-011",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240186,
+        "severity": 0.869,
+        "noise": 1.752,
+        "onset_s": 74,
+        "initial_soc": 37.904,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-012",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240187,
+        "severity": 0.9457,
+        "noise": 1.635,
+        "onset_s": 90,
+        "initial_soc": 37.533,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-payload_overload-comparison-013",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 240188,
+        "severity": 0.9254,
+        "noise": 2.06,
+        "onset_s": 104,
+        "initial_soc": 43.203,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-001",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240239,
+        "severity": 0.6889,
+        "noise": 0.474,
+        "onset_s": 84,
+        "initial_soc": 71.314,
+        "battery_capacity_wh": 711.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-002",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240240,
+        "severity": 0.4307,
+        "noise": 0.465,
+        "onset_s": 80,
+        "initial_soc": 60.504,
+        "battery_capacity_wh": 744.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-003",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240241,
+        "severity": 0.5565,
+        "noise": 0.391,
+        "onset_s": 108,
+        "initial_soc": 87.885,
+        "battery_capacity_wh": 651.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-004",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240242,
+        "severity": 0.481,
+        "noise": 0.735,
+        "onset_s": 104,
+        "initial_soc": 52.364,
+        "battery_capacity_wh": 564.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-005",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240243,
+        "severity": 0.7125,
+        "noise": 0.51,
+        "onset_s": 103,
+        "initial_soc": 54.779,
+        "battery_capacity_wh": 752.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-006",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240244,
+        "severity": 0.6807,
+        "noise": 0.969,
+        "onset_s": 109,
+        "initial_soc": 87.149,
+        "battery_capacity_wh": 577.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-007",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240245,
+        "severity": 0.5147,
+        "noise": 0.449,
+        "onset_s": 93,
+        "initial_soc": 58.431,
+        "battery_capacity_wh": 574.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-008",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240246,
+        "severity": 0.4699,
+        "noise": 0.19,
+        "onset_s": 118,
+        "initial_soc": 25.698,
+        "battery_capacity_wh": 933.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-009",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240247,
+        "severity": 0.4783,
+        "noise": 0.153,
+        "onset_s": 114,
+        "initial_soc": 25.701,
+        "battery_capacity_wh": 895.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-010",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240248,
+        "severity": 0.6167,
+        "noise": 0.063,
+        "onset_s": 116,
+        "initial_soc": 26.292,
+        "battery_capacity_wh": 917.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-011",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240249,
+        "severity": 0.6338,
+        "noise": 1.493,
+        "onset_s": 95,
+        "initial_soc": 38.814,
+        "battery_capacity_wh": 503.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-012",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240250,
+        "severity": 0.7007,
+        "noise": 1.678,
+        "onset_s": 84,
+        "initial_soc": 39.403,
+        "battery_capacity_wh": 574.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-battery_degradation-comparison-013",
+      "config": {
+        "fault": "battery_degradation",
+        "seed": 240251,
+        "severity": 0.5133,
+        "noise": 1.792,
+        "onset_s": 85,
+        "initial_soc": 44.884,
+        "battery_capacity_wh": 582.0,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "battery_degradation",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-002",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 1.5,
+            "rationale": "Excess charge loss with respect to nominal capacity supports degradation."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "battery_degradation"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-001",
+      "config": {
+        "fault": "normal",
+        "seed": 240302,
+        "severity": 0.4591,
+        "noise": 0.552,
+        "onset_s": 74,
+        "initial_soc": 63.827,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-002",
+      "config": {
+        "fault": "normal",
+        "seed": 240303,
+        "severity": 0.433,
+        "noise": 0.444,
+        "onset_s": 94,
+        "initial_soc": 58.265,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-003",
+      "config": {
+        "fault": "normal",
+        "seed": 240304,
+        "severity": 0.6068,
+        "noise": 0.826,
+        "onset_s": 98,
+        "initial_soc": 73.432,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-004",
+      "config": {
+        "fault": "normal",
+        "seed": 240305,
+        "severity": 0.5142,
+        "noise": 0.756,
+        "onset_s": 99,
+        "initial_soc": 60.822,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-005",
+      "config": {
+        "fault": "normal",
+        "seed": 240306,
+        "severity": 0.5718,
+        "noise": 0.994,
+        "onset_s": 84,
+        "initial_soc": 64.824,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-006",
+      "config": {
+        "fault": "normal",
+        "seed": 240307,
+        "severity": 0.6844,
+        "noise": 0.786,
+        "onset_s": 78,
+        "initial_soc": 85.278,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-007",
+      "config": {
+        "fault": "normal",
+        "seed": 240308,
+        "severity": 0.5875,
+        "noise": 0.126,
+        "onset_s": 88,
+        "initial_soc": 26.575,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-008",
+      "config": {
+        "fault": "normal",
+        "seed": 240309,
+        "severity": 0.659,
+        "noise": 0.111,
+        "onset_s": 103,
+        "initial_soc": 27.259,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-009",
+      "config": {
+        "fault": "normal",
+        "seed": 240310,
+        "severity": 0.6647,
+        "noise": 0.236,
+        "onset_s": 83,
+        "initial_soc": 26.931,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-010",
+      "config": {
+        "fault": "normal",
+        "seed": 240311,
+        "severity": 0.4506,
+        "noise": 2.084,
+        "onset_s": 91,
+        "initial_soc": 37.749,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-011",
+      "config": {
+        "fault": "normal",
+        "seed": 240312,
+        "severity": 0.4923,
+        "noise": 1.532,
+        "onset_s": 107,
+        "initial_soc": 43.151,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-012",
+      "config": {
+        "fault": "normal",
+        "seed": 240313,
+        "severity": 0.4995,
+        "noise": 2.144,
+        "onset_s": 69,
+        "initial_soc": 35.935,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-001",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240364,
+        "severity": 0.6935,
+        "noise": 0.736,
+        "onset_s": 105,
+        "initial_soc": 50.553,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-002",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240365,
+        "severity": 0.6326,
+        "noise": 1.125,
+        "onset_s": 71,
+        "initial_soc": 53.908,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-003",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240366,
+        "severity": 0.467,
+        "noise": 0.378,
+        "onset_s": 87,
+        "initial_soc": 54.647,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-004",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240367,
+        "severity": 0.5057,
+        "noise": 0.584,
+        "onset_s": 73,
+        "initial_soc": 78.972,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-005",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240368,
+        "severity": 0.6236,
+        "noise": 0.531,
+        "onset_s": 103,
+        "initial_soc": 60.554,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-006",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240369,
+        "severity": 0.6163,
+        "noise": 0.811,
+        "onset_s": 67,
+        "initial_soc": 72.396,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-007",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240370,
+        "severity": 0.6356,
+        "noise": 0.244,
+        "onset_s": 115,
+        "initial_soc": 27.354,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-008",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240371,
+        "severity": 0.5489,
+        "noise": 0.222,
+        "onset_s": 117,
+        "initial_soc": 25.956,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-009",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240372,
+        "severity": 0.4618,
+        "noise": 0.067,
+        "onset_s": 114,
+        "initial_soc": 27.208,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-010",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240373,
+        "severity": 0.5654,
+        "noise": 1.653,
+        "onset_s": 87,
+        "initial_soc": 43.967,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-011",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240374,
+        "severity": 0.5516,
+        "noise": 1.498,
+        "onset_s": 104,
+        "initial_soc": 42.477,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-012",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240375,
+        "severity": 0.5326,
+        "noise": 1.735,
+        "onset_s": 107,
+        "initial_soc": 35.649,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-001",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240426,
+        "severity": 0.6815,
+        "noise": 0.479,
+        "onset_s": 74,
+        "initial_soc": 61.313,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-002",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240427,
+        "severity": 0.4507,
+        "noise": 0.542,
+        "onset_s": 85,
+        "initial_soc": 54.282,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-003",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240428,
+        "severity": 0.4894,
+        "noise": 0.302,
+        "onset_s": 82,
+        "initial_soc": 50.589,
+        "battery_capacity_wh": null,
+        "missing": [
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-004",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240429,
+        "severity": 0.4615,
+        "noise": 1.145,
+        "onset_s": 71,
+        "initial_soc": 58.65,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_input_w"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-005",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240430,
+        "severity": 0.6012,
+        "noise": 1.135,
+        "onset_s": 92,
+        "initial_soc": 57.023,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-006",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240431,
+        "severity": 0.6312,
+        "noise": 0.539,
+        "onset_s": 110,
+        "initial_soc": 62.921,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240432,
+        "severity": 0.4837,
+        "noise": 0.228,
+        "onset_s": 107,
+        "initial_soc": 26.408,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-008",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240433,
+        "severity": 0.7174,
+        "noise": 0.182,
+        "onset_s": 104,
+        "initial_soc": 27.247,
+        "battery_capacity_wh": null,
+        "missing": [
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-009",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240434,
+        "severity": 0.5873,
+        "noise": 0.152,
+        "onset_s": 80,
+        "initial_soc": 26.884,
+        "battery_capacity_wh": null,
+        "missing": [
+          "battery_soc_pct"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-010",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240435,
+        "severity": 0.695,
+        "noise": 1.755,
+        "onset_s": 95,
+        "initial_soc": 40.509,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct",
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-011",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240436,
+        "severity": 0.4698,
+        "noise": 1.598,
+        "onset_s": 105,
+        "initial_soc": 38.74,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct",
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-missing_evidence-comparison-012",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240437,
+        "severity": 0.535,
+        "noise": 1.946,
+        "onset_s": 87,
+        "initial_soc": 35.288,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct",
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic sensor is missing; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-001",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240488,
+        "severity": 0.4827,
+        "noise": 0.757,
+        "onset_s": 72,
+        "initial_soc": 21.066,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-002",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240489,
+        "severity": 0.5455,
+        "noise": 0.355,
+        "onset_s": 98,
+        "initial_soc": 22.265,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-003",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240490,
+        "severity": 0.6631,
+        "noise": 0.316,
+        "onset_s": 78,
+        "initial_soc": 19.542,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-004",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240491,
+        "severity": 0.4863,
+        "noise": 0.598,
+        "onset_s": 69,
+        "initial_soc": 23.482,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-005",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240492,
+        "severity": 0.6361,
+        "noise": 0.94,
+        "onset_s": 102,
+        "initial_soc": 21.111,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-006",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240493,
+        "severity": 0.4603,
+        "noise": 0.872,
+        "onset_s": 99,
+        "initial_soc": 23.436,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240494,
+        "severity": 0.5069,
+        "noise": 0.138,
+        "onset_s": 107,
+        "initial_soc": 24.459,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-008",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240495,
+        "severity": 0.6833,
+        "noise": 0.096,
+        "onset_s": 86,
+        "initial_soc": 24.66,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-009",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240496,
+        "severity": 0.558,
+        "noise": 0.176,
+        "onset_s": 89,
+        "initial_soc": 24.155,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-010",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240497,
+        "severity": 0.6203,
+        "noise": 1.501,
+        "onset_s": 65,
+        "initial_soc": 14.535,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-011",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240498,
+        "severity": 0.4406,
+        "noise": 1.651,
+        "onset_s": 92,
+        "initial_soc": 16.154,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-012",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240499,
+        "severity": 0.4737,
+        "noise": 2.12,
+        "onset_s": 103,
+        "initial_soc": 16.499,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    }
+  ]
+}

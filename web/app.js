@@ -1,8 +1,11 @@
 'use strict';
+const goldenScript = document.createElement('script');
+goldenScript.src = '/assets/golden.js';
+document.head.appendChild(goldenScript);
 const $ = id => document.getElementById(id);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pretty = value => escapeHtml(JSON.stringify(value, null, 2));
-const names = {array_deployment:'Solar-array deployment fault',attitude_misalignment:'Sun-pointing misalignment',payload_overload:'Excessive payload demand',normal:'Nominal / expected context',unknown:'Insufficient evidence · escalate'};
+const names = {array_deployment:'Solar-array deployment fault',attitude_misalignment:'Sun-pointing misalignment',payload_overload:'Excessive payload demand',battery_degradation:'Battery degradation · escalate',normal:'Nominal / expected context',unknown:'Insufficient evidence · escalate'};
 let incident = null, connected = false, pending = false, recorded = false;
 async function api(path, body) {
   const response = await fetch(path, body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});

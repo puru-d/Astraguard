@@ -128,7 +128,7 @@ def test_api_routes_and_validation(tmp_path, monkeypatch):
     result = client.post(f"/api/incidents/{created['id']}/investigate", json={"mode": "rules"}).json()
     assert result["status"] == "awaiting_approval"
     assert client.get("/api/incidents/not-found").status_code == 404
-    assert len(client.get("/api/procedures").json()) == 8
+    assert len(client.get("/api/procedures").json()) == 9
 
 def test_corpus_action_coverage_and_actual_retrieval():
     from astraguard.knowledge import search

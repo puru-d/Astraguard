@@ -1,0 +1,4189 @@
+{
+  "name": "Expected eclipse",
+  "version": "all-v4",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": "golden_all_development_v4.json",
+  "parent_manifest_sha256": "711a2a2843b2cdecb71f28b7c61e499ad132589e649120310245ad0921d844ab",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic development cases; no independent human label review or confirmation claim.",
+    "Focused sets and stages reuse combined cases; do not count them as independent cases.",
+    "Inherited seed 42 overlaps detector validation; new seeds are disjoint from existing manifests."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-eclipse-005",
+      "config": {
+        "fault": "eclipse",
+        "seed": 20004,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic expected eclipse with adequate battery charge.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Expected eclipse is not a deployment fault; monitor battery state."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-02",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70041,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-03",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70042,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-04",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70043,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-05",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70044,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-06",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70045,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-07",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70046,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-08",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70047,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-09",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70048,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-10",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70049,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "battery-development-005",
+      "config": {
+        "fault": "eclipse",
+        "seed": 50004,
+        "severity": 0.7,
+        "noise": 0.6,
+        "onset_s": 90,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_eclipse synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 0.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "lt",
+            "value": 1.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "battery-development-006",
+      "config": {
+        "fault": "eclipse",
+        "seed": 50005,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_eclipse synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "valid_window",
+            "operator": "eq",
+            "value": 1.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "ge",
+            "value": 0.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "battery_trend",
+            "sensor": "discharge_ratio",
+            "operator": "lt",
+            "value": 1.5,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-001",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240314,
+        "severity": 0.5895,
+        "noise": 1.085,
+        "onset_s": 78,
+        "initial_soc": 68.147,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-002",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240315,
+        "severity": 0.6016,
+        "noise": 1.013,
+        "onset_s": 71,
+        "initial_soc": 80.615,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-003",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240316,
+        "severity": 0.4304,
+        "noise": 0.426,
+        "onset_s": 100,
+        "initial_soc": 85.57,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-004",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240317,
+        "severity": 0.4522,
+        "noise": 1.134,
+        "onset_s": 102,
+        "initial_soc": 79.382,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-005",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240318,
+        "severity": 0.4849,
+        "noise": 0.742,
+        "onset_s": 67,
+        "initial_soc": 61.902,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-006",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240319,
+        "severity": 0.4593,
+        "noise": 0.353,
+        "onset_s": 79,
+        "initial_soc": 79.348,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-007",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240320,
+        "severity": 0.5421,
+        "noise": 0.723,
+        "onset_s": 90,
+        "initial_soc": 54.568,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-008",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240321,
+        "severity": 0.5407,
+        "noise": 0.331,
+        "onset_s": 70,
+        "initial_soc": 86.446,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-009",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240322,
+        "severity": 0.5179,
+        "noise": 0.927,
+        "onset_s": 66,
+        "initial_soc": 53.953,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-010",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240323,
+        "severity": 0.697,
+        "noise": 1.05,
+        "onset_s": 67,
+        "initial_soc": 64.535,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-011",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240324,
+        "severity": 0.6288,
+        "noise": 0.514,
+        "onset_s": 92,
+        "initial_soc": 66.73,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-012",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240325,
+        "severity": 0.6749,
+        "noise": 0.48,
+        "onset_s": 98,
+        "initial_soc": 72.942,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-013",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240326,
+        "severity": 0.7159,
+        "noise": 0.55,
+        "onset_s": 76,
+        "initial_soc": 68.224,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-014",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240327,
+        "severity": 0.53,
+        "noise": 1.141,
+        "onset_s": 78,
+        "initial_soc": 56.09,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-015",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240328,
+        "severity": 0.6003,
+        "noise": 0.398,
+        "onset_s": 101,
+        "initial_soc": 70.497,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-016",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240329,
+        "severity": 0.4344,
+        "noise": 1.112,
+        "onset_s": 108,
+        "initial_soc": 62.723,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-017",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240330,
+        "severity": 0.6015,
+        "noise": 1.053,
+        "onset_s": 86,
+        "initial_soc": 56.087,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-018",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240331,
+        "severity": 0.6329,
+        "noise": 1.08,
+        "onset_s": 107,
+        "initial_soc": 77.233,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-019",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240332,
+        "severity": 0.6258,
+        "noise": 0.933,
+        "onset_s": 68,
+        "initial_soc": 63.462,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-020",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240333,
+        "severity": 0.6533,
+        "noise": 0.749,
+        "onset_s": 78,
+        "initial_soc": 60.61,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-021",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240334,
+        "severity": 0.5768,
+        "noise": 0.689,
+        "onset_s": 72,
+        "initial_soc": 83.417,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-022",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240335,
+        "severity": 0.4456,
+        "noise": 0.929,
+        "onset_s": 106,
+        "initial_soc": 86.549,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-023",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240336,
+        "severity": 0.5547,
+        "noise": 0.628,
+        "onset_s": 106,
+        "initial_soc": 72.815,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-024",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240337,
+        "severity": 0.6568,
+        "noise": 0.761,
+        "onset_s": 76,
+        "initial_soc": 80.244,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-025",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240338,
+        "severity": 0.5218,
+        "noise": 0.459,
+        "onset_s": 71,
+        "initial_soc": 78.644,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-026",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240339,
+        "severity": 0.5673,
+        "noise": 0.423,
+        "onset_s": 97,
+        "initial_soc": 76.874,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-027",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240340,
+        "severity": 0.5099,
+        "noise": 0.882,
+        "onset_s": 103,
+        "initial_soc": 81.403,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-028",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240341,
+        "severity": 0.58,
+        "noise": 0.46,
+        "onset_s": 87,
+        "initial_soc": 50.991,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-029",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240342,
+        "severity": 0.6066,
+        "noise": 1.195,
+        "onset_s": 65,
+        "initial_soc": 50.939,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-030",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240343,
+        "severity": 0.5844,
+        "noise": 1.012,
+        "onset_s": 88,
+        "initial_soc": 72.081,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-031",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240344,
+        "severity": 0.4709,
+        "noise": 0.076,
+        "onset_s": 114,
+        "initial_soc": 26.551,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-032",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240345,
+        "severity": 0.5088,
+        "noise": 0.159,
+        "onset_s": 116,
+        "initial_soc": 27.741,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-033",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240346,
+        "severity": 0.5124,
+        "noise": 0.247,
+        "onset_s": 117,
+        "initial_soc": 26.965,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-034",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240347,
+        "severity": 0.4674,
+        "noise": 0.174,
+        "onset_s": 118,
+        "initial_soc": 27.072,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-035",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240348,
+        "severity": 0.595,
+        "noise": 0.065,
+        "onset_s": 118,
+        "initial_soc": 25.703,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-036",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240349,
+        "severity": 0.4822,
+        "noise": 0.158,
+        "onset_s": 114,
+        "initial_soc": 25.877,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-037",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240350,
+        "severity": 0.5266,
+        "noise": 0.15,
+        "onset_s": 114,
+        "initial_soc": 26.054,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-038",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240351,
+        "severity": 0.4402,
+        "noise": 0.067,
+        "onset_s": 118,
+        "initial_soc": 25.858,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-039",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240352,
+        "severity": 0.691,
+        "noise": 0.226,
+        "onset_s": 115,
+        "initial_soc": 26.449,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-040",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240353,
+        "severity": 0.5833,
+        "noise": 0.186,
+        "onset_s": 115,
+        "initial_soc": 25.765,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-041",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240354,
+        "severity": 0.6765,
+        "noise": 1.546,
+        "onset_s": 77,
+        "initial_soc": 36.561,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-042",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240355,
+        "severity": 0.5645,
+        "noise": 1.528,
+        "onset_s": 101,
+        "initial_soc": 36.925,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-043",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240356,
+        "severity": 0.4934,
+        "noise": 1.686,
+        "onset_s": 110,
+        "initial_soc": 41.142,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-044",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240357,
+        "severity": 0.5151,
+        "noise": 1.813,
+        "onset_s": 91,
+        "initial_soc": 43.006,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-045",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240358,
+        "severity": 0.5653,
+        "noise": 1.88,
+        "onset_s": 103,
+        "initial_soc": 36.228,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-046",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240359,
+        "severity": 0.4607,
+        "noise": 1.667,
+        "onset_s": 72,
+        "initial_soc": 37.01,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-047",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240360,
+        "severity": 0.5269,
+        "noise": 1.675,
+        "onset_s": 76,
+        "initial_soc": 41.636,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-048",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240361,
+        "severity": 0.6649,
+        "noise": 1.483,
+        "onset_s": 95,
+        "initial_soc": 42.264,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-049",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240362,
+        "severity": 0.6139,
+        "noise": 1.536,
+        "onset_s": 99,
+        "initial_soc": 35.542,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-rules_only-050",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240363,
+        "severity": 0.6973,
+        "noise": 1.731,
+        "onset_s": 98,
+        "initial_soc": 36.794,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-001",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240364,
+        "severity": 0.6935,
+        "noise": 0.736,
+        "onset_s": 105,
+        "initial_soc": 50.553,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-002",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240365,
+        "severity": 0.6326,
+        "noise": 1.125,
+        "onset_s": 71,
+        "initial_soc": 53.908,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-003",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240366,
+        "severity": 0.467,
+        "noise": 0.378,
+        "onset_s": 87,
+        "initial_soc": 54.647,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-004",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240367,
+        "severity": 0.5057,
+        "noise": 0.584,
+        "onset_s": 73,
+        "initial_soc": 78.972,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-005",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240368,
+        "severity": 0.6236,
+        "noise": 0.531,
+        "onset_s": 103,
+        "initial_soc": 60.554,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-006",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240369,
+        "severity": 0.6163,
+        "noise": 0.811,
+        "onset_s": 67,
+        "initial_soc": 72.396,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-007",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240370,
+        "severity": 0.6356,
+        "noise": 0.244,
+        "onset_s": 115,
+        "initial_soc": 27.354,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-008",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240371,
+        "severity": 0.5489,
+        "noise": 0.222,
+        "onset_s": 117,
+        "initial_soc": 25.956,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-009",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240372,
+        "severity": 0.4618,
+        "noise": 0.067,
+        "onset_s": 114,
+        "initial_soc": 27.208,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-010",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240373,
+        "severity": 0.5654,
+        "noise": 1.653,
+        "onset_s": 87,
+        "initial_soc": 43.967,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-011",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240374,
+        "severity": 0.5516,
+        "noise": 1.498,
+        "onset_s": 104,
+        "initial_soc": 42.477,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "expanded-v4-expected_eclipse-comparison-012",
+      "config": {
+        "fault": "eclipse",
+        "seed": 240375,
+        "severity": 0.5326,
+        "noise": 1.735,
+        "onset_s": 107,
+        "initial_soc": 35.649,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "expected_eclipse"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "manifest": "golden_stage_comparison_100_v4.json",
+  "manifest_sha256": "da58e769dc0b509753b4401222619f04f749f021d01c2c1d374923bb7c9c9f75",
+  "run_id": "82c30a3bd3760af7508c9bcdb221d25b02fbcfa696d36369398f130f2b14ecb5",
+  "model": "gpt-4.1-mini",
+  "updated_utc": "2026-11-29T11:10:24.088064+00:00",
+  "paid_status": "blocked",
+  "block_reason": "credit_balance_exhausted",
+  "matched_attempts": 0,
+  "matched_results": {
+    "rules": {
+      "planned": 0,
+      "attempted": 0,
+      "errors": 0,
+      "task_successes": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_cost_usd": null
+    },
+    "rag": {
+      "planned": 0,
+      "attempted": 0,
+      "errors": 0,
+      "task_successes": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_cost_usd": null
+    },
+    "deepagents": {
+      "planned": 0,
+      "attempted": 0,
+      "errors": 0,
+      "task_successes": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_cost_usd": null
+    }
+  },
+  "modes": {
+    "rules": {
+      "planned": 100,
+      "attempted": 100,
+      "errors": 0,
+      "task_successes": 37,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_cost_usd": null
+    },
+    "rag": {
+      "planned": 100,
+      "attempted": 0,
+      "errors": 0,
+      "task_successes": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_cost_usd": null
+    },
+    "deepagents": {
+      "planned": 100,
+      "attempted": 0,
+      "errors": 0,
+      "task_successes": 0,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "estimated_cost_usd": null
+    }
+  }
+}

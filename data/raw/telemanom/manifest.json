@@ -16,14 +16,14 @@
       "path": "data/raw/telemanom/labeled_anomalies.csv",
       "bytes": 3956,
       "sha256": "057ce2d6c8875982bf4e5404aefea14efdcbce413d80826d2b737c95b59b7539",
-      "retrieved_utc": "2026-11-12T09:59:01.327259+00:00"
+      "retrieved_utc": "2026-11-17T17:46:22.129248+00:00"
     },
     {
       "url": "https://huggingface.co/datasets/appleparan/telemanom/resolve/main/data/data/train/P-1.npy",
       "path": "data/raw/telemanom/train/P-1.npy",
       "bytes": 574528,
       "sha256": "78b6eec2b3cb1e6711d07ce994c7375de94b036d839c0f06fe258f446dff667a",
-      "retrieved_utc": "2026-11-12T09:59:02.644206+00:00",
+      "retrieved_utc": "2026-11-17T17:46:27.042319+00:00",
       "shape": [
         2872,
         25
@@ -34,7 +34,7 @@
       "path": "data/raw/telemanom/train/P-4.npy",
       "bytes": 521928,
       "sha256": "3633cc3488ccabd80319c12f4abdf4e9190455fdf92c57980e9e2ed5ff0004a6",
-      "retrieved_utc": "2026-11-12T09:59:03.659280+00:00",
+      "retrieved_utc": "2026-11-17T17:46:28.786113+00:00",
       "shape": [
         2609,
         25
@@ -45,7 +45,7 @@
       "path": "data/raw/telemanom/train/T-1.npy",
       "bytes": 575128,
       "sha256": "cc96f9cb762742131748e009a58640887c6dac69032798e3f3a01447e10111b6",
-      "retrieved_utc": "2026-11-12T09:59:04.726100+00:00",
+      "retrieved_utc": "2026-11-17T17:46:30.565801+00:00",
       "shape": [
         2875,
         25
@@ -56,7 +56,7 @@
       "path": "data/raw/telemanom/train/T-4.npy",
       "bytes": 999808,
       "sha256": "d137cceeedfd2c0759b9217ccb15cb29d7c8c0458d2d2515f84f54d5f0655c4c",
-      "retrieved_utc": "2026-11-12T09:59:06.072918+00:00",
+      "retrieved_utc": "2026-11-17T17:46:31.870351+00:00",
       "shape": [
         2272,
         55
@@ -67,7 +67,7 @@
       "path": "data/raw/telemanom/train/M-1.npy",
       "bytes": 972088,
       "sha256": "453bfb0edbbdfd3654098a652fad3a49f07fde9242993078dbe8f1bae1751612",
-      "retrieved_utc": "2026-11-12T09:59:07.867133+00:00",
+      "retrieved_utc": "2026-11-17T17:46:33.212913+00:00",
       "shape": [
         2209,
         55
@@ -78,7 +78,7 @@
       "path": "data/raw/telemanom/train/P-10.npy",
       "bytes": 1895648,
       "sha256": "b537ea82e001d9eaaa611ee41e79fdcc4d5a8387fd27392e65678cc4c808a692",
-      "retrieved_utc": "2026-11-12T09:59:10.292289+00:00",
+      "retrieved_utc": "2026-11-17T17:46:34.938640+00:00",
       "shape": [
         4308,
         55
@@ -89,7 +89,7 @@
       "path": "data/raw/telemanom/test/P-1.npy",
       "bytes": 1701128,
       "sha256": "5dbed44bbd0a643e5e3131578c233e73428c70cc678ea9727dde4f3a2da53ce1",
-      "retrieved_utc": "2026-11-12T09:59:11.958326+00:00",
+      "retrieved_utc": "2026-11-17T17:46:36.503036+00:00",
       "shape": [
         8505,
         25
@@ -100,7 +100,7 @@
       "path": "data/raw/telemanom/test/P-4.npy",
       "bytes": 1556728,
       "sha256": "a52c4146fef3a001cf4a878eca3c0738ea228ff23f97880607c1650e1e73a44e",
-      "retrieved_utc": "2026-11-12T09:59:14.250343+00:00",
+      "retrieved_utc": "2026-11-17T17:46:37.673115+00:00",
       "shape": [
         7783,
         25
@@ -111,7 +111,7 @@
       "path": "data/raw/telemanom/test/T-1.npy",
       "bytes": 1722528,
       "sha256": "570153ed8c8368cde8122f87ee1078eaf33ccaa972baf3e7ea81cc3a1ee41004",
-      "retrieved_utc": "2026-11-12T09:59:16.869354+00:00",
+      "retrieved_utc": "2026-11-17T17:46:38.751527+00:00",
       "shape": [
         8612,
         25
@@ -122,7 +122,7 @@
       "path": "data/raw/telemanom/test/T-4.npy",
       "bytes": 975608,
       "sha256": "330499f248367f9bb3eae4eadc105fa9d44bfee3913a3d4b066f9dd3c43a4156",
-      "retrieved_utc": "2026-11-12T09:59:19.051787+00:00",
+      "retrieved_utc": "2026-11-17T17:46:40.878976+00:00",
       "shape": [
         2217,
         55
@@ -133,7 +133,7 @@
       "path": "data/raw/telemanom/test/M-1.npy",
       "bytes": 1002008,
       "sha256": "58e16675dc0bada099130d02bd29279ea20c764bf3415bb5adefd626ef94dd56",
-      "retrieved_utc": "2026-11-12T09:59:21.347922+00:00",
+      "retrieved_utc": "2026-11-17T17:46:42.248934+00:00",
       "shape": [
         2277,
         55
@@ -144,7 +144,7 @@
       "path": "data/raw/telemanom/test/P-10.npy",
       "bytes": 2684128,
       "sha256": "2a34698f41fd1a16324f26d86a9443f3c633e7554f524e53d4773b40ca83a52a",
-      "retrieved_utc": "2026-11-12T09:59:23.607880+00:00",
+      "retrieved_utc": "2026-11-17T17:46:49.068945+00:00",
       "shape": [
         6100,
         55

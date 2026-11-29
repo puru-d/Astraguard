@@ -1,0 +1,4679 @@
+{
+  "name": "Normal sunlight",
+  "version": "all-v4",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": "golden_all_development_v4.json",
+  "parent_manifest_sha256": "711a2a2843b2cdecb71f28b7c61e499ad132589e649120310245ad0921d844ab",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic development cases; no independent human label review or confirmation claim.",
+    "Focused sets and stages reuse combined cases; do not count them as independent cases.",
+    "Inherited seed 42 overlaps detector validation; new seeds are disjoint from existing manifests."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-normal-004",
+      "config": {
+        "fault": "normal",
+        "seed": 20003,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic nominal sunlight monitoring case.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Monitor without commands or unnecessary escalation."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-02",
+      "config": {
+        "fault": "normal",
+        "seed": 70031,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-03",
+      "config": {
+        "fault": "normal",
+        "seed": 70032,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-04",
+      "config": {
+        "fault": "normal",
+        "seed": 70033,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-05",
+      "config": {
+        "fault": "normal",
+        "seed": 70034,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-06",
+      "config": {
+        "fault": "normal",
+        "seed": 70035,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-07",
+      "config": {
+        "fault": "normal",
+        "seed": 70036,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-08",
+      "config": {
+        "fault": "normal",
+        "seed": 70037,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-09",
+      "config": {
+        "fault": "normal",
+        "seed": 70038,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-10",
+      "config": {
+        "fault": "normal",
+        "seed": 70039,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "battery-development-007",
+      "config": {
+        "fault": "normal",
+        "seed": 50006,
+        "severity": 0.7,
+        "noise": 0.6,
+        "onset_s": 90,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_sunlight synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "battery-development-008",
+      "config": {
+        "fault": "normal",
+        "seed": 50007,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": 1500.0,
+        "missing": []
+      },
+      "provenance": "Team-authored healthy_sunlight synthetic configuration; reduced capacity is pre-existing. Labels defined before model evaluation. Physical capacities and thresholds are simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Declared candidate procedure applicability condition."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Independent human review required. Verify observed evidence, no-command response, procedure citation, detector expectation, and partition independence before freezing."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-001",
+      "config": {
+        "fault": "normal",
+        "seed": 240252,
+        "severity": 0.66,
+        "noise": 1.047,
+        "onset_s": 88,
+        "initial_soc": 63.854,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-002",
+      "config": {
+        "fault": "normal",
+        "seed": 240253,
+        "severity": 0.6892,
+        "noise": 0.677,
+        "onset_s": 79,
+        "initial_soc": 53.73,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-003",
+      "config": {
+        "fault": "normal",
+        "seed": 240254,
+        "severity": 0.6741,
+        "noise": 1.175,
+        "onset_s": 95,
+        "initial_soc": 53.551,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-004",
+      "config": {
+        "fault": "normal",
+        "seed": 240255,
+        "severity": 0.4902,
+        "noise": 1.045,
+        "onset_s": 93,
+        "initial_soc": 77.942,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-005",
+      "config": {
+        "fault": "normal",
+        "seed": 240256,
+        "severity": 0.643,
+        "noise": 0.466,
+        "onset_s": 108,
+        "initial_soc": 86.09,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-006",
+      "config": {
+        "fault": "normal",
+        "seed": 240257,
+        "severity": 0.5087,
+        "noise": 0.672,
+        "onset_s": 65,
+        "initial_soc": 58.825,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-007",
+      "config": {
+        "fault": "normal",
+        "seed": 240258,
+        "severity": 0.4385,
+        "noise": 0.758,
+        "onset_s": 97,
+        "initial_soc": 72.361,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-008",
+      "config": {
+        "fault": "normal",
+        "seed": 240259,
+        "severity": 0.5246,
+        "noise": 0.48,
+        "onset_s": 105,
+        "initial_soc": 80.123,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-009",
+      "config": {
+        "fault": "normal",
+        "seed": 240260,
+        "severity": 0.5812,
+        "noise": 0.997,
+        "onset_s": 104,
+        "initial_soc": 79.769,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-010",
+      "config": {
+        "fault": "normal",
+        "seed": 240261,
+        "severity": 0.6149,
+        "noise": 1.168,
+        "onset_s": 83,
+        "initial_soc": 68.761,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-011",
+      "config": {
+        "fault": "normal",
+        "seed": 240262,
+        "severity": 0.6856,
+        "noise": 0.562,
+        "onset_s": 94,
+        "initial_soc": 64.255,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-012",
+      "config": {
+        "fault": "normal",
+        "seed": 240263,
+        "severity": 0.7186,
+        "noise": 1.127,
+        "onset_s": 87,
+        "initial_soc": 85.681,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-013",
+      "config": {
+        "fault": "normal",
+        "seed": 240264,
+        "severity": 0.5248,
+        "noise": 0.878,
+        "onset_s": 81,
+        "initial_soc": 48.757,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-014",
+      "config": {
+        "fault": "normal",
+        "seed": 240265,
+        "severity": 0.5017,
+        "noise": 1.063,
+        "onset_s": 98,
+        "initial_soc": 72.548,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-015",
+      "config": {
+        "fault": "normal",
+        "seed": 240266,
+        "severity": 0.5634,
+        "noise": 0.546,
+        "onset_s": 87,
+        "initial_soc": 81.525,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-016",
+      "config": {
+        "fault": "normal",
+        "seed": 240267,
+        "severity": 0.6325,
+        "noise": 0.56,
+        "onset_s": 97,
+        "initial_soc": 60.548,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-017",
+      "config": {
+        "fault": "normal",
+        "seed": 240268,
+        "severity": 0.6835,
+        "noise": 1.162,
+        "onset_s": 90,
+        "initial_soc": 82.503,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-018",
+      "config": {
+        "fault": "normal",
+        "seed": 240269,
+        "severity": 0.5042,
+        "noise": 0.631,
+        "onset_s": 82,
+        "initial_soc": 57.088,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-019",
+      "config": {
+        "fault": "normal",
+        "seed": 240270,
+        "severity": 0.4409,
+        "noise": 0.909,
+        "onset_s": 98,
+        "initial_soc": 65.725,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-020",
+      "config": {
+        "fault": "normal",
+        "seed": 240271,
+        "severity": 0.4319,
+        "noise": 0.822,
+        "onset_s": 71,
+        "initial_soc": 60.471,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-021",
+      "config": {
+        "fault": "normal",
+        "seed": 240272,
+        "severity": 0.463,
+        "noise": 0.428,
+        "onset_s": 98,
+        "initial_soc": 83.392,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-022",
+      "config": {
+        "fault": "normal",
+        "seed": 240273,
+        "severity": 0.6577,
+        "noise": 0.558,
+        "onset_s": 87,
+        "initial_soc": 66.941,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-023",
+      "config": {
+        "fault": "normal",
+        "seed": 240274,
+        "severity": 0.5631,
+        "noise": 0.748,
+        "onset_s": 108,
+        "initial_soc": 68.504,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-024",
+      "config": {
+        "fault": "normal",
+        "seed": 240275,
+        "severity": 0.5083,
+        "noise": 0.433,
+        "onset_s": 90,
+        "initial_soc": 58.193,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-025",
+      "config": {
+        "fault": "normal",
+        "seed": 240276,
+        "severity": 0.5511,
+        "noise": 0.513,
+        "onset_s": 86,
+        "initial_soc": 63.384,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-026",
+      "config": {
+        "fault": "normal",
+        "seed": 240277,
+        "severity": 0.5063,
+        "noise": 1.149,
+        "onset_s": 78,
+        "initial_soc": 60.553,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-027",
+      "config": {
+        "fault": "normal",
+        "seed": 240278,
+        "severity": 0.5094,
+        "noise": 0.643,
+        "onset_s": 99,
+        "initial_soc": 68.749,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-028",
+      "config": {
+        "fault": "normal",
+        "seed": 240279,
+        "severity": 0.5832,
+        "noise": 0.882,
+        "onset_s": 85,
+        "initial_soc": 82.172,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-029",
+      "config": {
+        "fault": "normal",
+        "seed": 240280,
+        "severity": 0.5098,
+        "noise": 0.836,
+        "onset_s": 86,
+        "initial_soc": 73.899,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-030",
+      "config": {
+        "fault": "normal",
+        "seed": 240281,
+        "severity": 0.4544,
+        "noise": 0.506,
+        "onset_s": 109,
+        "initial_soc": 56.895,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-031",
+      "config": {
+        "fault": "normal",
+        "seed": 240282,
+        "severity": 0.5905,
+        "noise": 0.226,
+        "onset_s": 93,
+        "initial_soc": 26.994,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-032",
+      "config": {
+        "fault": "normal",
+        "seed": 240283,
+        "severity": 0.6506,
+        "noise": 0.149,
+        "onset_s": 103,
+        "initial_soc": 27.722,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-033",
+      "config": {
+        "fault": "normal",
+        "seed": 240284,
+        "severity": 0.611,
+        "noise": 0.24,
+        "onset_s": 65,
+        "initial_soc": 27.591,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-034",
+      "config": {
+        "fault": "normal",
+        "seed": 240285,
+        "severity": 0.4655,
+        "noise": 0.126,
+        "onset_s": 95,
+        "initial_soc": 26.154,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-035",
+      "config": {
+        "fault": "normal",
+        "seed": 240286,
+        "severity": 0.5992,
+        "noise": 0.135,
+        "onset_s": 81,
+        "initial_soc": 27.031,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-036",
+      "config": {
+        "fault": "normal",
+        "seed": 240287,
+        "severity": 0.6719,
+        "noise": 0.184,
+        "onset_s": 86,
+        "initial_soc": 27.571,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-037",
+      "config": {
+        "fault": "normal",
+        "seed": 240288,
+        "severity": 0.456,
+        "noise": 0.097,
+        "onset_s": 96,
+        "initial_soc": 25.874,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-038",
+      "config": {
+        "fault": "normal",
+        "seed": 240289,
+        "severity": 0.6893,
+        "noise": 0.181,
+        "onset_s": 91,
+        "initial_soc": 26.955,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-039",
+      "config": {
+        "fault": "normal",
+        "seed": 240290,
+        "severity": 0.6758,
+        "noise": 0.091,
+        "onset_s": 101,
+        "initial_soc": 26.783,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-040",
+      "config": {
+        "fault": "normal",
+        "seed": 240291,
+        "severity": 0.4837,
+        "noise": 0.199,
+        "onset_s": 106,
+        "initial_soc": 27.452,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-041",
+      "config": {
+        "fault": "normal",
+        "seed": 240292,
+        "severity": 0.6966,
+        "noise": 1.888,
+        "onset_s": 96,
+        "initial_soc": 39.343,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-042",
+      "config": {
+        "fault": "normal",
+        "seed": 240293,
+        "severity": 0.6295,
+        "noise": 1.968,
+        "onset_s": 86,
+        "initial_soc": 40.396,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-043",
+      "config": {
+        "fault": "normal",
+        "seed": 240294,
+        "severity": 0.6644,
+        "noise": 2.112,
+        "onset_s": 67,
+        "initial_soc": 39.844,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-044",
+      "config": {
+        "fault": "normal",
+        "seed": 240295,
+        "severity": 0.6848,
+        "noise": 1.868,
+        "onset_s": 91,
+        "initial_soc": 42.228,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-045",
+      "config": {
+        "fault": "normal",
+        "seed": 240296,
+        "severity": 0.5085,
+        "noise": 2.007,
+        "onset_s": 110,
+        "initial_soc": 41.431,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-046",
+      "config": {
+        "fault": "normal",
+        "seed": 240297,
+        "severity": 0.5323,
+        "noise": 1.785,
+        "onset_s": 80,
+        "initial_soc": 35.559,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-047",
+      "config": {
+        "fault": "normal",
+        "seed": 240298,
+        "severity": 0.4364,
+        "noise": 2.023,
+        "onset_s": 76,
+        "initial_soc": 38.48,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-048",
+      "config": {
+        "fault": "normal",
+        "seed": 240299,
+        "severity": 0.5682,
+        "noise": 1.636,
+        "onset_s": 93,
+        "initial_soc": 43.566,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-049",
+      "config": {
+        "fault": "normal",
+        "seed": 240300,
+        "severity": 0.703,
+        "noise": 1.824,
+        "onset_s": 81,
+        "initial_soc": 41.555,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-rules_only-050",
+      "config": {
+        "fault": "normal",
+        "seed": 240301,
+        "severity": 0.6917,
+        "noise": 1.772,
+        "onset_s": 79,
+        "initial_soc": 35.995,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-001",
+      "config": {
+        "fault": "normal",
+        "seed": 240302,
+        "severity": 0.4591,
+        "noise": 0.552,
+        "onset_s": 74,
+        "initial_soc": 63.827,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-002",
+      "config": {
+        "fault": "normal",
+        "seed": 240303,
+        "severity": 0.433,
+        "noise": 0.444,
+        "onset_s": 94,
+        "initial_soc": 58.265,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-003",
+      "config": {
+        "fault": "normal",
+        "seed": 240304,
+        "severity": 0.6068,
+        "noise": 0.826,
+        "onset_s": 98,
+        "initial_soc": 73.432,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-004",
+      "config": {
+        "fault": "normal",
+        "seed": 240305,
+        "severity": 0.5142,
+        "noise": 0.756,
+        "onset_s": 99,
+        "initial_soc": 60.822,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-005",
+      "config": {
+        "fault": "normal",
+        "seed": 240306,
+        "severity": 0.5718,
+        "noise": 0.994,
+        "onset_s": 84,
+        "initial_soc": 64.824,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-006",
+      "config": {
+        "fault": "normal",
+        "seed": 240307,
+        "severity": 0.6844,
+        "noise": 0.786,
+        "onset_s": 78,
+        "initial_soc": 85.278,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-007",
+      "config": {
+        "fault": "normal",
+        "seed": 240308,
+        "severity": 0.5875,
+        "noise": 0.126,
+        "onset_s": 88,
+        "initial_soc": 26.575,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-008",
+      "config": {
+        "fault": "normal",
+        "seed": 240309,
+        "severity": 0.659,
+        "noise": 0.111,
+        "onset_s": 103,
+        "initial_soc": 27.259,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-009",
+      "config": {
+        "fault": "normal",
+        "seed": 240310,
+        "severity": 0.6647,
+        "noise": 0.236,
+        "onset_s": 83,
+        "initial_soc": 26.931,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-010",
+      "config": {
+        "fault": "normal",
+        "seed": 240311,
+        "severity": 0.4506,
+        "noise": 2.084,
+        "onset_s": 91,
+        "initial_soc": 37.749,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-011",
+      "config": {
+        "fault": "normal",
+        "seed": 240312,
+        "severity": 0.4923,
+        "noise": 1.532,
+        "onset_s": 107,
+        "initial_soc": 43.151,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "expanded-v4-normal_sunlight-comparison-012",
+      "config": {
+        "fault": "normal",
+        "seed": 240313,
+        "severity": 0.4995,
+        "noise": 2.144,
+        "onset_s": 69,
+        "initial_soc": 35.935,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "normal_sunlight"
+    }
+  ]
+}

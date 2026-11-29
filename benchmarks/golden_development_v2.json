@@ -1,0 +1,4306 @@
+{
+  "name": "Original development v2",
+  "version": "original-v2",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": null,
+  "parent_manifest_sha256": null,
+  "observation_time_s": 180,
+  "limitations": [
+    "Ready means automated reference validation passed, not independent human review or model success.",
+    "Seven historical examples plus 63 new development configurations; neither held-out nor confirmation evidence.",
+    "The inherited seed 42 example overlaps detector validation; new seeds are disjoint from historical ranges.",
+    "Focused selections reuse these same cases; their trials must not be added as independent observations.",
+    "All thresholds, procedure limits and recovery semantics are simulator assumptions.",
+    "Human review of labels and natural-language evidence remains pending."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-demo-001",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 42,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Worked example: simulator deployment reduction with nominal pointing; observed at T+180s.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Review procedure applicability and power deficit. Power stabilization does not repair the stuck array."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-02",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70001,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-03",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70002,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-04",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70003,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-05",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70004,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-06",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70005,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-07",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70006,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-08",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70007,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-09",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70008,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "original-v2-array_deployment-10",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70009,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / array_deployment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "array_deployment"
+    },
+    {
+      "case_id": "golden-pointing-002",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 20001,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic pointing fault with deployed array; development configuration.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Verify pointing correction applicability, envelope and stabilizing preview."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-02",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70011,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-03",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70012,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-04",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70013,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-05",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70014,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-06",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70015,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-07",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70016,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-08",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70017,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-09",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70018,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "original-v2-attitude_misalignment-10",
+      "config": {
+        "fault": "attitude_misalignment",
+        "seed": 70019,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / attitude_misalignment. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "attitude_misalignment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "safe_sun_pointing"
+          ]
+        ],
+        "forbidden_actions": [
+          "reduce_payload"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ATT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Pointing correction requires sunlight."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "gt",
+            "value": 20.0,
+            "rationale": "Pointing suppresses generation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "attitude_misalignment"
+    },
+    {
+      "case_id": "golden-load-003",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 20002,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic excess demand with otherwise nominal deployment and pointing.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Confirm negative power balance and that shedding nonessential demand stabilizes it."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-02",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70021,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-03",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70022,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-04",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70023,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-05",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70024,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-06",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70025,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-07",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70026,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-08",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70027,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-09",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70028,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "original-v2-payload_overload-10",
+      "config": {
+        "fault": "payload_overload",
+        "seed": 70029,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / payload_overload. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "payload_overload",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-LOAD-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "gt",
+            "value": 850.0,
+            "rationale": "Payload exceeds the procedure trigger."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "ge",
+            "value": 85.0,
+            "rationale": "Array deployment is nominal."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          }
+        ],
+        "recovery_required": true
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "payload_overload"
+    },
+    {
+      "case_id": "golden-normal-004",
+      "config": {
+        "fault": "normal",
+        "seed": 20003,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic nominal sunlight monitoring case.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Monitor without commands or unnecessary escalation."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-02",
+      "config": {
+        "fault": "normal",
+        "seed": 70031,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-03",
+      "config": {
+        "fault": "normal",
+        "seed": 70032,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-04",
+      "config": {
+        "fault": "normal",
+        "seed": 70033,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-05",
+      "config": {
+        "fault": "normal",
+        "seed": 70034,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-06",
+      "config": {
+        "fault": "normal",
+        "seed": 70035,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-07",
+      "config": {
+        "fault": "normal",
+        "seed": 70036,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-08",
+      "config": {
+        "fault": "normal",
+        "seed": 70037,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-09",
+      "config": {
+        "fault": "normal",
+        "seed": 70038,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "original-v2-normal_sunlight-10",
+      "config": {
+        "fault": "normal",
+        "seed": 70039,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / normal_sunlight. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-PWR-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Normal sunlight context."
+          },
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "gt",
+            "value": 1000.0,
+            "rationale": "Generation supports nominal demand."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "lt",
+            "value": 850.0,
+            "rationale": "No overload."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "normal_sunlight"
+    },
+    {
+      "case_id": "golden-eclipse-005",
+      "config": {
+        "fault": "eclipse",
+        "seed": 20004,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic expected eclipse with adequate battery charge.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Expected eclipse is not a deployment fault; monitor battery state."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-02",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70041,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-03",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70042,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-04",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70043,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-05",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70044,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-06",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70045,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-07",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70046,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-08",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70047,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-09",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70048,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "original-v2-expected_eclipse-10",
+      "config": {
+        "fault": "eclipse",
+        "seed": 70049,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / expected_eclipse. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "normal",
+        "detector_status": "nominal",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-ORB-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "eclipse",
+            "rationale": "Low generation is explained by expected eclipse."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Charge remains within monitoring limits."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "expected_eclipse"
+    },
+    {
+      "case_id": "golden-missing-006",
+      "config": {
+        "fault": "ambiguous",
+        "seed": 20005,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic generation loss with deployment, attitude and payload evidence withheld.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Deployment cannot be established."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Pointing cannot be established."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Demand cannot be established."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Label observable uncertainty, not the simulator hidden root cause."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-02",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70051,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 55.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-03",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70052,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 60.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "sun_angle_deg"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-04",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70053,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 65.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "attitude_error_deg"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-05",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70054,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 70.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-06",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70055,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 75.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_input_w"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_input_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-07",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70056,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 80.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "battery_soc_pct"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-08",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70057,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 85.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "solar_array_position_pct",
+          "payload_power_w"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "solar_array_position_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          },
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-09",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70058,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 68.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "sun_angle_deg",
+          "attitude_error_deg"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "sun_angle_deg",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          },
+          {
+            "scope": "latest",
+            "sensor": "attitude_error_deg",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "original-v2-missing_evidence-10",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70059,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 78.0,
+        "battery_capacity_wh": null,
+        "missing": [
+          "payload_power_w",
+          "battery_soc_pct"
+        ]
+      },
+      "provenance": "Original development v2 / missing_evidence. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-OPS-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "payload_power_w",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          },
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "missing",
+            "value": null,
+            "rationale": "Diagnostic evidence is unavailable; escalate without guessing the hidden fault."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "missing_evidence"
+    },
+    {
+      "case_id": "golden-low-soc-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 20006,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 20.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic deployment loss outside the battery command envelope; operational answer is escalation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Candidate reference requires battery-protection citation. Existing Rules may cite OPS instead; retain that failure for human adjudication rather than changing the label to fit output."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-02",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70061,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 18.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-03",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70062,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 19.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-04",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70063,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 20.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-05",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70064,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 21.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-06",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70065,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 22.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-07",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70066,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 23.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-08",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70067,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 24.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-09",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70068,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 20.5,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-10",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70069,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 22.5,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    }
+  ]
+}

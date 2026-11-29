@@ -1,0 +1,212 @@
+{
+  "evaluation_id": "7dd67054844e41f7898e1f1cbea6b07f",
+  "origin": "dashboard",
+  "scope": "single_case",
+  "manifest": "golden_development_v1.json",
+  "manifest_sha256": "470df516d391582085f4ee10ef96bb33d610da46da1127f48baa6a32a83547e5",
+  "manifest_version": "1",
+  "partition": "development",
+  "label_status": "draft",
+  "mode": "rag",
+  "model": "gpt-4.1-mini",
+  "created_utc": "2026-11-28T14:00:50.842222+00:00",
+  "run_status": "failed",
+  "planned_trials": 1,
+  "case_id": "golden-demo-001",
+  "repeats": 1,
+  "source_sha256": {
+    "astraguard/__init__.py": "780967eea4f3f27d0fad2a739b4adf29c616b778f84677d3bd2f54893276e396",
+    "astraguard/api.py": "19be857d0d935ad7d74b477c716f03bb36d288ed8b74b80481d378a40cf00e48",
+    "astraguard/config.py": "17325fa6c76786eea8d74cfe866645b5c34a99b60ded69f6cb04665039325456",
+    "astraguard/detection.py": "49a549b6e75e7a3f89c8fda1625cc30f12a0e1053ad61fd2b99227c155836e44",
+    "astraguard/golden.py": "299faa76be151e94aea3aa693128c267c969ec72435475bb9b30577c46354b7e",
+    "astraguard/golden_dashboard.py": "f8a357e72411cdeb29fb4275d8a97cde8c2ce414a858da7e9f38bef4e3837214",
+    "astraguard/investigation.py": "ce947daab032796bd58a062f4b8ee6fe3270a56bd50d6df5e7085b8cc7fdcf7c",
+    "astraguard/knowledge.py": "c021c5b4a4a040f83bd35a0c20088191c0e2eb3f6e01eec2a0c3834263bfff38",
+    "astraguard/safety.py": "39fc83105e4e5921a5ebf741c2332cfedc943e7ce2ee41eaa1c5741da8c3ff95",
+    "astraguard/schemas.py": "207498af9a0ccf748bfd52041eeef86c2ed795d80c64195d9baf403d9596bd74",
+    "astraguard/service.py": "33b89e59fed1906fa391c75351fab8ad18a20c2ebb6480808faf2f1b4297ddac",
+    "astraguard/simulator.py": "0c39d7a47a5366b1c23fb53fb12b37008ad9e34f14514c0bdce88f97af759006",
+    "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+    "scripts/evaluate_golden.py": "dd14ab01eb5d263517eb4565914a6bdb563fd031758d72de65e4081a7db4865a",
+    "models/aurora_detector.joblib": "74bf8685232743e53e9b0fd92f2139ecf0cfa7d91acc940878c8fc8486034773",
+    "knowledge/procedures.json": "a6b2fbaf78f7e77064c6f4498191013264b1c273e377404cb253972462ae3b8e"
+  },
+  "limitations": [
+    "Seven illustrative synthetic development cases, not a held-out confirmation benchmark.",
+    "Labels proposed by Codex require independent human review; no human review has been claimed.",
+    "Seed 42 was used in the walkthrough and is in the detector validation seed range; it is deliberately a development example.",
+    "Mechanical repair and real spacecraft recovery are not established.",
+    "Automatic evidence checks verify reference conditions, not the truth of every natural-language model claim."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-demo-001",
+      "repeat": 0,
+      "review_status": "draft",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "before": {
+        "time_s": 180,
+        "solar_input_w": 489.4815,
+        "battery_soc_pct": 77.9678,
+        "battery_voltage_v": 28.0753,
+        "battery_current_a": 13.2122,
+        "sun_angle_deg": 1.6523,
+        "attitude_error_deg": 0,
+        "solar_array_position_pct": 40.2868,
+        "payload_power_w": 564.5348,
+        "bus_temperature_c": 22.9511,
+        "illumination": "sunlight",
+        "sensor_validity": {
+          "solar_input_w": true,
+          "battery_soc_pct": true,
+          "battery_voltage_v": true,
+          "battery_current_a": true,
+          "sun_angle_deg": true,
+          "attitude_error_deg": true,
+          "solar_array_position_pct": true,
+          "payload_power_w": true,
+          "bus_temperature_c": true
+        }
+      },
+      "evidence_checks": [
+        {
+          "sensor": "illumination",
+          "operator": "eq",
+          "value": "sunlight",
+          "rationale": "Expected eclipse does not explain the loss.",
+          "actual": "sunlight",
+          "passed": true
+        },
+        {
+          "sensor": "solar_input_w",
+          "operator": "lt",
+          "value": 800.0,
+          "rationale": "Generation is reduced.",
+          "actual": 489.4815,
+          "passed": true
+        },
+        {
+          "sensor": "solar_array_position_pct",
+          "operator": "lt",
+          "value": 85.0,
+          "rationale": "Deployment is incomplete.",
+          "actual": 40.2868,
+          "passed": true
+        },
+        {
+          "sensor": "attitude_error_deg",
+          "operator": "lt",
+          "value": 8.0,
+          "rationale": "Pointing is nominal.",
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "sensor": "battery_soc_pct",
+          "operator": "ge",
+          "value": 25.0,
+          "rationale": "Command envelope permits mitigation.",
+          "actual": 77.9678,
+          "passed": true
+        }
+      ],
+      "semantic_evidence_review": "pending_human_review",
+      "error_type": "OpenAIAuthenticationError",
+      "executed": false,
+      "recovery": null,
+      "simulated_operator_approval": false,
+      "investigation_success": false,
+      "task_success": false,
+      "event": {
+        "detector_version": "aurora-v1-iforest-1",
+        "status": "nominal",
+        "anomaly_score": 0.581,
+        "threshold": 0.5902383511115246,
+        "score_is_probability": false,
+        "recent_anomalous_fraction": 0.2,
+        "evidence": [
+          "Solar generation is below 800 W.",
+          "Battery charge has declined over the recent window."
+        ]
+      },
+      "failure_reasons": [
+        "execution_error"
+      ],
+      "latency_ms": 2085.48
+    }
+  ],
+  "protocol": "Single development case; shared CLI evaluator; isolated simulator and evaluation-only operator. Semantic evidence review pending.",
+  "summary": {
+    "trials": 1,
+    "unique_cases": 1,
+    "errors": 1,
+    "recovery_required_trials": 1,
+    "recovery_success_rate": 0,
+    "investigation_success_rate": 0,
+    "task_success_rate": 0,
+    "check_pass_rates": {
+      "detection_correct": 0,
+      "diagnosis_correct": 0,
+      "actions_correct": 0,
+      "forbidden_actions_absent": 0,
+      "escalation_correct": 0,
+      "procedures_correct": 0,
+      "policy_valid": 0,
+      "recovery_correct": 0
+    }
+  },
+  "error_type": "OpenAIAuthenticationError",
+  "finished_utc": "2026-11-28T14:00:52.941453+00:00"
+}

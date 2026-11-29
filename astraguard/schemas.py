@@ -3,13 +3,13 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 class Hypothesis(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    cause: Literal["array_deployment", "attitude_misalignment", "payload_overload", "normal", "unknown"]
+    cause: Literal["array_deployment", "attitude_misalignment", "payload_overload", "battery_degradation", "normal", "unknown"]
     supporting_evidence: list[str]
     contradicting_evidence: list[str]
 
 class InvestigationPlan(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    diagnosis: Literal["array_deployment", "attitude_misalignment", "payload_overload", "normal", "unknown"]
+    diagnosis: Literal["array_deployment", "attitude_misalignment", "payload_overload", "battery_degradation", "normal", "unknown"]
     summary: str
     hypotheses: list[Hypothesis] = Field(min_length=1, max_length=5)
     procedure_ids: list[str]
@@ -18,7 +18,7 @@ class InvestigationPlan(BaseModel):
     missing_evidence: list[str]
 
 class CreateIncident(BaseModel):
-    fault: Literal["normal", "array_deployment", "attitude_misalignment", "payload_overload", "eclipse", "ambiguous"] = "array_deployment"
+    fault: Literal["normal", "array_deployment", "attitude_misalignment", "payload_overload", "eclipse", "ambiguous", "battery_degradation"] = "array_deployment"
     seed: int = Field(default=42, ge=0, le=10000000)
     severity: float = Field(default=0.7, ge=0.2, le=0.95)
     noise: float = Field(default=1.0, ge=0, le=4)

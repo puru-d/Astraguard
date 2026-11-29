@@ -23,7 +23,7 @@
   "train_samples": 4560,
   "validation_samples": 1140,
   "threshold_policy": "99th percentile of separate nominal validation scores",
-  "trained_utc": "2026-11-12T10:02:13.242585+00:00",
-  "sha256": "44137558e68e23b2881825261deca725aa7cf1f2ecd93d2db9dd7808021c871e",
+  "trained_utc": "2026-11-17T17:47:12.936141+00:00",
+  "sha256": "74bf8685232743e53e9b0fd92f2139ecf0cfa7d91acc940878c8fc8486034773",
   "limits": "Toy simulator, no operational validity; anomaly score is not probability"
 }

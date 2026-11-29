@@ -7,7 +7,7 @@ import math
 from dataclasses import dataclass, field
 import numpy as np
 
-FAULTS = ("normal", "array_deployment", "attitude_misalignment", "payload_overload", "eclipse", "ambiguous")
+FAULTS = ("normal", "array_deployment", "attitude_misalignment", "payload_overload", "eclipse", "ambiguous", "battery_degradation")
 SENSORS = ("solar_input_w", "battery_soc_pct", "battery_voltage_v", "battery_current_a", "sun_angle_deg", "attitude_error_deg", "solar_array_position_pct", "payload_power_w", "bus_temperature_c")
 
 @dataclass
@@ -19,10 +19,13 @@ class Scenario:
     noise: float = 1.0
     initial_soc: float = 78.0
     missing: tuple[str, ...] = ()
+    battery_capacity_wh: float | None = None
 
     def __post_init__(self):
         if self.fault not in FAULTS:
             raise ValueError("Unknown scenario")
+        if self.battery_capacity_wh is not None and not 100 <= self.battery_capacity_wh <= 1500:
+            raise ValueError("Usable battery capacity must be between 100 and 1500 Wh")
 
 @dataclass
 class Simulator:
@@ -43,7 +46,7 @@ class Simulator:
             self.t += 1
             s = self.scenario
             active = self.t >= s.onset_s
-            eclipse = s.fault == "eclipse" and active and self.t < s.onset_s + 240
+            eclipse = s.fault in ("eclipse", "battery_degradation") and active and self.t < s.onset_s + 240
             # Mission-scale periodic eclipse is represented in explicit eclipse scenarios.
             angle = 2.0 + 0.6 * math.sin(self.t / 45)
             deployment = 100.0
@@ -62,7 +65,9 @@ class Simulator:
             generation *= 1 + 0.012 * math.sin(self.t / 100)
             demand = 300 + payload
             balance = generation - demand
-            self.soc = float(np.clip(self.soc + 100 * balance / (1500 * 3600), 0, 100))
+            # Reduced capacity is pre-existing, not injected as an energy jump at onset.
+            capacity = s.battery_capacity_wh if s.battery_capacity_wh is not None else (750 if s.fault == "battery_degradation" else 1500)
+            self.soc = float(np.clip(self.soc + 100 * balance / (capacity * 3600), 0, 100))
             voltage = 25.0 + 4 * self.soc / 100 + balance * 0.00012
             noise = s.noise
             n = lambda scale: float(self.rng.normal(0, scale * noise))

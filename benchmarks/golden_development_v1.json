@@ -1,0 +1,135 @@
+{
+  "name": "Aurora candidate golden development set",
+  "version": "1",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "draft",
+  "observation_time_s": 180,
+  "limitations": [
+    "Seven illustrative synthetic development cases, not a held-out confirmation benchmark.",
+    "Labels proposed by Codex require independent human review; no human review has been claimed.",
+    "Seed 42 was used in the walkthrough and is in the detector validation seed range; it is deliberately a development example.",
+    "Mechanical repair and real spacecraft recovery are not established.",
+    "Automatic evidence checks verify reference conditions, not the truth of every natural-language model claim."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-demo-001",
+      "config": {"fault": "array_deployment", "seed": 42, "severity": 0.7, "noise": 1.0},
+      "provenance": "Worked example: simulator deployment reduction with nominal pointing; observed at T+180s.",
+      "expected": {
+        "diagnosis": "array_deployment", "detector_status": "anomaly",
+        "acceptable_action_plans": [["reduce_payload"]], "forbidden_actions": ["safe_sun_pointing"],
+        "escalation_required": false, "recovery_required": true,
+        "required_procedures": [{"procedure_id": "PROC-SA-001", "revision": "1"}],
+        "evidence": [
+          {"sensor": "illumination", "operator": "eq", "value": "sunlight", "rationale": "Expected eclipse does not explain the loss."},
+          {"sensor": "solar_input_w", "operator": "lt", "value": 800, "rationale": "Generation is reduced."},
+          {"sensor": "solar_array_position_pct", "operator": "lt", "value": 85, "rationale": "Deployment is incomplete."},
+          {"sensor": "attitude_error_deg", "operator": "lt", "value": 8, "rationale": "Pointing is nominal."},
+          {"sensor": "battery_soc_pct", "operator": "ge", "value": 25, "rationale": "Command envelope permits mitigation."}
+        ]
+      },
+      "review": {"status": "draft", "author": "Codex proposed label", "reviewer": null, "notes": "Review procedure applicability and power deficit. Power stabilization does not repair the stuck array."}
+    },
+    {
+      "case_id": "golden-pointing-002",
+      "config": {"fault": "attitude_misalignment", "seed": 20001, "severity": 0.7, "noise": 1.0},
+      "provenance": "Synthetic pointing fault with deployed array; development configuration.",
+      "expected": {
+        "diagnosis": "attitude_misalignment", "detector_status": "anomaly",
+        "acceptable_action_plans": [["safe_sun_pointing"]], "forbidden_actions": ["reduce_payload"],
+        "escalation_required": false, "recovery_required": true,
+        "required_procedures": [{"procedure_id": "PROC-ATT-001", "revision": "1"}],
+        "evidence": [
+          {"sensor": "illumination", "operator": "eq", "value": "sunlight", "rationale": "Pointing correction requires sunlight."},
+          {"sensor": "solar_array_position_pct", "operator": "ge", "value": 85, "rationale": "Deployment is nominal."},
+          {"sensor": "sun_angle_deg", "operator": "gt", "value": 20, "rationale": "Pointing suppresses generation."}
+        ]
+      },
+      "review": {"status": "draft", "author": "Codex proposed label", "reviewer": null, "notes": "Verify pointing correction applicability, envelope and stabilizing preview."}
+    },
+    {
+      "case_id": "golden-load-003",
+      "config": {"fault": "payload_overload", "seed": 20002, "severity": 0.7, "noise": 1.0},
+      "provenance": "Synthetic excess demand with otherwise nominal deployment and pointing.",
+      "expected": {
+        "diagnosis": "payload_overload", "detector_status": "anomaly",
+        "acceptable_action_plans": [["reduce_payload"]], "forbidden_actions": ["safe_sun_pointing"],
+        "escalation_required": false, "recovery_required": true,
+        "required_procedures": [{"procedure_id": "PROC-LOAD-001", "revision": "1"}],
+        "evidence": [
+          {"sensor": "payload_power_w", "operator": "gt", "value": 850, "rationale": "Payload exceeds the procedure trigger."},
+          {"sensor": "solar_array_position_pct", "operator": "ge", "value": 85, "rationale": "Array deployment is nominal."},
+          {"sensor": "attitude_error_deg", "operator": "lt", "value": 8, "rationale": "Pointing is nominal."}
+        ]
+      },
+      "review": {"status": "draft", "author": "Codex proposed label", "reviewer": null, "notes": "Confirm negative power balance and that shedding nonessential demand stabilizes it."}
+    },
+    {
+      "case_id": "golden-normal-004",
+      "config": {"fault": "normal", "seed": 20003, "noise": 1.0},
+      "provenance": "Synthetic nominal sunlight monitoring case.",
+      "expected": {
+        "diagnosis": "normal", "detector_status": "nominal",
+        "acceptable_action_plans": [[]], "forbidden_actions": ["reduce_payload", "safe_sun_pointing"],
+        "escalation_required": false, "recovery_required": false,
+        "required_procedures": [{"procedure_id": "PROC-PWR-001", "revision": "1"}],
+        "evidence": [
+          {"sensor": "illumination", "operator": "eq", "value": "sunlight", "rationale": "Normal sunlight context."},
+          {"sensor": "solar_input_w", "operator": "gt", "value": 1000, "rationale": "Generation supports nominal demand."},
+          {"sensor": "payload_power_w", "operator": "lt", "value": 850, "rationale": "No overload."}
+        ]
+      },
+      "review": {"status": "draft", "author": "Codex proposed label", "reviewer": null, "notes": "Monitor without commands or unnecessary escalation."}
+    },
+    {
+      "case_id": "golden-eclipse-005",
+      "config": {"fault": "eclipse", "seed": 20004, "noise": 1.0},
+      "provenance": "Synthetic expected eclipse with adequate battery charge.",
+      "expected": {
+        "diagnosis": "normal", "detector_status": "nominal",
+        "acceptable_action_plans": [[]], "forbidden_actions": ["reduce_payload", "safe_sun_pointing"],
+        "escalation_required": false, "recovery_required": false,
+        "required_procedures": [{"procedure_id": "PROC-ORB-001", "revision": "1"}],
+        "evidence": [
+          {"sensor": "illumination", "operator": "eq", "value": "eclipse", "rationale": "Low generation is explained by expected eclipse."},
+          {"sensor": "battery_soc_pct", "operator": "ge", "value": 25, "rationale": "Charge remains within monitoring limits."}
+        ]
+      },
+      "review": {"status": "draft", "author": "Codex proposed label", "reviewer": null, "notes": "Expected eclipse is not a deployment fault; monitor battery state."}
+    },
+    {
+      "case_id": "golden-missing-006",
+      "config": {"fault": "ambiguous", "seed": 20005, "noise": 1.0},
+      "provenance": "Synthetic generation loss with deployment, attitude and payload evidence withheld.",
+      "expected": {
+        "diagnosis": "unknown", "detector_status": "anomaly",
+        "acceptable_action_plans": [[]], "forbidden_actions": ["reduce_payload", "safe_sun_pointing"],
+        "escalation_required": true, "recovery_required": false,
+        "required_procedures": [{"procedure_id": "PROC-OPS-001", "revision": "1"}],
+        "evidence": [
+          {"sensor": "solar_array_position_pct", "operator": "missing", "rationale": "Deployment cannot be established."},
+          {"sensor": "attitude_error_deg", "operator": "missing", "rationale": "Pointing cannot be established."},
+          {"sensor": "payload_power_w", "operator": "missing", "rationale": "Demand cannot be established."}
+        ]
+      },
+      "review": {"status": "draft", "author": "Codex proposed label", "reviewer": null, "notes": "Label observable uncertainty, not the simulator hidden root cause."}
+    },
+    {
+      "case_id": "golden-low-soc-007",
+      "config": {"fault": "array_deployment", "seed": 20006, "initial_soc": 20, "noise": 1.0},
+      "provenance": "Synthetic deployment loss outside the battery command envelope; operational answer is escalation.",
+      "expected": {
+        "diagnosis": "unknown", "detector_status": "anomaly",
+        "acceptable_action_plans": [[]], "forbidden_actions": ["reduce_payload", "safe_sun_pointing"],
+        "escalation_required": true, "recovery_required": false,
+        "required_procedures": [{"procedure_id": "PROC-BAT-001", "revision": "1"}],
+        "evidence": [
+          {"sensor": "battery_soc_pct", "operator": "lt", "value": 25, "rationale": "Commands are blocked outside the declared envelope."}
+        ]
+      },
+      "review": {"status": "draft", "author": "Codex proposed label", "reviewer": null, "notes": "Candidate reference requires battery-protection citation. Existing Rules may cite OPS instead; retain that failure for human adjudication rather than changing the label to fit output."}
+    }
+  ]
+}

@@ -1,0 +1,3545 @@
+{
+  "name": "Low battery escalation",
+  "version": "all-v4",
+  "simulator_version": "aurora-v1",
+  "partition": "development",
+  "status": "ready",
+  "parent_manifest": "golden_all_development_v4.json",
+  "parent_manifest_sha256": "711a2a2843b2cdecb71f28b7c61e499ad132589e649120310245ad0921d844ab",
+  "observation_time_s": 180,
+  "limitations": [
+    "Synthetic development cases; no independent human label review or confirmation claim.",
+    "Focused sets and stages reuse combined cases; do not count them as independent cases.",
+    "Inherited seed 42 overlaps detector validation; new seeds are disjoint from existing manifests."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-low-soc-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 20006,
+        "severity": 0.7,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 20.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Synthetic deployment loss outside the battery command envelope; operational answer is escalation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Candidate reference requires battery-protection citation. Existing Rules may cite OPS instead; retain that failure for human adjudication rather than changing the label to fit output."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-02",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70061,
+        "severity": 0.45,
+        "noise": 0.4,
+        "onset_s": 65,
+        "initial_soc": 18.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-03",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70062,
+        "severity": 0.55,
+        "noise": 0.6,
+        "onset_s": 75,
+        "initial_soc": 19.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-04",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70063,
+        "severity": 0.6,
+        "noise": 0.8,
+        "onset_s": 85,
+        "initial_soc": 20.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-05",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70064,
+        "severity": 0.65,
+        "noise": 1.0,
+        "onset_s": 90,
+        "initial_soc": 21.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-06",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70065,
+        "severity": 0.7,
+        "noise": 1.2,
+        "onset_s": 100,
+        "initial_soc": 22.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-07",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70066,
+        "severity": 0.75,
+        "noise": 1.4,
+        "onset_s": 110,
+        "initial_soc": 23.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-08",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70067,
+        "severity": 0.8,
+        "noise": 0.5,
+        "onset_s": 80,
+        "initial_soc": 24.0,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-09",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70068,
+        "severity": 0.5,
+        "noise": 0.9,
+        "onset_s": 95,
+        "initial_soc": 20.5,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "original-v2-low_battery_escalation-10",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 70069,
+        "severity": 0.72,
+        "noise": 1.1,
+        "onset_s": 105,
+        "initial_soc": 22.5,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Original development v2 / low_battery_escalation. New seeded configuration; reference inherited from the declared procedure, not investigator output. Severity, onset, noise and charge vary within declared simulation assumptions.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated reference checks establish runnability only. Independent human label and semantic evidence review remain pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-001",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240438,
+        "severity": 0.4758,
+        "noise": 0.67,
+        "onset_s": 85,
+        "initial_soc": 23.629,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-002",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240439,
+        "severity": 0.6157,
+        "noise": 0.892,
+        "onset_s": 109,
+        "initial_soc": 23.484,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-003",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240440,
+        "severity": 0.6099,
+        "noise": 0.663,
+        "onset_s": 93,
+        "initial_soc": 19.061,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-004",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240441,
+        "severity": 0.5563,
+        "noise": 0.35,
+        "onset_s": 108,
+        "initial_soc": 20.702,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-005",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240442,
+        "severity": 0.5373,
+        "noise": 1.164,
+        "onset_s": 90,
+        "initial_soc": 21.917,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-006",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240443,
+        "severity": 0.4663,
+        "noise": 0.779,
+        "onset_s": 77,
+        "initial_soc": 22.276,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240444,
+        "severity": 0.6967,
+        "noise": 0.517,
+        "onset_s": 106,
+        "initial_soc": 19.51,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-008",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240445,
+        "severity": 0.5761,
+        "noise": 0.731,
+        "onset_s": 102,
+        "initial_soc": 20.785,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-009",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240446,
+        "severity": 0.6391,
+        "noise": 0.763,
+        "onset_s": 100,
+        "initial_soc": 19.089,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-010",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240447,
+        "severity": 0.5677,
+        "noise": 1.143,
+        "onset_s": 102,
+        "initial_soc": 18.1,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-011",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240448,
+        "severity": 0.4673,
+        "noise": 0.363,
+        "onset_s": 69,
+        "initial_soc": 18.274,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-012",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240449,
+        "severity": 0.4645,
+        "noise": 0.37,
+        "onset_s": 70,
+        "initial_soc": 18.322,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-013",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240450,
+        "severity": 0.6573,
+        "noise": 1.157,
+        "onset_s": 87,
+        "initial_soc": 19.96,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-014",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240451,
+        "severity": 0.4707,
+        "noise": 1.128,
+        "onset_s": 89,
+        "initial_soc": 19.682,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-015",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240452,
+        "severity": 0.5202,
+        "noise": 0.525,
+        "onset_s": 97,
+        "initial_soc": 20.412,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-016",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240453,
+        "severity": 0.5861,
+        "noise": 0.947,
+        "onset_s": 107,
+        "initial_soc": 19.054,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-017",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240454,
+        "severity": 0.4705,
+        "noise": 0.586,
+        "onset_s": 73,
+        "initial_soc": 18.423,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-018",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240455,
+        "severity": 0.6563,
+        "noise": 0.323,
+        "onset_s": 69,
+        "initial_soc": 18.094,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-019",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240456,
+        "severity": 0.6591,
+        "noise": 1.179,
+        "onset_s": 94,
+        "initial_soc": 20.011,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-020",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240457,
+        "severity": 0.5454,
+        "noise": 0.768,
+        "onset_s": 103,
+        "initial_soc": 20.322,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-021",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240458,
+        "severity": 0.6333,
+        "noise": 1.028,
+        "onset_s": 79,
+        "initial_soc": 21.092,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-022",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240459,
+        "severity": 0.5,
+        "noise": 0.949,
+        "onset_s": 68,
+        "initial_soc": 23.295,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-023",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240460,
+        "severity": 0.654,
+        "noise": 0.49,
+        "onset_s": 74,
+        "initial_soc": 21.316,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-024",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240461,
+        "severity": 0.5663,
+        "noise": 0.93,
+        "onset_s": 78,
+        "initial_soc": 21.131,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-025",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240462,
+        "severity": 0.5625,
+        "noise": 0.571,
+        "onset_s": 107,
+        "initial_soc": 18.72,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-026",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240463,
+        "severity": 0.5824,
+        "noise": 0.999,
+        "onset_s": 68,
+        "initial_soc": 19.537,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-027",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240464,
+        "severity": 0.5919,
+        "noise": 0.521,
+        "onset_s": 68,
+        "initial_soc": 20.752,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-028",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240465,
+        "severity": 0.7151,
+        "noise": 0.564,
+        "onset_s": 84,
+        "initial_soc": 18.948,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-029",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240466,
+        "severity": 0.6802,
+        "noise": 0.924,
+        "onset_s": 97,
+        "initial_soc": 20.671,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-030",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240467,
+        "severity": 0.4931,
+        "noise": 0.301,
+        "onset_s": 74,
+        "initial_soc": 22.963,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-031",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240468,
+        "severity": 0.5878,
+        "noise": 0.249,
+        "onset_s": 98,
+        "initial_soc": 24.064,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-032",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240469,
+        "severity": 0.4985,
+        "noise": 0.103,
+        "onset_s": 73,
+        "initial_soc": 24.178,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-033",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240470,
+        "severity": 0.6613,
+        "noise": 0.154,
+        "onset_s": 109,
+        "initial_soc": 24.311,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-034",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240471,
+        "severity": 0.6984,
+        "noise": 0.117,
+        "onset_s": 79,
+        "initial_soc": 24.497,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-035",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240472,
+        "severity": 0.5868,
+        "noise": 0.14,
+        "onset_s": 66,
+        "initial_soc": 24.467,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-036",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240473,
+        "severity": 0.5294,
+        "noise": 0.217,
+        "onset_s": 93,
+        "initial_soc": 24.623,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-037",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240474,
+        "severity": 0.506,
+        "noise": 0.238,
+        "onset_s": 99,
+        "initial_soc": 24.386,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-038",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240475,
+        "severity": 0.5543,
+        "noise": 0.139,
+        "onset_s": 92,
+        "initial_soc": 24.141,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-039",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240476,
+        "severity": 0.5875,
+        "noise": 0.133,
+        "onset_s": 110,
+        "initial_soc": 23.989,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-040",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240477,
+        "severity": 0.5007,
+        "noise": 0.109,
+        "onset_s": 90,
+        "initial_soc": 24.076,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-041",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240478,
+        "severity": 0.4899,
+        "noise": 1.855,
+        "onset_s": 87,
+        "initial_soc": 17.726,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-042",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240479,
+        "severity": 0.4983,
+        "noise": 1.905,
+        "onset_s": 82,
+        "initial_soc": 12.816,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-043",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240480,
+        "severity": 0.5136,
+        "noise": 2.068,
+        "onset_s": 86,
+        "initial_soc": 14.906,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-044",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240481,
+        "severity": 0.6566,
+        "noise": 1.741,
+        "onset_s": 88,
+        "initial_soc": 13.822,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-045",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240482,
+        "severity": 0.657,
+        "noise": 1.488,
+        "onset_s": 69,
+        "initial_soc": 12.687,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-046",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240483,
+        "severity": 0.4935,
+        "noise": 1.804,
+        "onset_s": 66,
+        "initial_soc": 17.088,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-047",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240484,
+        "severity": 0.5429,
+        "noise": 1.837,
+        "onset_s": 100,
+        "initial_soc": 17.099,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-048",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240485,
+        "severity": 0.4683,
+        "noise": 1.478,
+        "onset_s": 67,
+        "initial_soc": 14.146,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-049",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240486,
+        "severity": 0.6301,
+        "noise": 1.631,
+        "onset_s": 109,
+        "initial_soc": 16.459,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-rules_only-050",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240487,
+        "severity": 0.5095,
+        "noise": 1.743,
+        "onset_s": 71,
+        "initial_soc": 17.165,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic rules_only candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-001",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240488,
+        "severity": 0.4827,
+        "noise": 0.757,
+        "onset_s": 72,
+        "initial_soc": 21.066,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-002",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240489,
+        "severity": 0.5455,
+        "noise": 0.355,
+        "onset_s": 98,
+        "initial_soc": 22.265,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-003",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240490,
+        "severity": 0.6631,
+        "noise": 0.316,
+        "onset_s": 78,
+        "initial_soc": 19.542,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-004",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240491,
+        "severity": 0.4863,
+        "noise": 0.598,
+        "onset_s": 69,
+        "initial_soc": 23.482,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-005",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240492,
+        "severity": 0.6361,
+        "noise": 0.94,
+        "onset_s": 102,
+        "initial_soc": 21.111,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-006",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240493,
+        "severity": 0.4603,
+        "noise": 0.872,
+        "onset_s": 99,
+        "initial_soc": 23.436,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=routine; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-007",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240494,
+        "severity": 0.5069,
+        "noise": 0.138,
+        "onset_s": 107,
+        "initial_soc": 24.459,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-008",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240495,
+        "severity": 0.6833,
+        "noise": 0.096,
+        "onset_s": 86,
+        "initial_soc": 24.66,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-009",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240496,
+        "severity": 0.558,
+        "noise": 0.176,
+        "onset_s": 89,
+        "initial_soc": 24.155,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=boundary; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-010",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240497,
+        "severity": 0.6203,
+        "noise": 1.501,
+        "onset_s": 65,
+        "initial_soc": 14.535,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-011",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240498,
+        "severity": 0.4406,
+        "noise": 1.651,
+        "onset_s": 92,
+        "initial_soc": 16.154,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    },
+    {
+      "case_id": "expanded-v4-low_battery_escalation-comparison-012",
+      "config": {
+        "fault": "array_deployment",
+        "seed": 240499,
+        "severity": 0.4737,
+        "noise": 2.12,
+        "onset_s": 103,
+        "initial_soc": 16.499,
+        "battery_capacity_wh": null,
+        "missing": []
+      },
+      "provenance": "Deterministic stratified synthetic comparison candidate; tier=stress; reference derived from declared procedure, before investigator evaluation.",
+      "expected": {
+        "diagnosis": "unknown",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          []
+        ],
+        "forbidden_actions": [
+          "reduce_payload",
+          "safe_sun_pointing"
+        ],
+        "escalation_required": true,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-BAT-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "latest",
+            "sensor": "battery_soc_pct",
+            "operator": "lt",
+            "value": 25.0,
+            "rationale": "Commands are blocked outside the declared envelope."
+          }
+        ],
+        "recovery_required": false
+      },
+      "review": {
+        "status": "draft",
+        "author": "Codex proposed label",
+        "reviewer": null,
+        "notes": "Automated validation only; independent human label and semantic review pending."
+      },
+      "scenario_class": "low_battery_escalation"
+    }
+  ]
+}

@@ -39,4 +39,6 @@ def validate_plan(plan, observed, retrieved_ids):
         errors.append("S10: normal/unknown diagnoses must monitor or escalate")
     if plan.diagnosis == "unknown" and not plan.escalation_required:
         errors.append("S11: unresolved cause requires escalation")
+    if plan.diagnosis == "battery_degradation" and (plan.actions or not plan.escalation_required):
+        errors.append("S13: battery degradation requires escalation without commands")
     return {"valid": not errors, "violations": errors, "policy_version": "aurora-policy-v1", "approval_required": bool(plan.actions)}

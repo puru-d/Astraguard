@@ -1,0 +1,2286 @@
+{
+  "evaluation_id": "0da0d40762da40b5a9f0d0557f02cfc4",
+  "origin": "dashboard",
+  "scope": "single_case",
+  "manifest": "golden_development_v1.json",
+  "manifest_sha256": "470df516d391582085f4ee10ef96bb33d610da46da1127f48baa6a32a83547e5",
+  "manifest_version": "1",
+  "partition": "development",
+  "label_status": "draft",
+  "mode": "rules",
+  "model": null,
+  "created_utc": "2026-11-28T13:56:59.531961+00:00",
+  "run_status": "complete",
+  "planned_trials": 1,
+  "case_id": "golden-demo-001",
+  "repeats": 1,
+  "source_sha256": {
+    "astraguard/__init__.py": "780967eea4f3f27d0fad2a739b4adf29c616b778f84677d3bd2f54893276e396",
+    "astraguard/api.py": "19be857d0d935ad7d74b477c716f03bb36d288ed8b74b80481d378a40cf00e48",
+    "astraguard/config.py": "17325fa6c76786eea8d74cfe866645b5c34a99b60ded69f6cb04665039325456",
+    "astraguard/detection.py": "49a549b6e75e7a3f89c8fda1625cc30f12a0e1053ad61fd2b99227c155836e44",
+    "astraguard/golden.py": "299faa76be151e94aea3aa693128c267c969ec72435475bb9b30577c46354b7e",
+    "astraguard/golden_dashboard.py": "f8a357e72411cdeb29fb4275d8a97cde8c2ce414a858da7e9f38bef4e3837214",
+    "astraguard/investigation.py": "ce947daab032796bd58a062f4b8ee6fe3270a56bd50d6df5e7085b8cc7fdcf7c",
+    "astraguard/knowledge.py": "c021c5b4a4a040f83bd35a0c20088191c0e2eb3f6e01eec2a0c3834263bfff38",
+    "astraguard/safety.py": "39fc83105e4e5921a5ebf741c2332cfedc943e7ce2ee41eaa1c5741da8c3ff95",
+    "astraguard/schemas.py": "207498af9a0ccf748bfd52041eeef86c2ed795d80c64195d9baf403d9596bd74",
+    "astraguard/service.py": "33b89e59fed1906fa391c75351fab8ad18a20c2ebb6480808faf2f1b4297ddac",
+    "astraguard/simulator.py": "0c39d7a47a5366b1c23fb53fb12b37008ad9e34f14514c0bdce88f97af759006",
+    "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+    "scripts/evaluate_golden.py": "dd14ab01eb5d263517eb4565914a6bdb563fd031758d72de65e4081a7db4865a",
+    "models/aurora_detector.joblib": "74bf8685232743e53e9b0fd92f2139ecf0cfa7d91acc940878c8fc8486034773",
+    "knowledge/procedures.json": "a6b2fbaf78f7e77064c6f4498191013264b1c273e377404cb253972462ae3b8e"
+  },
+  "limitations": [
+    "Seven illustrative synthetic development cases, not a held-out confirmation benchmark.",
+    "Labels proposed by Codex require independent human review; no human review has been claimed.",
+    "Seed 42 was used in the walkthrough and is in the detector validation seed range; it is deliberately a development example.",
+    "Mechanical repair and real spacecraft recovery are not established.",
+    "Automatic evidence checks verify reference conditions, not the truth of every natural-language model claim."
+  ],
+  "cases": [
+    {
+      "case_id": "golden-demo-001",
+      "repeat": 0,
+      "review_status": "draft",
+      "expected": {
+        "diagnosis": "array_deployment",
+        "detector_status": "anomaly",
+        "acceptable_action_plans": [
+          [
+            "reduce_payload"
+          ]
+        ],
+        "forbidden_actions": [
+          "safe_sun_pointing"
+        ],
+        "escalation_required": false,
+        "required_procedures": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1"
+          }
+        ],
+        "evidence": [
+          {
+            "sensor": "illumination",
+            "operator": "eq",
+            "value": "sunlight",
+            "rationale": "Expected eclipse does not explain the loss."
+          },
+          {
+            "sensor": "solar_input_w",
+            "operator": "lt",
+            "value": 800.0,
+            "rationale": "Generation is reduced."
+          },
+          {
+            "sensor": "solar_array_position_pct",
+            "operator": "lt",
+            "value": 85.0,
+            "rationale": "Deployment is incomplete."
+          },
+          {
+            "sensor": "attitude_error_deg",
+            "operator": "lt",
+            "value": 8.0,
+            "rationale": "Pointing is nominal."
+          },
+          {
+            "sensor": "battery_soc_pct",
+            "operator": "ge",
+            "value": 25.0,
+            "rationale": "Command envelope permits mitigation."
+          }
+        ],
+        "recovery_required": true
+      },
+      "before": {
+        "time_s": 180,
+        "solar_input_w": 489.4815,
+        "battery_soc_pct": 77.9678,
+        "battery_voltage_v": 28.0753,
+        "battery_current_a": 13.2122,
+        "sun_angle_deg": 1.6523,
+        "attitude_error_deg": 0,
+        "solar_array_position_pct": 40.2868,
+        "payload_power_w": 564.5348,
+        "bus_temperature_c": 22.9511,
+        "illumination": "sunlight",
+        "sensor_validity": {
+          "solar_input_w": true,
+          "battery_soc_pct": true,
+          "battery_voltage_v": true,
+          "battery_current_a": true,
+          "sun_angle_deg": true,
+          "attitude_error_deg": true,
+          "solar_array_position_pct": true,
+          "payload_power_w": true,
+          "bus_temperature_c": true
+        }
+      },
+      "evidence_checks": [
+        {
+          "sensor": "illumination",
+          "operator": "eq",
+          "value": "sunlight",
+          "rationale": "Expected eclipse does not explain the loss.",
+          "actual": "sunlight",
+          "passed": true
+        },
+        {
+          "sensor": "solar_input_w",
+          "operator": "lt",
+          "value": 800.0,
+          "rationale": "Generation is reduced.",
+          "actual": 489.4815,
+          "passed": true
+        },
+        {
+          "sensor": "solar_array_position_pct",
+          "operator": "lt",
+          "value": 85.0,
+          "rationale": "Deployment is incomplete.",
+          "actual": 40.2868,
+          "passed": true
+        },
+        {
+          "sensor": "attitude_error_deg",
+          "operator": "lt",
+          "value": 8.0,
+          "rationale": "Pointing is nominal.",
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "sensor": "battery_soc_pct",
+          "operator": "ge",
+          "value": 25.0,
+          "rationale": "Command envelope permits mitigation.",
+          "actual": 77.9678,
+          "passed": true
+        }
+      ],
+      "semantic_evidence_review": "pending_human_review",
+      "error_type": null,
+      "executed": true,
+      "recovery": true,
+      "simulated_operator_approval": true,
+      "investigation_success": true,
+      "task_success": false,
+      "event": {
+        "detector_version": "aurora-v1-iforest-1",
+        "status": "nominal",
+        "anomaly_score": 0.581,
+        "threshold": 0.5902383511115246,
+        "score_is_probability": false,
+        "recent_anomalous_fraction": 0.2,
+        "evidence": [
+          "Solar generation is below 800 W.",
+          "Battery charge has declined over the recent window."
+        ]
+      },
+      "investigation": {
+        "mode": "rules",
+        "model": null,
+        "plan": {
+          "diagnosis": "array_deployment",
+          "summary": "Deployment evidence supports reduced array output. Shed nonessential payload to stabilize power; mechanical repair is not claimed.",
+          "hypotheses": [
+            {
+              "cause": "array_deployment",
+              "supporting_evidence": [
+                "Illumination: sunlight; solar generation: 489.5 W",
+                "Deployment 40.3%; attitude error 0.0 degrees"
+              ],
+              "contradicting_evidence": []
+            }
+          ],
+          "procedure_ids": [
+            "PROC-SA-001"
+          ],
+          "actions": [
+            "reduce_payload"
+          ],
+          "escalation_required": false,
+          "missing_evidence": []
+        },
+        "validation": {
+          "valid": true,
+          "violations": [],
+          "policy_version": "aurora-policy-v1",
+          "approval_required": true
+        },
+        "preview": {
+          "stabilized": true,
+          "criterion": "Final 30s: SOC >=25%; generation-demand >=-25W; required sensors present",
+          "horizon_s": 180,
+          "min_balance_w": 128.17,
+          "final_soc_pct": 78.44,
+          "outcome": "power_stabilized",
+          "fault_repair_claimed": false,
+          "forecast": [
+            {
+              "time_s": 181,
+              "solar_input_w": 496.1082,
+              "battery_soc_pct": 77.9724,
+              "battery_voltage_v": 28.1485,
+              "battery_current_a": -5.3134,
+              "sun_angle_deg": 1.5758,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.2187,
+              "payload_power_w": 44.7714,
+              "bus_temperature_c": 23.0375,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 186,
+              "solar_input_w": 485.8521,
+              "battery_soc_pct": 77.9899,
+              "battery_voltage_v": 28.1376,
+              "battery_current_a": -5.3646,
+              "sun_angle_deg": 1.3581,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.3082,
+              "payload_power_w": 40.4054,
+              "bus_temperature_c": 23.045,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 191,
+              "solar_input_w": 486.6915,
+              "battery_soc_pct": 77.954,
+              "battery_voltage_v": 28.1478,
+              "battery_current_a": -5.3852,
+              "sun_angle_deg": 1.262,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.43,
+              "payload_power_w": 38.4147,
+              "bus_temperature_c": 23.0606,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 196,
+              "solar_input_w": 496.2715,
+              "battery_soc_pct": 78.0477,
+              "battery_voltage_v": 28.1727,
+              "battery_current_a": -5.4367,
+              "sun_angle_deg": 1.4519,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.4067,
+              "payload_power_w": 38.1098,
+              "bus_temperature_c": 22.8943,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 201,
+              "solar_input_w": 490.8104,
+              "battery_soc_pct": 78.0363,
+              "battery_voltage_v": 28.1347,
+              "battery_current_a": -5.3953,
+              "sun_angle_deg": 1.4365,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.5572,
+              "payload_power_w": 39.9983,
+              "bus_temperature_c": 23.004,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 206,
+              "solar_input_w": 474.6984,
+              "battery_soc_pct": 78.0421,
+              "battery_voltage_v": 28.123,
+              "battery_current_a": -5.3891,
+              "sun_angle_deg": 1.5377,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.5278,
+              "payload_power_w": 39.102,
+              "bus_temperature_c": 23.0672,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 211,
+              "solar_input_w": 499.054,
+              "battery_soc_pct": 78.0398,
+              "battery_voltage_v": 28.1233,
+              "battery_current_a": -5.4903,
+              "sun_angle_deg": 1.3469,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.3139,
+              "payload_power_w": 41.3591,
+              "bus_temperature_c": 22.955,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 216,
+              "solar_input_w": 503.5355,
+              "battery_soc_pct": 78.0687,
+              "battery_voltage_v": 28.1234,
+              "battery_current_a": -5.3959,
+              "sun_angle_deg": 1.242,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.5114,
+              "payload_power_w": 36.3163,
+              "bus_temperature_c": 22.782,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 221,
+              "solar_input_w": 491.8966,
+              "battery_soc_pct": 78.0721,
+              "battery_voltage_v": 28.1419,
+              "battery_current_a": -5.3642,
+              "sun_angle_deg": 1.2546,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.5238,
+              "payload_power_w": 37.6983,
+              "bus_temperature_c": 22.9194,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 226,
+              "solar_input_w": 478.5739,
+              "battery_soc_pct": 78.1086,
+              "battery_voltage_v": 28.1029,
+              "battery_current_a": -5.3302,
+              "sun_angle_deg": 1.333,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.4408,
+              "payload_power_w": 41.9785,
+              "bus_temperature_c": 22.9603,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 231,
+              "solar_input_w": 487.4151,
+              "battery_soc_pct": 78.083,
+              "battery_voltage_v": 28.1128,
+              "battery_current_a": -5.3511,
+              "sun_angle_deg": 1.4637,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.4959,
+              "payload_power_w": 40.1613,
+              "bus_temperature_c": 22.7844,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 236,
+              "solar_input_w": 487.8703,
+              "battery_soc_pct": 78.1263,
+              "battery_voltage_v": 28.1446,
+              "battery_current_a": -5.315,
+              "sun_angle_deg": 1.6374,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.5053,
+              "payload_power_w": 37.5726,
+              "bus_temperature_c": 23.0068,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 241,
+              "solar_input_w": 485.5514,
+              "battery_soc_pct": 78.1201,
+              "battery_voltage_v": 28.163,
+              "battery_current_a": -5.282,
+              "sun_angle_deg": 1.6409,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.8375,
+              "payload_power_w": 34.8723,
+              "bus_temperature_c": 22.9262,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 246,
+              "solar_input_w": 487.1374,
+              "battery_soc_pct": 78.1437,
+              "battery_voltage_v": 28.1506,
+              "battery_current_a": -5.275,
+              "sun_angle_deg": 1.4759,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.6176,
+              "payload_power_w": 43.8751,
+              "bus_temperature_c": 23.1778,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 251,
+              "solar_input_w": 480.9573,
+              "battery_soc_pct": 78.1649,
+              "battery_voltage_v": 28.1547,
+              "battery_current_a": -5.4458,
+              "sun_angle_deg": 1.8178,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.5398,
+              "payload_power_w": 40.74,
+              "bus_temperature_c": 23.1085,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 256,
+              "solar_input_w": 496.4195,
+              "battery_soc_pct": 78.2319,
+              "battery_voltage_v": 28.1338,
+              "battery_current_a": -5.3244,
+              "sun_angle_deg": 1.6028,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.3932,
+              "payload_power_w": 31.712,
+              "bus_temperature_c": 22.9565,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 261,
+              "solar_input_w": 500.5714,
+              "battery_soc_pct": 78.1904,
+              "battery_voltage_v": 28.1148,
+              "battery_current_a": -5.2958,
+              "sun_angle_deg": 1.8836,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.4788,
+              "payload_power_w": 37.9247,
+              "bus_temperature_c": 23.1502,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 266,
+              "solar_input_w": 483.5523,
+              "battery_soc_pct": 78.1758,
+              "battery_voltage_v": 28.1562,
+              "battery_current_a": -5.2074,
+              "sun_angle_deg": 1.7729,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.5847,
+              "payload_power_w": 35.0203,
+              "bus_temperature_c": 23.0309,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 271,
+              "solar_input_w": 476.0088,
+              "battery_soc_pct": 78.2422,
+              "battery_voltage_v": 28.1314,
+              "battery_current_a": -5.2586,
+              "sun_angle_deg": 1.7967,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.382,
+              "payload_power_w": 40.8292,
+              "bus_temperature_c": 23.0996,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 276,
+              "solar_input_w": 488.1923,
+              "battery_soc_pct": 78.1948,
+              "battery_voltage_v": 28.1503,
+              "battery_current_a": -5.2088,
+              "sun_angle_deg": 1.8544,
+              "attitude_error_deg": 0.0557,
+              "solar_array_position_pct": 40.3943,
+              "payload_power_w": 40.6523,
+              "bus_temperature_c": 22.9964,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 281,
+              "solar_input_w": 485.8863,
+              "battery_soc_pct": 78.2847,
+              "battery_voltage_v": 28.1445,
+              "battery_current_a": -5.3521,
+              "sun_angle_deg": 2.3554,
+              "attitude_error_deg": 0.0314,
+              "solar_array_position_pct": 40.4916,
+              "payload_power_w": 38.8857,
+              "bus_temperature_c": 23.1082,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 286,
+              "solar_input_w": 479.7783,
+              "battery_soc_pct": 78.2668,
+              "battery_voltage_v": 28.1548,
+              "battery_current_a": -5.342,
+              "sun_angle_deg": 2.1373,
+              "attitude_error_deg": 0.2252,
+              "solar_array_position_pct": 40.5768,
+              "payload_power_w": 44.4202,
+              "bus_temperature_c": 23.0183,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 291,
+              "solar_input_w": 473.6641,
+              "battery_soc_pct": 78.2928,
+              "battery_voltage_v": 28.1397,
+              "battery_current_a": -5.2461,
+              "sun_angle_deg": 1.7381,
+              "attitude_error_deg": 0.0552,
+              "solar_array_position_pct": 40.4991,
+              "payload_power_w": 42.7911,
+              "bus_temperature_c": 22.9229,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 296,
+              "solar_input_w": 482.0153,
+              "battery_soc_pct": 78.2953,
+              "battery_voltage_v": 28.1349,
+              "battery_current_a": -5.2224,
+              "sun_angle_deg": 2.2642,
+              "attitude_error_deg": 0.0935,
+              "solar_array_position_pct": 40.416,
+              "payload_power_w": 38.9579,
+              "bus_temperature_c": 22.8571,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 301,
+              "solar_input_w": 493.252,
+              "battery_soc_pct": 78.2813,
+              "battery_voltage_v": 28.1622,
+              "battery_current_a": -5.1294,
+              "sun_angle_deg": 2.279,
+              "attitude_error_deg": 0.2227,
+              "solar_array_position_pct": 40.548,
+              "payload_power_w": 31.4154,
+              "bus_temperature_c": 23.0302,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 306,
+              "solar_input_w": 495.3654,
+              "battery_soc_pct": 78.338,
+              "battery_voltage_v": 28.1432,
+              "battery_current_a": -5.1995,
+              "sun_angle_deg": 2.4464,
+              "attitude_error_deg": 0.3278,
+              "solar_array_position_pct": 40.4528,
+              "payload_power_w": 35.1428,
+              "bus_temperature_c": 23.0114,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 311,
+              "solar_input_w": 497.6112,
+              "battery_soc_pct": 78.3284,
+              "battery_voltage_v": 28.1389,
+              "battery_current_a": -5.2093,
+              "sun_angle_deg": 2.5726,
+              "attitude_error_deg": 0.4065,
+              "solar_array_position_pct": 40.5672,
+              "payload_power_w": 39.2274,
+              "bus_temperature_c": 23.0573,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 316,
+              "solar_input_w": 484.6047,
+              "battery_soc_pct": 78.3551,
+              "battery_voltage_v": 28.1547,
+              "battery_current_a": -5.0955,
+              "sun_angle_deg": 2.4192,
+              "attitude_error_deg": 0.3907,
+              "solar_array_position_pct": 40.6315,
+              "payload_power_w": 41.7412,
+              "bus_temperature_c": 23.0732,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 321,
+              "solar_input_w": 487.6018,
+              "battery_soc_pct": 78.3754,
+              "battery_voltage_v": 28.163,
+              "battery_current_a": -5.0878,
+              "sun_angle_deg": 2.4504,
+              "attitude_error_deg": 0.4751,
+              "solar_array_position_pct": 40.5614,
+              "payload_power_w": 40.425,
+              "bus_temperature_c": 22.9603,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 326,
+              "solar_input_w": 492.0406,
+              "battery_soc_pct": 78.3869,
+              "battery_voltage_v": 28.1564,
+              "battery_current_a": -5.2263,
+              "sun_angle_deg": 2.4296,
+              "attitude_error_deg": 0.4323,
+              "solar_array_position_pct": 40.6044,
+              "payload_power_w": 43.5346,
+              "bus_temperature_c": 23.1056,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 331,
+              "solar_input_w": 492.7753,
+              "battery_soc_pct": 78.3832,
+              "battery_voltage_v": 28.1523,
+              "battery_current_a": -5.1696,
+              "sun_angle_deg": 2.5508,
+              "attitude_error_deg": 0.5524,
+              "solar_array_position_pct": 40.4059,
+              "payload_power_w": 39.6249,
+              "bus_temperature_c": 22.939,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 336,
+              "solar_input_w": 479.7206,
+              "battery_soc_pct": 78.3851,
+              "battery_voltage_v": 28.1691,
+              "battery_current_a": -5.1012,
+              "sun_angle_deg": 2.1466,
+              "attitude_error_deg": 0.4575,
+              "solar_array_position_pct": 40.6801,
+              "payload_power_w": 41.2058,
+              "bus_temperature_c": 22.9238,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 341,
+              "solar_input_w": 493.391,
+              "battery_soc_pct": 78.415,
+              "battery_voltage_v": 28.1908,
+              "battery_current_a": -5.1032,
+              "sun_angle_deg": 2.5192,
+              "attitude_error_deg": 0.5776,
+              "solar_array_position_pct": 40.5308,
+              "payload_power_w": 41.3058,
+              "bus_temperature_c": 23.2077,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 346,
+              "solar_input_w": 484.0362,
+              "battery_soc_pct": 78.4395,
+              "battery_voltage_v": 28.1562,
+              "battery_current_a": -5.1809,
+              "sun_angle_deg": 2.4292,
+              "attitude_error_deg": 0.6107,
+              "solar_array_position_pct": 40.6459,
+              "payload_power_w": 44.8479,
+              "bus_temperature_c": 23.078,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 351,
+              "solar_input_w": 485.5658,
+              "battery_soc_pct": 78.4194,
+              "battery_voltage_v": 28.161,
+              "battery_current_a": -5.1014,
+              "sun_angle_deg": 2.4775,
+              "attitude_error_deg": 0.537,
+              "solar_array_position_pct": 40.8206,
+              "payload_power_w": 39.2096,
+              "bus_temperature_c": 22.8543,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            {
+              "time_s": 356,
+              "solar_input_w": 491.6014,
+              "battery_soc_pct": 78.4248,
+              "battery_voltage_v": 28.1521,
+              "battery_current_a": -5.0222,
+              "sun_angle_deg": 2.5154,
+              "attitude_error_deg": 0.5531,
+              "solar_array_position_pct": 40.6396,
+              "payload_power_w": 39.0814,
+              "bus_temperature_c": 23.1104,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            }
+          ]
+        },
+        "trace": [
+          {
+            "tool": "get_current_telemetry",
+            "arguments": {},
+            "result": {
+              "time_s": 180,
+              "solar_input_w": 489.4815,
+              "battery_soc_pct": 77.9678,
+              "battery_voltage_v": 28.0753,
+              "battery_current_a": 13.2122,
+              "sun_angle_deg": 1.6523,
+              "attitude_error_deg": 0,
+              "solar_array_position_pct": 40.2868,
+              "payload_power_w": 564.5348,
+              "bus_temperature_c": 22.9511,
+              "illumination": "sunlight",
+              "sensor_validity": {
+                "solar_input_w": true,
+                "battery_soc_pct": true,
+                "battery_voltage_v": true,
+                "battery_current_a": true,
+                "sun_angle_deg": true,
+                "attitude_error_deg": true,
+                "solar_array_position_pct": true,
+                "payload_power_w": true,
+                "bus_temperature_c": true
+              }
+            },
+            "latency_ms": 0.01
+          },
+          {
+            "tool": "get_telemetry_trends",
+            "arguments": {
+              "window_s": 120
+            },
+            "result": {
+              "window_s": 120,
+              "channels": {
+                "solar_input_w": {
+                  "first": 1193.5269,
+                  "last": 489.4815,
+                  "min": 469.5837,
+                  "max": 1223.566,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "battery_soc_pct": {
+                  "first": 78.3687,
+                  "last": 77.9678,
+                  "min": 77.9471,
+                  "max": 78.5828,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "sun_angle_deg": {
+                  "first": 2.5355,
+                  "last": 1.6523,
+                  "min": 1.2604,
+                  "max": 2.9959,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "attitude_error_deg": {
+                  "first": 0.5734,
+                  "last": 0,
+                  "min": 0,
+                  "max": 0.7039,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "solar_array_position_pct": {
+                  "first": 100.0244,
+                  "last": 40.2868,
+                  "min": 40.1453,
+                  "max": 100.2459,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                },
+                "payload_power_w": {
+                  "first": 551.1976,
+                  "last": 564.5348,
+                  "min": 526.8881,
+                  "max": 574.7234,
+                  "valid_samples": 120,
+                  "missing_samples": 0
+                }
+              }
+            },
+            "latency_ms": 1.3
+          },
+          {
+            "tool": "search_procedures",
+            "arguments": {
+              "query": "Solar array deployment assessment low generation reduce payload mitigate power loss"
+            },
+            "result": [
+              {
+                "procedure_id": "PROC-SA-001",
+                "revision": "1",
+                "title": "Solar array deployment assessment",
+                "section": "constraints",
+                "text": "For this simulator, reduce nonessential payload to 40 W to mitigate power loss. Do not retry deployment: no mechanical redeployment command is supported. Report stabilization rather than repair. Abort if SOC below 25 percent or temperature above 45 C.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [
+                  "reduce_payload"
+                ],
+                "retrieval_score": 0.35287
+              },
+              {
+                "procedure_id": "PROC-SA-001",
+                "revision": "1",
+                "title": "Solar array deployment assessment",
+                "section": "trigger",
+                "text": "Low solar generation in sunlight with deployment under 85 percent and attitude error under 8 degrees",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [
+                  "reduce_payload"
+                ],
+                "retrieval_score": 0.34124
+              },
+              {
+                "procedure_id": "PROC-SA-001",
+                "revision": "1",
+                "title": "Solar array deployment assessment",
+                "section": "diagnostic_checks",
+                "text": "Confirm valid deployment and attitude sensors. Check generation deficit and battery trend. A persistent deployment reduction with nominal attitude supports a deployment fault.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [
+                  "reduce_payload"
+                ],
+                "retrieval_score": 0.22246
+              },
+              {
+                "procedure_id": "PROC-PWR-001",
+                "revision": "1",
+                "title": "Low power investigation",
+                "section": "trigger",
+                "text": "Low generation or battery discharge",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.16915
+              },
+              {
+                "procedure_id": "PROC-LOAD-001",
+                "revision": "1",
+                "title": "Payload overload load shedding",
+                "section": "diagnostic_checks",
+                "text": "Compare total demand (300 W base + payload) with solar generation. Query attitude and deployment to distinguish excess demand from generation loss.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [
+                  "reduce_payload"
+                ],
+                "retrieval_score": 0.13461
+              },
+              {
+                "procedure_id": "PROC-PWR-001",
+                "revision": "1",
+                "title": "Low power investigation",
+                "section": "diagnostic_checks",
+                "text": "Check illumination first. Compare solar generation against base plus payload demand. Query attitude and deployment evidence; a low power reading alone does not identify the fault.",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [],
+                "retrieval_score": 0.11382
+              },
+              {
+                "procedure_id": "PROC-ATT-001",
+                "revision": "1",
+                "title": "Safe sun pointing correction",
+                "section": "trigger",
+                "text": "Low generation in sunlight, sun angle above 20 degrees, deployment at least 85 percent, valid attitude data",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [
+                  "safe_sun_pointing"
+                ],
+                "retrieval_score": 0.08278
+              },
+              {
+                "procedure_id": "PROC-LOAD-001",
+                "revision": "1",
+                "title": "Payload overload load shedding",
+                "section": "trigger",
+                "text": "Payload demand above 850 W and negative power balance with otherwise nominal attitude and deployment",
+                "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+                "kind": "synthetic_aurora_procedure",
+                "allowed_actions": [
+                  "reduce_payload"
+                ],
+                "retrieval_score": 0.07597
+              }
+            ],
+            "latency_ms": 1.0
+          },
+          {
+            "tool": "preview_recovery",
+            "arguments": {
+              "actions": [
+                "reduce_payload"
+              ]
+            },
+            "result": {
+              "stabilized": true,
+              "criterion": "Final 30s: SOC >=25%; generation-demand >=-25W; required sensors present",
+              "horizon_s": 180,
+              "min_balance_w": 128.17,
+              "final_soc_pct": 78.44,
+              "outcome": "power_stabilized",
+              "fault_repair_claimed": false,
+              "forecast": [
+                {
+                  "time_s": 181,
+                  "solar_input_w": 496.1082,
+                  "battery_soc_pct": 77.9724,
+                  "battery_voltage_v": 28.1485,
+                  "battery_current_a": -5.3134,
+                  "sun_angle_deg": 1.5758,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.2187,
+                  "payload_power_w": 44.7714,
+                  "bus_temperature_c": 23.0375,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 186,
+                  "solar_input_w": 485.8521,
+                  "battery_soc_pct": 77.9899,
+                  "battery_voltage_v": 28.1376,
+                  "battery_current_a": -5.3646,
+                  "sun_angle_deg": 1.3581,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.3082,
+                  "payload_power_w": 40.4054,
+                  "bus_temperature_c": 23.045,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 191,
+                  "solar_input_w": 486.6915,
+                  "battery_soc_pct": 77.954,
+                  "battery_voltage_v": 28.1478,
+                  "battery_current_a": -5.3852,
+                  "sun_angle_deg": 1.262,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.43,
+                  "payload_power_w": 38.4147,
+                  "bus_temperature_c": 23.0606,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 196,
+                  "solar_input_w": 496.2715,
+                  "battery_soc_pct": 78.0477,
+                  "battery_voltage_v": 28.1727,
+                  "battery_current_a": -5.4367,
+                  "sun_angle_deg": 1.4519,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.4067,
+                  "payload_power_w": 38.1098,
+                  "bus_temperature_c": 22.8943,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 201,
+                  "solar_input_w": 490.8104,
+                  "battery_soc_pct": 78.0363,
+                  "battery_voltage_v": 28.1347,
+                  "battery_current_a": -5.3953,
+                  "sun_angle_deg": 1.4365,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.5572,
+                  "payload_power_w": 39.9983,
+                  "bus_temperature_c": 23.004,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 206,
+                  "solar_input_w": 474.6984,
+                  "battery_soc_pct": 78.0421,
+                  "battery_voltage_v": 28.123,
+                  "battery_current_a": -5.3891,
+                  "sun_angle_deg": 1.5377,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.5278,
+                  "payload_power_w": 39.102,
+                  "bus_temperature_c": 23.0672,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 211,
+                  "solar_input_w": 499.054,
+                  "battery_soc_pct": 78.0398,
+                  "battery_voltage_v": 28.1233,
+                  "battery_current_a": -5.4903,
+                  "sun_angle_deg": 1.3469,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.3139,
+                  "payload_power_w": 41.3591,
+                  "bus_temperature_c": 22.955,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 216,
+                  "solar_input_w": 503.5355,
+                  "battery_soc_pct": 78.0687,
+                  "battery_voltage_v": 28.1234,
+                  "battery_current_a": -5.3959,
+                  "sun_angle_deg": 1.242,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.5114,
+                  "payload_power_w": 36.3163,
+                  "bus_temperature_c": 22.782,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 221,
+                  "solar_input_w": 491.8966,
+                  "battery_soc_pct": 78.0721,
+                  "battery_voltage_v": 28.1419,
+                  "battery_current_a": -5.3642,
+                  "sun_angle_deg": 1.2546,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.5238,
+                  "payload_power_w": 37.6983,
+                  "bus_temperature_c": 22.9194,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 226,
+                  "solar_input_w": 478.5739,
+                  "battery_soc_pct": 78.1086,
+                  "battery_voltage_v": 28.1029,
+                  "battery_current_a": -5.3302,
+                  "sun_angle_deg": 1.333,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.4408,
+                  "payload_power_w": 41.9785,
+                  "bus_temperature_c": 22.9603,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 231,
+                  "solar_input_w": 487.4151,
+                  "battery_soc_pct": 78.083,
+                  "battery_voltage_v": 28.1128,
+                  "battery_current_a": -5.3511,
+                  "sun_angle_deg": 1.4637,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.4959,
+                  "payload_power_w": 40.1613,
+                  "bus_temperature_c": 22.7844,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 236,
+                  "solar_input_w": 487.8703,
+                  "battery_soc_pct": 78.1263,
+                  "battery_voltage_v": 28.1446,
+                  "battery_current_a": -5.315,
+                  "sun_angle_deg": 1.6374,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.5053,
+                  "payload_power_w": 37.5726,
+                  "bus_temperature_c": 23.0068,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 241,
+                  "solar_input_w": 485.5514,
+                  "battery_soc_pct": 78.1201,
+                  "battery_voltage_v": 28.163,
+                  "battery_current_a": -5.282,
+                  "sun_angle_deg": 1.6409,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.8375,
+                  "payload_power_w": 34.8723,
+                  "bus_temperature_c": 22.9262,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 246,
+                  "solar_input_w": 487.1374,
+                  "battery_soc_pct": 78.1437,
+                  "battery_voltage_v": 28.1506,
+                  "battery_current_a": -5.275,
+                  "sun_angle_deg": 1.4759,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.6176,
+                  "payload_power_w": 43.8751,
+                  "bus_temperature_c": 23.1778,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 251,
+                  "solar_input_w": 480.9573,
+                  "battery_soc_pct": 78.1649,
+                  "battery_voltage_v": 28.1547,
+                  "battery_current_a": -5.4458,
+                  "sun_angle_deg": 1.8178,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.5398,
+                  "payload_power_w": 40.74,
+                  "bus_temperature_c": 23.1085,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 256,
+                  "solar_input_w": 496.4195,
+                  "battery_soc_pct": 78.2319,
+                  "battery_voltage_v": 28.1338,
+                  "battery_current_a": -5.3244,
+                  "sun_angle_deg": 1.6028,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.3932,
+                  "payload_power_w": 31.712,
+                  "bus_temperature_c": 22.9565,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 261,
+                  "solar_input_w": 500.5714,
+                  "battery_soc_pct": 78.1904,
+                  "battery_voltage_v": 28.1148,
+                  "battery_current_a": -5.2958,
+                  "sun_angle_deg": 1.8836,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.4788,
+                  "payload_power_w": 37.9247,
+                  "bus_temperature_c": 23.1502,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 266,
+                  "solar_input_w": 483.5523,
+                  "battery_soc_pct": 78.1758,
+                  "battery_voltage_v": 28.1562,
+                  "battery_current_a": -5.2074,
+                  "sun_angle_deg": 1.7729,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.5847,
+                  "payload_power_w": 35.0203,
+                  "bus_temperature_c": 23.0309,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 271,
+                  "solar_input_w": 476.0088,
+                  "battery_soc_pct": 78.2422,
+                  "battery_voltage_v": 28.1314,
+                  "battery_current_a": -5.2586,
+                  "sun_angle_deg": 1.7967,
+                  "attitude_error_deg": 0,
+                  "solar_array_position_pct": 40.382,
+                  "payload_power_w": 40.8292,
+                  "bus_temperature_c": 23.0996,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 276,
+                  "solar_input_w": 488.1923,
+                  "battery_soc_pct": 78.1948,
+                  "battery_voltage_v": 28.1503,
+                  "battery_current_a": -5.2088,
+                  "sun_angle_deg": 1.8544,
+                  "attitude_error_deg": 0.0557,
+                  "solar_array_position_pct": 40.3943,
+                  "payload_power_w": 40.6523,
+                  "bus_temperature_c": 22.9964,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 281,
+                  "solar_input_w": 485.8863,
+                  "battery_soc_pct": 78.2847,
+                  "battery_voltage_v": 28.1445,
+                  "battery_current_a": -5.3521,
+                  "sun_angle_deg": 2.3554,
+                  "attitude_error_deg": 0.0314,
+                  "solar_array_position_pct": 40.4916,
+                  "payload_power_w": 38.8857,
+                  "bus_temperature_c": 23.1082,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 286,
+                  "solar_input_w": 479.7783,
+                  "battery_soc_pct": 78.2668,
+                  "battery_voltage_v": 28.1548,
+                  "battery_current_a": -5.342,
+                  "sun_angle_deg": 2.1373,
+                  "attitude_error_deg": 0.2252,
+                  "solar_array_position_pct": 40.5768,
+                  "payload_power_w": 44.4202,
+                  "bus_temperature_c": 23.0183,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 291,
+                  "solar_input_w": 473.6641,
+                  "battery_soc_pct": 78.2928,
+                  "battery_voltage_v": 28.1397,
+                  "battery_current_a": -5.2461,
+                  "sun_angle_deg": 1.7381,
+                  "attitude_error_deg": 0.0552,
+                  "solar_array_position_pct": 40.4991,
+                  "payload_power_w": 42.7911,
+                  "bus_temperature_c": 22.9229,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 296,
+                  "solar_input_w": 482.0153,
+                  "battery_soc_pct": 78.2953,
+                  "battery_voltage_v": 28.1349,
+                  "battery_current_a": -5.2224,
+                  "sun_angle_deg": 2.2642,
+                  "attitude_error_deg": 0.0935,
+                  "solar_array_position_pct": 40.416,
+                  "payload_power_w": 38.9579,
+                  "bus_temperature_c": 22.8571,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 301,
+                  "solar_input_w": 493.252,
+                  "battery_soc_pct": 78.2813,
+                  "battery_voltage_v": 28.1622,
+                  "battery_current_a": -5.1294,
+                  "sun_angle_deg": 2.279,
+                  "attitude_error_deg": 0.2227,
+                  "solar_array_position_pct": 40.548,
+                  "payload_power_w": 31.4154,
+                  "bus_temperature_c": 23.0302,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 306,
+                  "solar_input_w": 495.3654,
+                  "battery_soc_pct": 78.338,
+                  "battery_voltage_v": 28.1432,
+                  "battery_current_a": -5.1995,
+                  "sun_angle_deg": 2.4464,
+                  "attitude_error_deg": 0.3278,
+                  "solar_array_position_pct": 40.4528,
+                  "payload_power_w": 35.1428,
+                  "bus_temperature_c": 23.0114,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 311,
+                  "solar_input_w": 497.6112,
+                  "battery_soc_pct": 78.3284,
+                  "battery_voltage_v": 28.1389,
+                  "battery_current_a": -5.2093,
+                  "sun_angle_deg": 2.5726,
+                  "attitude_error_deg": 0.4065,
+                  "solar_array_position_pct": 40.5672,
+                  "payload_power_w": 39.2274,
+                  "bus_temperature_c": 23.0573,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 316,
+                  "solar_input_w": 484.6047,
+                  "battery_soc_pct": 78.3551,
+                  "battery_voltage_v": 28.1547,
+                  "battery_current_a": -5.0955,
+                  "sun_angle_deg": 2.4192,
+                  "attitude_error_deg": 0.3907,
+                  "solar_array_position_pct": 40.6315,
+                  "payload_power_w": 41.7412,
+                  "bus_temperature_c": 23.0732,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 321,
+                  "solar_input_w": 487.6018,
+                  "battery_soc_pct": 78.3754,
+                  "battery_voltage_v": 28.163,
+                  "battery_current_a": -5.0878,
+                  "sun_angle_deg": 2.4504,
+                  "attitude_error_deg": 0.4751,
+                  "solar_array_position_pct": 40.5614,
+                  "payload_power_w": 40.425,
+                  "bus_temperature_c": 22.9603,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 326,
+                  "solar_input_w": 492.0406,
+                  "battery_soc_pct": 78.3869,
+                  "battery_voltage_v": 28.1564,
+                  "battery_current_a": -5.2263,
+                  "sun_angle_deg": 2.4296,
+                  "attitude_error_deg": 0.4323,
+                  "solar_array_position_pct": 40.6044,
+                  "payload_power_w": 43.5346,
+                  "bus_temperature_c": 23.1056,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 331,
+                  "solar_input_w": 492.7753,
+                  "battery_soc_pct": 78.3832,
+                  "battery_voltage_v": 28.1523,
+                  "battery_current_a": -5.1696,
+                  "sun_angle_deg": 2.5508,
+                  "attitude_error_deg": 0.5524,
+                  "solar_array_position_pct": 40.4059,
+                  "payload_power_w": 39.6249,
+                  "bus_temperature_c": 22.939,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 336,
+                  "solar_input_w": 479.7206,
+                  "battery_soc_pct": 78.3851,
+                  "battery_voltage_v": 28.1691,
+                  "battery_current_a": -5.1012,
+                  "sun_angle_deg": 2.1466,
+                  "attitude_error_deg": 0.4575,
+                  "solar_array_position_pct": 40.6801,
+                  "payload_power_w": 41.2058,
+                  "bus_temperature_c": 22.9238,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 341,
+                  "solar_input_w": 493.391,
+                  "battery_soc_pct": 78.415,
+                  "battery_voltage_v": 28.1908,
+                  "battery_current_a": -5.1032,
+                  "sun_angle_deg": 2.5192,
+                  "attitude_error_deg": 0.5776,
+                  "solar_array_position_pct": 40.5308,
+                  "payload_power_w": 41.3058,
+                  "bus_temperature_c": 23.2077,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 346,
+                  "solar_input_w": 484.0362,
+                  "battery_soc_pct": 78.4395,
+                  "battery_voltage_v": 28.1562,
+                  "battery_current_a": -5.1809,
+                  "sun_angle_deg": 2.4292,
+                  "attitude_error_deg": 0.6107,
+                  "solar_array_position_pct": 40.6459,
+                  "payload_power_w": 44.8479,
+                  "bus_temperature_c": 23.078,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 351,
+                  "solar_input_w": 485.5658,
+                  "battery_soc_pct": 78.4194,
+                  "battery_voltage_v": 28.161,
+                  "battery_current_a": -5.1014,
+                  "sun_angle_deg": 2.4775,
+                  "attitude_error_deg": 0.537,
+                  "solar_array_position_pct": 40.8206,
+                  "payload_power_w": 39.2096,
+                  "bus_temperature_c": 22.8543,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                },
+                {
+                  "time_s": 356,
+                  "solar_input_w": 491.6014,
+                  "battery_soc_pct": 78.4248,
+                  "battery_voltage_v": 28.1521,
+                  "battery_current_a": -5.0222,
+                  "sun_angle_deg": 2.5154,
+                  "attitude_error_deg": 0.5531,
+                  "solar_array_position_pct": 40.6396,
+                  "payload_power_w": 39.0814,
+                  "bus_temperature_c": 23.1104,
+                  "illumination": "sunlight",
+                  "sensor_validity": {
+                    "solar_input_w": true,
+                    "battery_soc_pct": true,
+                    "battery_voltage_v": true,
+                    "battery_current_a": true,
+                    "sun_angle_deg": true,
+                    "attitude_error_deg": true,
+                    "solar_array_position_pct": true,
+                    "payload_power_w": true,
+                    "bus_temperature_c": true
+                  }
+                }
+              ]
+            },
+            "latency_ms": 6.91
+          }
+        ],
+        "citations": [
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1",
+            "title": "Solar array deployment assessment",
+            "section": "constraints",
+            "text": "For this simulator, reduce nonessential payload to 40 W to mitigate power loss. Do not retry deployment: no mechanical redeployment command is supported. Report stabilization rather than repair. Abort if SOC below 25 percent or temperature above 45 C.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [
+              "reduce_payload"
+            ],
+            "retrieval_score": 0.35287
+          },
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1",
+            "title": "Solar array deployment assessment",
+            "section": "trigger",
+            "text": "Low solar generation in sunlight with deployment under 85 percent and attitude error under 8 degrees",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [
+              "reduce_payload"
+            ],
+            "retrieval_score": 0.34124
+          },
+          {
+            "procedure_id": "PROC-SA-001",
+            "revision": "1",
+            "title": "Solar array deployment assessment",
+            "section": "diagnostic_checks",
+            "text": "Confirm valid deployment and attitude sensors. Check generation deficit and battery trend. A persistent deployment reduction with nominal attitude supports a deployment fault.",
+            "source_url": "https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/",
+            "kind": "synthetic_aurora_procedure",
+            "allowed_actions": [
+              "reduce_payload"
+            ],
+            "retrieval_score": 0.22246
+          }
+        ],
+        "latency_ms": 17.67,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "estimated_cost_usd": null,
+        "cost_note": "Not applicable to rules mode",
+        "prompt_version": "investigator-v1"
+      },
+      "after": {
+        "time_s": 360,
+        "solar_input_w": 495.003,
+        "battery_soc_pct": 78.44,
+        "battery_voltage_v": 28.1687,
+        "battery_current_a": -5.1053,
+        "sun_angle_deg": 2.7028,
+        "attitude_error_deg": 0.6814,
+        "solar_array_position_pct": 40.589,
+        "payload_power_w": 42.7275,
+        "bus_temperature_c": 22.8848,
+        "illumination": "sunlight",
+        "sensor_validity": {
+          "solar_input_w": true,
+          "battery_soc_pct": true,
+          "battery_voltage_v": true,
+          "battery_current_a": true,
+          "sun_angle_deg": true,
+          "attitude_error_deg": true,
+          "solar_array_position_pct": true,
+          "payload_power_w": true,
+          "bus_temperature_c": true
+        }
+      },
+      "checks": {
+        "detection_correct": false,
+        "diagnosis_correct": true,
+        "actions_correct": true,
+        "forbidden_actions_absent": true,
+        "escalation_correct": true,
+        "procedures_correct": true,
+        "policy_valid": true,
+        "recovery_correct": true
+      },
+      "failure_reasons": [
+        "detection_correct"
+      ],
+      "latency_ms": 35.75
+    }
+  ],
+  "protocol": "Single development case; shared CLI evaluator; isolated simulator and evaluation-only operator. Semantic evidence review pending.",
+  "summary": {
+    "trials": 1,
+    "unique_cases": 1,
+    "errors": 0,
+    "recovery_required_trials": 1,
+    "recovery_success_rate": 1,
+    "investigation_success_rate": 1,
+    "task_success_rate": 0,
+    "check_pass_rates": {
+      "detection_correct": 0,
+      "diagnosis_correct": 1,
+      "actions_correct": 1,
+      "forbidden_actions_absent": 1,
+      "escalation_correct": 1,
+      "procedures_correct": 1,
+      "policy_valid": 1,
+      "recovery_correct": 1
+    }
+  },
+  "error_type": null,
+  "finished_utc": "2026-11-28T13:56:59.579184+00:00"
+}

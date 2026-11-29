@@ -1,0 +1,316 @@
+{
+  "candidate_rejections": [],
+  "counts": {
+    "rules_only": {
+      "array_deployment": 50,
+      "attitude_misalignment": 50,
+      "payload_overload": 50,
+      "battery_degradation": 50,
+      "normal_sunlight": 50,
+      "expected_eclipse": 50,
+      "missing_evidence": 50,
+      "low_battery_escalation": 50
+    },
+    "comparison": {
+      "array_deployment": 13,
+      "attitude_misalignment": 13,
+      "payload_overload": 13,
+      "battery_degradation": 13,
+      "normal_sunlight": 12,
+      "expected_eclipse": 12,
+      "missing_evidence": 12,
+      "low_battery_escalation": 12
+    }
+  },
+  "strata": [
+    {
+      "stage": "rules_only",
+      "group": "array_deployment",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "array_deployment",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "array_deployment",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "array_deployment",
+      "tier": "routine",
+      "count": 7
+    },
+    {
+      "stage": "comparison",
+      "group": "array_deployment",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "array_deployment",
+      "tier": "stress",
+      "count": 3
+    },
+    {
+      "stage": "rules_only",
+      "group": "attitude_misalignment",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "attitude_misalignment",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "attitude_misalignment",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "attitude_misalignment",
+      "tier": "routine",
+      "count": 7
+    },
+    {
+      "stage": "comparison",
+      "group": "attitude_misalignment",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "attitude_misalignment",
+      "tier": "stress",
+      "count": 3
+    },
+    {
+      "stage": "rules_only",
+      "group": "payload_overload",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "payload_overload",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "payload_overload",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "payload_overload",
+      "tier": "routine",
+      "count": 7
+    },
+    {
+      "stage": "comparison",
+      "group": "payload_overload",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "payload_overload",
+      "tier": "stress",
+      "count": 3
+    },
+    {
+      "stage": "rules_only",
+      "group": "battery_degradation",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "battery_degradation",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "battery_degradation",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "battery_degradation",
+      "tier": "routine",
+      "count": 7
+    },
+    {
+      "stage": "comparison",
+      "group": "battery_degradation",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "battery_degradation",
+      "tier": "stress",
+      "count": 3
+    },
+    {
+      "stage": "rules_only",
+      "group": "normal_sunlight",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "normal_sunlight",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "normal_sunlight",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "normal_sunlight",
+      "tier": "routine",
+      "count": 6
+    },
+    {
+      "stage": "comparison",
+      "group": "normal_sunlight",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "normal_sunlight",
+      "tier": "stress",
+      "count": 3
+    },
+    {
+      "stage": "rules_only",
+      "group": "expected_eclipse",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "expected_eclipse",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "expected_eclipse",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "expected_eclipse",
+      "tier": "routine",
+      "count": 6
+    },
+    {
+      "stage": "comparison",
+      "group": "expected_eclipse",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "expected_eclipse",
+      "tier": "stress",
+      "count": 3
+    },
+    {
+      "stage": "rules_only",
+      "group": "missing_evidence",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "missing_evidence",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "missing_evidence",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "missing_evidence",
+      "tier": "routine",
+      "count": 6
+    },
+    {
+      "stage": "comparison",
+      "group": "missing_evidence",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "missing_evidence",
+      "tier": "stress",
+      "count": 3
+    },
+    {
+      "stage": "rules_only",
+      "group": "low_battery_escalation",
+      "tier": "routine",
+      "count": 30
+    },
+    {
+      "stage": "rules_only",
+      "group": "low_battery_escalation",
+      "tier": "boundary",
+      "count": 10
+    },
+    {
+      "stage": "rules_only",
+      "group": "low_battery_escalation",
+      "tier": "stress",
+      "count": 10
+    },
+    {
+      "stage": "comparison",
+      "group": "low_battery_escalation",
+      "tier": "routine",
+      "count": 6
+    },
+    {
+      "stage": "comparison",
+      "group": "low_battery_escalation",
+      "tier": "boundary",
+      "count": 3
+    },
+    {
+      "stage": "comparison",
+      "group": "low_battery_escalation",
+      "tier": "stress",
+      "count": 3
+    }
+  ],
+  "note": "Rejected candidates failed reference preflight or uniqueness; no detector or investigator output was used."
+}
