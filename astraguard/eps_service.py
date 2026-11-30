@@ -14,10 +14,12 @@ from .store import Store
 COMPLETED = {'recovered','mitigated','not_stabilized','rejected'}
 
 class EPSIncidentService:
-    def __init__(self,store=None):
+    def __init__(self,store=None,*,retrieval_method=None,allow_retrieval_fallback=True):
         RUNTIME_DIR.mkdir(parents=True,exist_ok=True)
         self.store=store or Store(RUNTIME_DIR/'eps_incidents.sqlite')
         self.lock=RLock()
+        self.retrieval_method=retrieval_method
+        self.allow_retrieval_fallback=allow_retrieval_fallback
 
     def restore(self,record):
         return EPSReplay(record['config'],record['time_s'],record['executions'])
@@ -57,7 +59,10 @@ class EPSIncidentService:
             if record['status'] in COMPLETED: raise Conflict('Create a new incident after completion')
             version=record['state_version']; previous=(record.get('investigation') or {}).get('plan_id')
             replay=self.restore(record)
-        result=investigate(replay,replay.detect(),mode)
+        options={}
+        if self.retrieval_method is not None: options['retrieval_method']=self.retrieval_method
+        if not self.allow_retrieval_fallback: options['allow_retrieval_fallback']=False
+        result=investigate(replay,replay.detect(),mode,**options)
         with self.lock:
             record=self.store.get(incident_id)
             if record['state_version']!=version or (record.get('investigation') or {}).get('plan_id')!=previous:

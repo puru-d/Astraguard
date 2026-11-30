@@ -1,0 +1,29 @@
+"""Run/resume one EPS golden manifest, offline Rules by default."""
+import argparse
+import json
+from uuid import uuid4
+from astraguard.config import REPORT_DIR
+from astraguard.eps_golden_catalog import NAMES, RULES_STAGE
+from astraguard.eps_golden_evaluation import EvaluationProfile, evaluate
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest', choices=NAMES, default=RULES_STAGE)
+    parser.add_argument('--mode', choices=['rules', 'rag', 'deepagents'], default='rules')
+    parser.add_argument('--case-id')
+    parser.add_argument('--retrieval-method', choices=['lexical', 'semantic', 'hybrid'], default='lexical')
+    parser.add_argument('--paid', action='store_true', help='Authorize chat/embedding requests, including access preflight')
+    parser.add_argument('--new-run', action='store_true', help='Explicitly authorize a fresh attempt identity')
+    args = parser.parse_args()
+    try:
+        report = evaluate(args.manifest, args.mode, EvaluationProfile(retrieval_method=args.retrieval_method),
+                          paid=args.paid, case_id=args.case_id, nonce=uuid4().hex if args.new_run else '')
+    except (ValueError, RuntimeError, FileNotFoundError) as error:
+        parser.exit(2, f'EPS evaluation unavailable ({type(error).__name__}): {error}\n')
+    print(json.dumps({k:report[k] for k in ('run_id', 'status', 'summary', 'blocker')}))
+    return 0 if report['status'] == 'complete' else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

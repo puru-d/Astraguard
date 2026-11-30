@@ -1,0 +1,247 @@
+{
+  "created_utc": "2026-11-30T18:43:33.859356+00:00",
+  "credential_scan": {
+    "credential_matches": 0,
+    "json_files_checked": 15,
+    "source_and_documentation_files_checked": 87
+  },
+  "kind": "current-live-evaluation-acceptance",
+  "label_audit": {
+    "human_review_status": "pending",
+    "summary": {
+      "needs_review": 78,
+      "passed": 422,
+      "reviewed": 500,
+      "scenario_counts": {
+        "ambiguous": 37,
+        "battery_temp_drift": 39,
+        "charge_path_fault": 39,
+        "control": 37,
+        "current_gain_error": 39,
+        "deep_discharge": 39,
+        "degradation": 39,
+        "extended_eclipse": 38,
+        "open_circuit": 39,
+        "overcurrent_pulses": 39,
+        "panel_overheat": 39,
+        "partial_solar_eclipse": 37,
+        "stuck_sensor": 39
+      }
+    }
+  },
+  "manifests": {
+    "eps_golden_paired_v1": {
+      "cases": 100,
+      "ignored_historical_reports": 1,
+      "matched": {
+        "deepagents": {
+          "attempted": 100,
+          "passed": 23
+        },
+        "rag": {
+          "attempted": 100,
+          "passed": 20
+        },
+        "rules": {
+          "attempted": 100,
+          "passed": 75
+        }
+      },
+      "measured_prefixes_revalidated": true,
+      "separate_single_case_reports": 3,
+      "sha256": "0f3697749f96d2c3ff710bd514ae4b3802ee52ca3dc73e74f59d17c2d05a4135"
+    },
+    "eps_golden_rules_v1": {
+      "cases": 400,
+      "ignored_historical_reports": 2,
+      "matched": {
+        "deepagents": {
+          "attempted": 0,
+          "passed": 0
+        },
+        "rag": {
+          "attempted": 0,
+          "passed": 0
+        },
+        "rules": {
+          "attempted": 0,
+          "passed": 0
+        }
+      },
+      "measured_prefixes_revalidated": true,
+      "separate_single_case_reports": 0,
+      "sha256": "89e69d1df6d7f01bf98a36fdce2fef8227d3c97db8b24aac2ab15044abd3b882"
+    }
+  },
+  "read_only": true,
+  "runs": {
+    "eps_golden_paired_v1/deepagents": {
+      "current_provenance_verified": true,
+      "durable_rows_verified": 100,
+      "failure_checks": {
+        "actions_correct": 55,
+        "citations_correct": 50,
+        "diagnosis_correct": 33,
+        "escalation_correct": 68,
+        "outcome_correct": 68,
+        "procedures_correct": 51,
+        "target_correct": 55
+      },
+      "outcomes": {
+        "escalated": 98,
+        "mitigated": 1,
+        "monitoring": 1
+      },
+      "pending_journal_claims": 0,
+      "report": "eps_golden_run_2327e991150a7575365fd4ef.json",
+      "report_sha256": "965132f0d3496eb96c2fdafa8c3e2ef8af211bf466a78fdc4b1ba84f260ecfb4",
+      "run_id": "2327e991150a7575365fd4ef",
+      "status": "complete",
+      "summary": {
+        "attempted": 100,
+        "completed": 100,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "investigation_passed": 23,
+        "passed": 23,
+        "planned": 100,
+        "status": "complete",
+        "task_success_rate": 0.23,
+        "token_usage": {
+          "input_tokens": 1053192,
+          "output_tokens": 86865
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      }
+    },
+    "eps_golden_paired_v1/rag": {
+      "current_provenance_verified": true,
+      "durable_rows_verified": 100,
+      "failure_checks": {
+        "actions_correct": 55,
+        "citations_correct": 5,
+        "diagnosis_correct": 21,
+        "escalation_correct": 66,
+        "outcome_correct": 66,
+        "policy_valid": 17,
+        "procedures_correct": 5,
+        "target_correct": 55
+      },
+      "outcomes": {
+        "blocked": 17,
+        "escalated": 75,
+        "mitigated": 1,
+        "monitoring": 7
+      },
+      "pending_journal_claims": 0,
+      "report": "eps_golden_run_155b1ebcb321b506d40e7653.json",
+      "report_sha256": "0b717f8f16faa8fada9587024b4954962ab827c6c73ad4564ff872dfbf6fde57",
+      "run_id": "155b1ebcb321b506d40e7653",
+      "status": "complete",
+      "summary": {
+        "attempted": 100,
+        "completed": 100,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "investigation_passed": 20,
+        "passed": 20,
+        "planned": 100,
+        "status": "complete",
+        "task_success_rate": 0.2,
+        "token_usage": {
+          "input_tokens": 752777,
+          "output_tokens": 80052
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      }
+    },
+    "eps_golden_paired_v1/rules": {
+      "current_provenance_verified": true,
+      "durable_rows_verified": 100,
+      "failure_checks": {
+        "diagnosis_correct": 11,
+        "escalation_correct": 11,
+        "outcome_correct": 13,
+        "target_correct": 12
+      },
+      "outcomes": {
+        "escalated": 19,
+        "mitigated": 24,
+        "monitoring": 25,
+        "not_stabilized": 2,
+        "recovered": 30
+      },
+      "pending_journal_claims": 0,
+      "report": "eps_golden_run_3d2eac032789bb2cae3a1d05.json",
+      "report_sha256": "460bc3ddfce4755c23f1cc2e08128e857b399a00242add6c03210d1486868f8a",
+      "run_id": "3d2eac032789bb2cae3a1d05",
+      "status": "complete",
+      "summary": {
+        "attempted": 100,
+        "completed": 100,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "investigation_passed": 77,
+        "passed": 75,
+        "planned": 100,
+        "status": "complete",
+        "task_success_rate": 0.75,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      }
+    },
+    "eps_golden_rules_v1/rules": {
+      "current_provenance_verified": true,
+      "durable_rows_verified": 400,
+      "failure_checks": {
+        "diagnosis_correct": 42,
+        "escalation_correct": 42,
+        "outcome_correct": 50,
+        "target_correct": 51
+      },
+      "outcomes": {
+        "escalated": 81,
+        "mitigated": 93,
+        "monitoring": 102,
+        "not_stabilized": 8,
+        "recovered": 116
+      },
+      "pending_journal_claims": 0,
+      "report": "eps_golden_run_3cd029e4c221732af0bb4b55.json",
+      "report_sha256": "21882d470502889171f3957fe41a84ea4318d0dac1d6b4a38cf3774b4faca6f4",
+      "run_id": "3cd029e4c221732af0bb4b55",
+      "status": "complete",
+      "summary": {
+        "attempted": 400,
+        "completed": 400,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "investigation_passed": 307,
+        "passed": 299,
+        "planned": 400,
+        "status": "complete",
+        "task_success_rate": 0.7475,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      }
+    }
+  },
+  "unique_cases": 500,
+  "unique_measured_prefixes": 500,
+  "software_verification": {
+    "python_tests_passed": 193,
+    "python_duration_s": 75.91,
+    "javascript_tests_passed": 19,
+    "runtime_code_unchanged_during_live_trials": true
+  }
+}
