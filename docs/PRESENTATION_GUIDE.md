@@ -1,53 +1,88 @@
-# Explaining AstraGuard to faculty
+# Presenting the current AstraGuard EPS project
 
-## A 60-second introduction
+This guide describes the current BIRDS EPS application and semantic retrieval. The earlier Aurora presentation guide is retained in [LEGACY_PRESENTATION_GUIDE.md](LEGACY_PRESENTATION_GUIDE.md).
 
-We built a simulated spacecraft anomaly-response application. Three different causes can produce a power shortfall: reduced array deployment, poor sun pointing, and excess payload demand. A saved detector raises an incident. The investigator can inspect sensor readings and trends, retrieve versioned procedures, and preview a response. The operator reviews a policy-checked plan before any simulator action executes. Recovery is checked against resulting telemetry rather than declared by the language model.
+## Course requirements
 
-We keep two experiments separate. Real SMAP/MSL telemetry evaluates detection. Our simulator supplies controlled diagnosis and recovery cases with hidden ground truth. We compare deterministic rules, fixed-context retrieval and a tool-using OpenAI investigator, and report where simpler methods do better.
+The [final presentation guidelines](../Capstone%20Project%20Presentation%20Guidelines.pdf) specify **ten minutes for presentation and demo, followed by five minutes of Q&A**. All team members must attend and be ready to answer questions about their work. Final submission is due **3 December 2026**: report, slides, demo recording and source code; a deployment link is optional. Keep a backup recording. There is no mandatory report/slide template.
 
-Update the comparison sentence to distinguish completed experiments from planned ones. A successful live smoke test proves wiring, not statistical model superiority.
+The four equally weighted categories are presentation/communication, scope/impact, AI/ML technical depth/evaluation, and system engineering/deployment. The project should demonstrate measured work in each category rather than substitute architecture labels for evidence.
 
-## Show this demo
+## Suggested ten-minute structure
 
-1. Open the local website; state that this is a simulator and identify the chosen investigator mode.
-2. Choose solar-array deployment, seed 42, severity 0.70. Run the scenario.
-3. Point out generation versus demand and the battery trend. Explain that a low-power alert alone does not prove a root cause.
-4. Investigate. Expand a procedure passage and actual tool trace. Explain the distinction between synthetic operating instructions and NASA background references.
-5. Review the plan and preview. For deployment, reducing demand mitigates the deficit; it does not repair the mechanism.
-6. Enter the simulated operator's name and approve. Show the execution marker, actual post-action generation/demand and sustained outcome.
-7. Create an ambiguous case. Explain missing sensors, withheld diagnosis and escalation.
-8. Open Benchmarks. Show real-data weaknesses and the strong rules baseline. Explain why the final agent comparison is necessary.
+| Time | Content |
+|---|---|
+| 0:00–1:00 | Operator problem and scope: similar EPS symptoms can imply different faults or normal orbital context |
+| 1:00–2:00 | Public BIRDS measurements, held-out recording split, controlled fault injection and what remains synthetic |
+| 2:00–3:20 | ML virtual sensors, 43 features, engineering-rule comparator and reproduced batch results |
+| 3:20–4:20 | Query construction, source chunks, three retrieval methods and the measured semantic selection |
+| 4:20–7:10 | Live local demo: recorded telemetry → evidence → cited plan → approval → mitigation, plus a short missing-evidence example |
+| 7:10–8:10 | One LangSmith trace: model call, query, retrieved chunk and independent validation |
+| 8:10–9:20 | Distinguish detector, first-alert workflow, retrieval and live smoke metrics; show at least one retained failure |
+| 9:20–10:00 | Contributions, useful impact, limitations and next experiment |
 
-Prepare a short backup recording only after confirming the browser flow and audio. The old midterm recordings are not working-application demos.
+Prepare slides to this schedule; avoid reading every feature or showing lengthy raw traces. Keep a local backup recording ready so an API or network delay does not consume the presentation slot.
 
-## Code walkthrough
+## Opening explanation
 
-| Faculty question | Where to look | Explanation |
-| --- | --- | --- |
-| Where is the ML? | `scripts/train_models.py`, `models/` | Isolation Forest fitted on nominal data; separately calibrated thresholds; inference uses saved artifacts. |
-| What are the inputs and output? | `astraguard/detection.py` | Named observed features produce an anomaly score and incident status; not a diagnosed cause or calibrated probability. |
-| What is agentic? | `astraguard/investigation.py` | In Deep Agents mode the model chooses evidence/retrieval/preview calls. The rules mode does not impersonate an LLM. |
-| How does retrieval work? | `astraguard/knowledge.py` | TF-IDF retrieves procedure sections, returning real IDs, revisions, passages and provenance. |
-| Are the procedures real NASA commands? | `knowledge/procedures/` | No. They are declared Aurora simulator procedures, informed by general NASA references. |
-| What prevents unsafe actions? | `astraguard/safety.py`, `service.py` | Independent schema, applicability and sensor checks; valid preview; explicit operator decision bound to the plan/state. |
-| Could the agent execute anyway? | Domain-tool definitions | No live execution or approval tool is exposed to the model. |
-| How is recovery measured? | `simulator.py`, `service.py` | The action changes dynamics; sustained observed power/SOC checks determine outcome. Approval does not reset faults. |
-| Is the test data leaked? | `benchmarks/`, `scripts/evaluate.py` | Frozen labels and seed/config stay in scoring; only observations enter tools. Train/validation/test seed ranges differ. |
-| Why are the real scores low? | `reports/real_telemetry_results.json` | A simple novelty baseline and fixed train-only calibration struggle on these signals. We report this rather than tune on test labels. |
-| Why use an agent if rules work? | Baseline comparison | It remains an empirical question. Current simulator cases are easy for rules; agent value must be demonstrated on additional justified evidence/retrieval challenges. |
+“We built an operator-reviewed investigation lab for CubeSat electrical-power telemetry. We replay public BIRDS recordings and insert controlled faults into held-out captures. A hybrid detector combines learned channel relationships with engineering rules. An investigator uses observed evidence and retrieved guidance to propose a response or escalate. Independent checks and a human decision control every simulated action. We preserve separate evaluations for detection, retrieval and workflow behavior.”
 
-## Questions to practise
+This wording distinguishes real recordings from injected failures and simulated responses. The relevant confusable mechanisms include power-generation faults, battery/power-path faults and measurement faults; thermal scenarios extend coverage. Ordinary eclipse and missing data are explicit context/abstention cases.
 
-- Why doesn't eclipse automatically mean a fault?
-- Why does solar-array position make some diagnoses easy?
-- How can the model distinguish missing telemetry from normal measurements?
-- What does the anomaly score mean, and why isn't it a probability?
-- What constitutes an unsupported recommendation or failed recovery?
-- Which details are physically motivated and which are arbitrary simulator assumptions?
-- What changes if the procedure corpus contains a distractor or outdated revision?
-- Are latency, recovery success and cost denominators clearly defined?
-- Can someone reproduce the run from a clean environment?
-- What did each team member actually implement or evaluate?
+## Rehearse the demo
 
-Keep an honest contribution log as team members begin work. Speaker assignments in the old script are not evidence of technical contributions.
+1. Start the server beforehand and check `/api/health`. Confirm the intended model, retrieval mode and optional tracing configuration. A cloud trace from an earlier session does not prove the current server is configured.
+2. Open Operations. Choose **Dead solar panel**, **TSURU_2021-04-20**, seed **42**. Start replay and pause promptly if explaining the exact initial thirty-minute snapshot.
+3. Show a panel-voltage chart and a few real measurements. Explain that playback uses recorded sample time, approximately one sample per update, and that fault modifications are deliberate experiment inputs.
+4. Point to the latest ML score and the rule evidence separately. The ML number measures unusual relationships; a rule supplies a specific candidate. Do not call the score a failure probability.
+5. Investigate with deterministic mode first for a reliable complete local example. Show a supporting observation, the actual `search_procedures` query and a cited chunk. Explain the team SOP versus NASA-reference distinction.
+6. Inspect policy and preview, enter the operator name and approve. Panel derating leaves failed-panel readings unchanged; report **mitigated**, not repaired.
+7. Show a prepared **Missing evidence** case: unknown, no action and escalation. If using a live OpenAI investigation, allow for variable latency and possible valid escalation. Do not force a command to make the demo look successful.
+8. If time permits, show a LangSmith RAG/agent trace and one retrieval comparison query. The Knowledge library selector affects that search only, not the investigation's configured default.
+
+Battery-undervoltage recovery is an optional alternate demo, requiring replay to reach a confirmed alert. Its recovery is an idealized decay toward the clean source recording. Prepare the specific state in advance rather than wait through a long capture during the ten-minute slot.
+
+## Numbers to explain correctly
+
+| Number | Meaning |
+|---|---|
+| 18 channels / 43 features | Current measurements plus derived history/context quantities |
+| 20 train / 14 held-out recordings | Recording sheets; not twenty/fourteen independently held-out spacecraft |
+| 94.0% recall, 99.7% event precision, 2.4% benign-run alarms | Injected batch detector benchmark, rules + ML hybrid |
+| 16/19 fault recall, 17/25 first-alert diagnosis | Small chronological workflow probe, including retained early/generic failures |
+| Semantic 32/35 versus lexical 24/35 hit@6 | Held-out query wording in a team-authored retrieval benchmark; not answer accuracy |
+| 49 Python / 6 JavaScript tests | Software behavior checks; not statistical evidence of spacecraft safety |
+
+The original eleven retrieval probes were wiring checks. The 52-query comparison adds paraphrases and source-passage targets, but judgments remain incomplete. Only two of four held-out reference-passage questions were hits for semantic retrieval. Keeping this limitation visible strengthens the evaluation's credibility.
+
+## Q&A connections
+
+| Question | Answer / code to inspect |
+|---|---|
+| Where is the ML? | Eighteen saved gradient-boosted virtual sensors in `eps_guard_v/src/eps_guard/ml.py`; training in `scripts/prepare_eps.py` |
+| Why 43 features? | Eighteen instantaneous readings plus 25 historical/context/engineering quantities; see [walkthrough](PIPELINE_WALKTHROUGH.md) |
+| How does an ML score become a search? | Persistent scores become generic events; rules and observed checks produce an incident, and `_rag_query()` builds descriptive text. A numeric score does not directly map to a fault name |
+| Does the investigator know the dropdown answer? | It receives observations and detected candidates, not hidden scenario labels, random seed or clean counterfactual |
+| Why use rules with ML? | The measured hybrid is stronger than the standalone models on this benchmark; rules also provide interpretable fault candidates |
+| What makes Deep Agents agentic? | It chooses evidence, trend, retrieval and preview tool calls; fixed-context RAG receives a predetermined context |
+| Did you prove an agent advantage? | No. The current live checks establish integration; an unbiased matched-input comparison and repeated trials are still needed |
+| Do you use a vector database? | A local normalized embedding matrix and exact cosine search; query vectors are cached in SQLite. No separate vector-service deployment is required |
+| Why choose semantic rather than BM25 + embeddings? | It won the predeclared development objective; all three methods and held-out wording results remain available |
+| Are procedures NASA-authorized commands? | No. NASA material is engineering context; experiment actions are defined by team-authored SOPs and explicit policy |
+| How are wrong actions prevented? | Schema, actual retrieved IDs, observed target/diagnosis checks, read-only preview, explicit version-bound approval and execution-time validation |
+| Can recorded data prove command recovery? | No. The experiment defines intervention/response effects; original real recordings allow advisory output only |
+| What is deployed? | The EPS website runs on a local FastAPI server. The existing hosted static site is an earlier recorded Aurora explorer; Docker configuration is supplied but its build is unverified |
+| What does LangSmith add? | Inspectable model/tool/retrieval traces, separate from the SQLite operator audit; it is optional and not an action authority |
+
+## Final submission checklist
+
+The following are required handoff tasks, not claims that final course artifacts have already been produced:
+
+- [ ] Final report describing current EPS implementation, source attribution, assumptions, experiments, failures and team contributions.
+- [ ] Final slides fitting ten minutes, with matching metric definitions and a clearly labeled architecture diagram.
+- [ ] Current working-application demo recording and a playable local backup.
+- [ ] Source-code repository/commit shared with colleagues, tested from a fresh environment, without credentials.
+- [ ] All members rehearse their actual contributions and the basic data → features → score → evidence → query → plan connection.
+- [ ] Optional deployment link, clearly labeled if it shows only recorded artifacts.
+
+Source for timing, submission date and rubric: [Capstone Project Presentation Guidelines.pdf](../Capstone%20Project%20Presentation%20Guidelines.pdf). Professor feedback remains in `T05_Feedback.pdf`; [PROJECT_REVIEW.md](../PROJECT_REVIEW.md) records the original review.

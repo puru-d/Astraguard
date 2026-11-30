@@ -1,0 +1,589 @@
+{
+  "version": "eps-retrieval-v3",
+  "frozen_before_embedding_results": true,
+  "corpus_sha256": "2ff29edaab9e70867d55cf5dee5fb0f884aeec1f5d4edaef533a9c67c566eda6",
+  "annotation_protocol": "Team-authored relevance judgments made from catalogue and source text before retrieval results. SOP cases judge parent-document relevance; reference cases judge explicitly listed supporting chunks. Labels are incomplete and are not external expert ground truth.",
+  "split_protocol": "One rotating wording per procedure in dev; the other two in test. Related questions share documents; test means held-out wording, not unseen faults or independent source documents.",
+  "selection_protocol": "Select one default by dev mean nDCG@6, then Recall@6, then MRR@6. Exact ties prefer lexical, then hybrid, then semantic. Report test once; no retuning on test.",
+  "controls": "All methods retain exact SOP lookup, missing-evidence routing, source diversity and procedure-authority rules. Evaluate production top-six context.",
+  "limitations": [
+    "SOP relevance does not prove that every returned chunk supports every answer claim.",
+    "Reference labels are incomplete; other useful passages can be scored as misses.",
+    "This is a small development benchmark and does not measure end-to-end agent quality."
+  ],
+  "cases": [
+    {
+      "id": "SOP-01-1",
+      "split": "dev",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "A solar panel has nearly zero voltage throughout sunlit windows while other faces reach bus voltage.",
+      "relevant_documents": {
+        "EPS-PANEL-OPEN-CIRCUIT": 3
+      }
+    },
+    {
+      "id": "SOP-01-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "One sun-facing branch is electrically silent even though its temperature responds to the Sun. Where should we look for a break?",
+      "relevant_documents": {
+        "EPS-PANEL-OPEN-CIRCUIT": 3
+      }
+    },
+    {
+      "id": "SOP-01-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "A face is warm and illuminated, its voltage is almost zero and its tiny current code never changes. Compare a disconnected power path with a sensing error.",
+      "relevant_documents": {
+        "EPS-PANEL-OPEN-CIRCUIT": 3
+      }
+    },
+    {
+      "id": "SOP-02-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "One panel has degraded peak voltage compared with the other panels.",
+      "relevant_documents": {
+        "EPS-PANEL-DEGRADATION": 3
+      }
+    },
+    {
+      "id": "SOP-02-2",
+      "split": "dev",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "A two-cell series string now produces about half the potential of its neighbours but is not completely dead. What checks help?",
+      "relevant_documents": {
+        "EPS-PANEL-DEGRADATION": 3
+      }
+    },
+    {
+      "id": "SOP-02-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "One face still supplies some electricity, but its daily high is much lower than its peers. Distinguish partial cell damage from a completely disconnected branch.",
+      "relevant_documents": {
+        "EPS-PANEL-DEGRADATION": 3
+      }
+    },
+    {
+      "id": "SOP-03-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "A panel current or voltage sensor is stuck at a constant lit reading.",
+      "relevant_documents": {
+        "EPS-STUCK-SENSOR": 3
+      }
+    },
+    {
+      "id": "SOP-03-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "The numbers from one acquisition channel look copied and pasted while the rotating spacecraft makes its neighbours swing. How do we verify stale telemetry?",
+      "relevant_documents": {
+        "EPS-STUCK-SENSOR": 3
+      }
+    },
+    {
+      "id": "SOP-03-3",
+      "split": "dev",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "A face has a flat current signal while its voltage and temperature remain responsive. Is this an ADC or multiplexer problem rather than loss of illumination?",
+      "relevant_documents": {
+        "EPS-STUCK-SENSOR": 3
+      }
+    },
+    {
+      "id": "SOP-04-1",
+      "split": "dev",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "Battery discharge current pulses exceed the normal eclipse load and voltage sags at the same time.",
+      "relevant_documents": {
+        "EPS-BATTERY-OVERCURRENT-DISCHARGE": 3
+      }
+    },
+    {
+      "id": "SOP-04-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "In orbital night the storage pack supplies brief bursts far larger than its usual demand. It recovers between bursts. Which operational checks come first?",
+      "relevant_documents": {
+        "EPS-BATTERY-OVERCURRENT-DISCHARGE": 3
+      }
+    },
+    {
+      "id": "SOP-04-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "Repeating positive battery-current bursts align with a regular schedule and cause brief voltage dips. Compare a commanded load with a latch-up before calling it a hardware fault.",
+      "relevant_documents": {
+        "EPS-BATTERY-OVERCURRENT-DISCHARGE": 3
+      }
+    },
+    {
+      "id": "SOP-05-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "Battery charging current is more negative than the configured charging limit.",
+      "relevant_documents": {
+        "EPS-BATTERY-OVERCURRENT-CHARGE": 3
+      }
+    },
+    {
+      "id": "SOP-05-2",
+      "split": "dev",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "Energy is flowing into the pack much faster than usual. We must compare regulation trouble with an offset in the charge-current measurement.",
+      "relevant_documents": {
+        "EPS-BATTERY-OVERCURRENT-CHARGE": 3
+      }
+    },
+    {
+      "id": "SOP-05-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "The current into storage exceeds its normal acceptance rate, unlike a high discharge load. What battery and regulator readings should corroborate it?",
+      "relevant_documents": {
+        "EPS-BATTERY-OVERCURRENT-CHARGE": 3
+      }
+    },
+    {
+      "id": "SOP-06-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "The battery keeps discharging in sunlight despite substantial panel supply.",
+      "relevant_documents": {
+        "EPS-CHARGE-PATH-FAULT": 3
+      }
+    },
+    {
+      "id": "SOP-06-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "Sun-facing cells appear to make enough electricity, yet the storage pack continues feeding the spacecraft instead of replenishing. Which power-path checks are relevant?",
+      "relevant_documents": {
+        "EPS-CHARGE-PATH-FAULT": 3
+      }
+    },
+    {
+      "id": "SOP-06-3",
+      "split": "dev",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "There is solar supply but no net replenishment of storage. Compare broken regulation, too much load, and a misleading current sensor before selecting a response.",
+      "relevant_documents": {
+        "EPS-CHARGE-PATH-FAULT": 3
+      }
+    },
+    {
+      "id": "SOP-07-1",
+      "split": "dev",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "Battery voltage drops below its operating margin during eclipse discharge.",
+      "relevant_documents": {
+        "EPS-BATTERY-UNDERVOLTAGE": 3
+      }
+    },
+    {
+      "id": "SOP-07-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "The storage pack terminal potential falls too far during the dark part of the orbit. What operational protection and budget checks should be considered?",
+      "relevant_documents": {
+        "EPS-BATTERY-UNDERVOLTAGE": 3
+      }
+    },
+    {
+      "id": "SOP-07-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "The pack voltage is low: could it be a brief sag under a current spike or sustained depletion? Find the guidance for separating those cases.",
+      "relevant_documents": {
+        "EPS-BATTERY-UNDERVOLTAGE": 3
+      }
+    },
+    {
+      "id": "SOP-08-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "A solar panel is hotter than the healthy temperature range.",
+      "relevant_documents": {
+        "EPS-PANEL-OVER-TEMPERATURE": 3
+      }
+    },
+    {
+      "id": "SOP-08-2",
+      "split": "dev",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "One exterior photovoltaic face stays much warmer than neighbouring faces. What should we inspect about illumination, rotation and the thermometer?",
+      "relevant_documents": {
+        "EPS-PANEL-OVER-TEMPERATURE": 3
+      }
+    },
+    {
+      "id": "SOP-08-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "An isolated panel reports excessive heat while its peers remain cool. Compare prolonged solar exposure with a bad thermistor.",
+      "relevant_documents": {
+        "EPS-PANEL-OVER-TEMPERATURE": 3
+      }
+    },
+    {
+      "id": "SOP-09-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "The battery is charging at a temperature below zero degrees Celsius.",
+      "relevant_documents": {
+        "EPS-BATTERY-COLD-CHARGING": 3
+      }
+    },
+    {
+      "id": "SOP-09-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "Electricity is entering a chilled storage pack after orbital night. What heating or charging-delay considerations apply?",
+      "relevant_documents": {
+        "EPS-BATTERY-COLD-CHARGING": 3
+      }
+    },
+    {
+      "id": "SOP-09-3",
+      "split": "dev",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "The pack is cold and battery current is negative. Find guidance for charge inhibition at low temperature rather than responding to a high-temperature condition.",
+      "relevant_documents": {
+        "EPS-BATTERY-COLD-CHARGING": 3
+      }
+    },
+    {
+      "id": "SOP-10-1",
+      "split": "dev",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "Battery temperature is above forty degrees Celsius.",
+      "relevant_documents": {
+        "EPS-BATTERY-OVER-TEMPERATURE": 3
+      }
+    },
+    {
+      "id": "SOP-10-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "The storage pack is getting too warm. Which checks help distinguish an overactive heater from heating due to charging or heavy demand?",
+      "relevant_documents": {
+        "EPS-BATTERY-OVER-TEMPERATURE": 3
+      }
+    },
+    {
+      "id": "SOP-10-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "The battery warms progressively while the exterior faces do not. Compare heater trouble, excessive charge and high discharge current.",
+      "relevant_documents": {
+        "EPS-BATTERY-OVER-TEMPERATURE": 3
+      }
+    },
+    {
+      "id": "SOP-11-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "The duration of dark panel readings exceeds the physically expected eclipse duration.",
+      "relevant_documents": {
+        "EPS-EXTENDED-ECLIPSE": 3
+      }
+    },
+    {
+      "id": "SOP-11-2",
+      "split": "dev",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "The spacecraft appears to remain in night far longer than its orbit permits. What independent geometry and electrical checks should we make?",
+      "relevant_documents": {
+        "EPS-EXTENDED-ECLIPSE": 3
+      }
+    },
+    {
+      "id": "SOP-11-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "Every panel says dark after sunrise should have occurred. Compare orbital prediction errors with a common generation or sensing failure.",
+      "relevant_documents": {
+        "EPS-EXTENDED-ECLIPSE": 3
+      }
+    },
+    {
+      "id": "SOP-12-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "There is no observed eclipse over a recording of about an orbit.",
+      "relevant_documents": {
+        "EPS-NO-ECLIPSE-OBSERVED": 3
+      }
+    },
+    {
+      "id": "SOP-12-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "An entire orbital pass appears illuminated. Could seasonal Sun geometry explain this rather than a broken subsystem?",
+      "relevant_documents": {
+        "EPS-NO-ECLIPSE-OBSERVED": 3
+      }
+    },
+    {
+      "id": "SOP-12-3",
+      "split": "dev",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "An almost orbit-long capture contains no dark interval. Check beta angle and special or ground operating modes before raising a fault alarm.",
+      "relevant_documents": {
+        "EPS-NO-ECLIPSE-OBSERVED": 3
+      }
+    },
+    {
+      "id": "SOP-13-1",
+      "split": "dev",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "A telemetry channel is outside its learned healthy range without a specific fault rule.",
+      "relevant_documents": {
+        "EPS-OUT-OF-FAMILY": 3
+      }
+    },
+    {
+      "id": "SOP-13-2",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "A relationship among measurements looks unfamiliar to the learned baseline, but it does not identify a damaged component. What investigation is appropriate?",
+      "relevant_documents": {
+        "EPS-OUT-OF-FAMILY": 3
+      }
+    },
+    {
+      "id": "SOP-13-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "The model reports a persistent prediction mismatch with no specific engineering rule. Compare a legitimate new operating condition with an emerging fault.",
+      "relevant_documents": {
+        "EPS-OUT-OF-FAMILY": 3
+      }
+    },
+    {
+      "id": "SOP-14-1",
+      "split": "test",
+      "kind": "literal",
+      "target": "procedure_document",
+      "query": "There are insufficient valid sensor measurements to identify the fault.",
+      "relevant_documents": {
+        "EPS-OPS-UNKNOWN": 3
+      }
+    },
+    {
+      "id": "SOP-14-2",
+      "split": "dev",
+      "kind": "paraphrase",
+      "target": "procedure_document",
+      "query": "The readings needed to tell a real electrical problem from a bad instrument are absent. Should we commit to a command or request more evidence?",
+      "relevant_documents": {
+        "EPS-OPS-UNKNOWN": 3
+      }
+    },
+    {
+      "id": "SOP-14-3",
+      "split": "test",
+      "kind": "confusable",
+      "target": "procedure_document",
+      "query": "Low power is visible, but the distinguishing measurements are unavailable. We cannot tell normal darkness from a hardware issue. What is the appropriate abstention guidance?",
+      "relevant_documents": {
+        "EPS-OPS-UNKNOWN": 3
+      }
+    },
+    {
+      "id": "AMB-01",
+      "split": "test",
+      "kind": "ambiguous_or_benign",
+      "target": "procedure_document",
+      "query": "Only combined low output is available. Individual panel measurements and illumination context are missing; the cause cannot be distinguished.",
+      "relevant_documents": {
+        "EPS-OPS-UNKNOWN": 3
+      }
+    },
+    {
+      "id": "AMB-02",
+      "split": "test",
+      "kind": "ambiguous_or_benign",
+      "target": "procedure_document",
+      "query": "All panel currents fall together during predicted orbital night, while the storage pack behaves normally. Should an operator attempt a repair?",
+      "relevant_documents": {
+        "EPS-OPS-UNKNOWN": 3
+      }
+    },
+    {
+      "id": "AMB-03",
+      "split": "dev",
+      "kind": "ambiguous_or_benign",
+      "target": "procedure_document",
+      "query": "One measurement is perfectly flat but the same face has changing voltage and warmth. We need to compare frozen acquisition with a broken electrical connection.",
+      "relevant_documents": {
+        "EPS-STUCK-SENSOR": 3,
+        "EPS-PANEL-OPEN-CIRCUIT": 2
+      }
+    },
+    {
+      "id": "AMB-04",
+      "split": "test",
+      "kind": "ambiguous_or_benign",
+      "target": "procedure_document",
+      "query": "There is an unusual model residual, but no hardware mechanism has been established. What supports withholding a command until evidence improves?",
+      "relevant_documents": {
+        "EPS-OPS-UNKNOWN": 3,
+        "EPS-OUT-OF-FAMILY": 3
+      }
+    },
+    {
+      "id": "REF-01",
+      "split": "test",
+      "kind": "reference_passage",
+      "target": "source_chunk",
+      "query": "What environmental and material changes make a solar array lose effectiveness over a long mission?",
+      "relevant_chunks": {
+        "NASA-SOA-2026-P0048-C000": 3,
+        "NASA-SOA-2026-P0048-C001": 3
+      },
+      "label_evidence": {
+        "NASA-SOA-2026-P0048-C000": {
+          "page": 48,
+          "excerpt": "31 \n \nNational Aeronautics and Space Administration \nDespite their advantages, solar cells face several limitations for space applications. These include \nreduced effectiveness in "
+        },
+        "NASA-SOA-2026-P0048-C001": {
+          "page": 48,
+          "excerpt": "ure is a critical metric. Common degradation factors \ninclude radiation exposure, coverglass or adhesive darkening, surface contamination, and \nmechanical or electrical failures. \n"
+        }
+      }
+    },
+    {
+      "id": "REF-02",
+      "split": "dev",
+      "kind": "reference_passage",
+      "target": "source_chunk",
+      "query": "What is the difference between noticing that something unexpected happened and determining where its cause lies?",
+      "relevant_chunks": {
+        "NASA-FM-DRAFT2-P0018-C000": 3,
+        "NASA-FM-DRAFT2-P0019-C000": 3
+      },
+      "label_evidence": {
+        "NASA-FM-DRAFT2-P0018-C000": {
+          "page": 18,
+          "excerpt": "DRAFT 2\u2014NASA-HDBK-1002\u2014APRIL 2, 2012 \n \n \n18 of 203 \n3.2 Definitions \n \nAbort: The action to prematurely terminate a mission prior to reaching its mission \ndestination. \n \nAnomaly:"
+        },
+        "NASA-FM-DRAFT2-P0019-C000": {
+          "page": 19,
+          "excerpt": "DRAFT 2\u2014NASA-HDBK-1002\u2014APRIL 2, 2012 \n \n \n19 of 203 \nFault Identification: Determining the possible causes of a failure or anomaly. \n \nFault Isolation: Determining the possible loc"
+        }
+      }
+    },
+    {
+      "id": "REF-03",
+      "split": "test",
+      "kind": "reference_passage",
+      "target": "source_chunk",
+      "query": "What does it mean to prevent one initiating defect from producing additional defects elsewhere?",
+      "relevant_chunks": {
+        "NASA-FM-DRAFT2-P0018-C001": 3
+      },
+      "label_evidence": {
+        "NASA-FM-DRAFT2-P0018-C001": {
+          "page": 18,
+          "excerpt": "is: Predicting the time of a future failure. \n \nFailure Recovery: An action taken to restore functions necessary to achieve existing or \nredefined system goals after a failure. \n \n"
+        }
+      }
+    },
+    {
+      "id": "REF-04",
+      "split": "test",
+      "kind": "reference_passage",
+      "target": "source_chunk",
+      "query": "What interface and telemetry capabilities did JWST require so instruments could be reset or made safe?",
+      "relevant_chunks": {
+        "NASA-FM-DRAFT2-P0068-C000": 3
+      },
+      "label_evidence": {
+        "NASA-FM-DRAFT2-P0068-C000": {
+          "page": 68,
+          "excerpt": "DRAFT 2\u2014NASA-HDBK-1002\u2014APRIL 2, 2012 \n \n \n68 of 203 \nrequirements allowed the low level development to proceed without negatively impacting the \ntop-down mission-level requirements"
+        }
+      }
+    },
+    {
+      "id": "REF-05",
+      "split": "dev",
+      "kind": "reference_passage",
+      "target": "source_chunk",
+      "query": "Why should repeated cycling, temperature, discharge depth and charging rate be included in mission-specific storage life tests?",
+      "relevant_chunks": {
+        "NASA-SOA-2026-P0058-C003": 3
+      },
+      "label_evidence": {
+        "NASA-SOA-2026-P0058-C003": {
+          "page": 58,
+          "excerpt": " preferred since they can reduce \noverall system weight and still provide high power. \nThe primary limitation of high-power cells is safety. The manufacturing process of Li-based \n"
+        }
+      }
+    },
+    {
+      "id": "REF-06",
+      "split": "test",
+      "kind": "reference_passage",
+      "target": "source_chunk",
+      "query": "Why must simulated or hardware test benches support inserting failures when verifying fault-management software?",
+      "relevant_chunks": {
+        "NASA-FM-DRAFT2-P0027-C003": 3,
+        "NASA-FM-DRAFT2-P0062-C000": 3
+      },
+      "label_evidence": {
+        "NASA-FM-DRAFT2-P0027-C003": {
+          "page": 27,
+          "excerpt": "lopment, engineering judgment, and lessons learned, but the \nprimary driver for a \u201csafety net\u201d is the set of system functions that have to be preserved for a \ngiven mission/system."
+        },
+        "NASA-FM-DRAFT2-P0062-C000": {
+          "page": 62,
+          "excerpt": "DRAFT 2\u2014NASA-HDBK-1002\u2014APRIL 2, 2012 \n \n \n62 of 203 \n \nThe FM team has to provide inputs early (early phase B) regarding what the FM fidelity \nrequirements are for test resources, "
+        }
+      }
+    }
+  ]
+}

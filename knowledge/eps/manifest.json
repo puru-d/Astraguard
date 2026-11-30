@@ -1,0 +1,9 @@
+{
+  "documents": 19,
+  "chunks": 2138,
+  "chunk_characters": 1100,
+  "overlap_characters": 180,
+  "pdf_pages": 661,
+  "provenance": "NASA references support reasoning; only team-authored EPS SOPs authorize experiment actions.",
+  "chunks_sha256": "2ff29edaab9e70867d55cf5dee5fb0f884aeec1f5d4edaef533a9c67c566eda6"
+}

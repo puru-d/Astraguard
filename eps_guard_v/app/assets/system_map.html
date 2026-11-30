@@ -1,0 +1,324 @@
+<title>EPS Guard System Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (72ch) with full-width figure bands that scroll sideways on phones. */
+:root{
+  --bg:#F2F4F5; --surface:#FFFFFF; --ink:#14212B; --muted:#56636E; --line:#CBD3D9; --node:#FFFFFF; --node-line:#8C99A3;
+  --accent:#A85A06; --accent-soft:#FBEAD3;
+  --ok:#2E7D4F; --ok-soft:#E1F1E6; --warn:#9A6200; --warn-soft:#FAEFD6; --bad:#B3261E; --bad-soft:#F8E0DD;
+  --info:#2C68B0; --info-soft:#E0EBF8; --gray:#62686E; --gray-soft:#E9ECEE; --orange:#B9501C; --orange-soft:#FBE4D8;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E151B; --surface:#152029; --ink:#E4EAEE; --muted:#9AA7B1; --line:#2B3944; --node:#18242E; --node-line:#5E6F7C;
+  --accent:#F0A23B; --accent-soft:#3A2913;
+  --ok:#5CC08A; --ok-soft:#14301F; --warn:#E8B04A; --warn-soft:#33280E; --bad:#F27A70; --bad-soft:#3B1B19;
+  --info:#72AAEA; --info-soft:#152A41; --gray:#A6ADB3; --gray-soft:#242B31; --orange:#F08C5E; --orange-soft:#3B2117;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151B; --surface:#152029; --ink:#E4EAEE; --muted:#9AA7B1; --line:#2B3944; --node:#18242E; --node-line:#5E6F7C;
+  --accent:#F0A23B; --accent-soft:#3A2913;
+  --ok:#5CC08A; --ok-soft:#14301F; --warn:#E8B04A; --warn-soft:#33280E; --bad:#F27A70; --bad-soft:#3B1B19;
+  --info:#72AAEA; --info-soft:#152A41; --gray:#A6ADB3; --gray-soft:#242B31; --orange:#F08C5E; --orange-soft:#3B2117;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto}
+.col{max-width:72ch}
+header{padding-block:48px 24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-head);font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.05;margin:10px 0 14px;
+  text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--f-head);font-weight:600;font-size:30px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-family:var(--f-head);font-weight:600;font-size:20px;margin:0;text-wrap:balance}
+h4{font-size:15px;font-weight:600;margin:0}
+p{margin:0}
+.lede{font-size:18px;color:var(--ink);max-width:68ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding-block:14px;font-size:14px;border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--accent);text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding-block:48px 8px;display:grid;gap:20px}
+.sec-n{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.08em}
+.intro{color:var(--muted)}
+/* timeline */
+ol.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;position:relative;padding-bottom:22px}
+.step::before{content:"";position:absolute;left:21px;top:40px;bottom:0;width:1px;background:var(--line)}
+.step:last-child::before{display:none}
+.step-n{width:44px;height:44px;border:1px solid var(--node-line);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:14px;background:var(--surface)}
+.step-body{display:grid;gap:6px;padding-top:8px;min-width:0}
+.step-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+  border:1px solid var(--accent);border-radius:3px;padding:1px 6px}
+.k{display:inline-block;min-width:52px;font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.05em}
+.parts{font-size:13px;color:var(--muted)}
+.parts b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
+/* figures */
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;
+  display:grid;gap:12px}
+.figscroll{overflow-x:auto}
+.figscroll svg{display:block;width:100%;min-width:880px;height:auto;color:var(--ink)}
+figcaption{font-size:14px;color:var(--muted);max-width:90ch}
+figcaption b{color:var(--ink);font-weight:600}
+.box{fill:var(--node);stroke:var(--node-line);stroke-width:1}
+.box.accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.frame{fill:none;stroke:var(--node-line);stroke-dasharray:4 4}
+.edge{fill:none;stroke:currentColor;stroke-width:1.3;opacity:.75}
+.t-letter{font-family:var(--f-mono);font-size:10.5px;fill:var(--accent);font-weight:500}
+.t-title{font-family:var(--f-body);font-size:13px;font-weight:600;fill:var(--ink)}
+.t-sub{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.t-edge{font-family:var(--f-body);font-size:11px;fill:var(--muted);font-style:italic}
+.t-row,.t-group{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;fill:var(--muted)}
+.s-ok{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.3}
+.s-warn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.3}
+.s-bad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.3}
+.s-info{fill:var(--info-soft);stroke:var(--info);stroke-width:1.3}
+.s-gray{fill:var(--gray-soft);stroke:var(--gray);stroke-width:1.3}
+.s-orange{fill:var(--orange-soft);stroke:var(--orange);stroke-width:1.3}
+.s-neutral{fill:var(--node);stroke:var(--ink);stroke-width:1.3}
+/* parts */
+.group-h{font-size:16px;font-family:var(--f-mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin-top:10px}
+.parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;
+  gap:8px;align-content:start;min-width:0}
+.part-h{display:flex;align-items:center;gap:10px}
+.letter{font-family:var(--f-mono);font-size:13px;font-weight:500;color:var(--accent);border:1px solid var(--accent);
+  border-radius:4px;width:26px;height:26px;display:grid;place-items:center;flex:none}
+.part p{font-size:14.5px;line-height:1.55}
+code{font-family:var(--f-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+/* results */
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.res{background:var(--surface);padding:16px;display:grid;gap:4px;align-content:start}
+.res-n{font-family:var(--f-head);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.res-t{font-weight:600;font-size:14.5px;line-height:1.35}
+.res p{font-size:13px;color:var(--muted);line-height:1.45}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.prose{display:grid;gap:12px}
+ul.risks{margin:0;padding-left:20px;display:grid;gap:8px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">BIRDS CubeSats · Electrical Power System</div>
+  <h1>EPS Guard System Map</h1>
+  <p class="lede">EPS Guard reads the power-system telemetry of four small satellites and answers one question every
+  few minutes: is this <b>normal</b>, is it just the satellite <b>passing through Earth's shadow</b>, or is it a real
+  <b>fault</b>? When it is a fault, it says which part, shows the evidence, and suggests a fix for an operator to
+  approve. This page shows how we built it, step by step, and how every part fits together.</p>
+  <div class="facts"><span><b>50</b> recordings</span><span><b>33,565</b> readings</span><span><b>18</b> channels
+  (5 panels + battery, V · mA · °C)</span><span><b>~92.6 min</b> orbit</span><span><b>10</b> fault types tested</span></div>
+</header>
+<nav aria-label="Sections"><a href="#progress">1 · How we got here</a><a href="#system">2 · How it works</a>
+<a href="#testing">3 · How we test it</a><a href="#live">4 · Live and response</a><a href="#results">5 · Results</a>
+<a href="#app">6 · In the app</a><a href="#limits">7 · Limits</a></nav>
+
+<section id="progress">
+  <div class="sec-n">SECTION 1</div>
+  <h2>How we got here</h2>
+  <p class="intro col">Thirteen steps, in the order we took them. Each one started from a problem the previous step
+  exposed. The letters point to parts of the diagram in section 2.</p>
+  <ol class="timeline"><li class="step"><div class="step-n">01</div><div class="step-body">
+<div class="step-head"><span class="tag">Phase 1</span><h3>Understand and clean the data</h3></div>
+<p><span class="k">Why</span>The four workbooks had no fault labels, two sets of numbers (raw hex and converted), fake zeros where data was missing, and 734 broken timestamps.</p><p><span class="k">Built</span>Loader with raw hex as the source of truth, quality checks, sunlit/eclipse labels, EDA notebook, and the processed tables (Parquet + CSV).</p>
+<p class="parts">Diagram parts: <b>A–E</b></p></div></li>
+<li class="step"><div class="step-n">02</div><div class="step-body">
+<div class="step-head"><span class="tag">Phase 2</span><h3>Rules from the data</h3></div>
+<p><span class="k">Why</span>Thresholds had to come from what healthy orbits actually look like, per satellite and per sun/shadow.</p><p><span class="k">Built</span>172 learned normal limits, 11 physics rules with minimum durations and merging, and a fault catalogue. Both real faults (+Y panel on Raavana and Uguisu) are found.</p>
+<p class="parts">Diagram parts: <b>G, I, K</b></p></div></li>
+<li class="step"><div class="step-n">03</div><div class="step-body">
+<div class="step-head"><span class="tag">Phase 3</span><h3>Make our own answer key</h3></div>
+<p><span class="k">Why</span>Without labels nothing can be scored, so we insert realistic faults into healthy recordings where we know exactly what changed.</p><p><span class="k">Built</span>10 fault types plus harmless look-alikes, a 20 / 14 split by recording, rules tuned on the 20 only. Rules catch 92 % of faults with no false alarms on harmless runs.</p>
+<p class="parts">Diagram parts: <b>F, T1–T5</b></p></div></li>
+<li class="step"><div class="step-n">04</div><div class="step-body">
+<div class="step-head"><span class="tag">Phase 4</span><h3>Try machine learning</h3></div>
+<p><span class="k">Why</span>Rules miss slow drifts and subtle sensor errors.</p><p><span class="k">Built</span>Compared Isolation Forest (6 % caught alone), PCA (51 %) and virtual sensors (73 %). Used as a gap-filler beside the rules, virtual sensors lift detection to 94 %.</p>
+<p class="parts">Diagram parts: <b>H, J</b></p></div></li>
+<li class="step"><div class="step-n">05</div><div class="step-body">
+<div class="step-head"><span class="tag">Phase 5</span><h3>From alarms to incidents</h3></div>
+<p><span class="k">Why</span>An operator needs one problem with reasons, not a list of alarms.</p><p><span class="k">Built</span>Alarms grouped into incidents with physics evidence checks, a likely cause and a confidence. 23 incidents on the real data.</p>
+<p class="parts">Diagram parts: <b>M</b></p></div></li>
+<li class="step"><div class="step-n">06</div><div class="step-body">
+<div class="step-head"><span class="tag">Phase 6</span><h3>Suggested fixes with evidence</h3></div>
+<p><span class="k">Why</span>Suggestions must be grounded, not invented.</p><p><span class="k">Built</span>Knowledge base of 33 passages, keyword + fault-type search, and an advisor (Claude, or offline without an API key) whose every claim cites a passage. We also checked the lunar-eclipse idea: the files have no absolute times, and a lunar eclipse barely dims sunlight in low orbit.</p>
+<p class="parts">Diagram parts: <b>N–Q</b></p></div></li>
+<li class="step"><div class="step-n">07</div><div class="step-body">
+<div class="step-head"><span class="tag">Refocus</span><h3>Normal, eclipse or anomaly?</h3></div>
+<p><span class="k">Why</span>The question that really matters: can the system tell a fault from ordinary Earth shadow?</p><p><span class="k">Built</span>Every 5-minute window gets a verdict, scored on 6,410 test windows. Only 0.2 % of shadow windows are wrongly called a fault. Added the Try-a-fault demo.</p>
+<p class="parts">Diagram parts: <b>L</b></p></div></li>
+<li class="step"><div class="step-n">08</div><div class="step-body">
+<div class="step-head"><span class="tag">App</span><h3>A cleaner app</h3></div>
+<p><span class="k">Why</span>Too many tabs, mixed live and background content, and Streamlit errors.</p><p><span class="k">Built</span>Side menu with Live demo / Results / Background work, Data and Solutions tabs, and headless tests that render every page.</p>
+<p class="parts">Diagram parts: <b>—</b></p></div></li>
+<li class="step"><div class="step-n">09</div><div class="step-body">
+<div class="step-head"><span class="tag">Live</span><h3>Instant detection</h3></div>
+<p><span class="k">Why</span>In operations nobody waits 90 minutes for a whole orbit.</p><p><span class="k">Built</span>Data replayed a minute at a time using only what has arrived. A problem is watched first and alarmed only once confirmed: 92 % caught live, median 9.8 min from fault start to alarm, 0 alarms on harmless runs.</p>
+<p class="parts">Diagram parts: <b>Live states</b></p></div></li>
+<li class="step"><div class="step-n">10</div><div class="step-body">
+<div class="step-head"><span class="tag">Response</span><h3>Close the loop, write down every assumption</h3></div>
+<p><span class="k">Why</span>Someone has to act on the alarm, and the team needs to know what all of this rests on.</p><p><span class="k">Built</span>On-board vs ground-operator responses with a simulated fix (resolved, mitigated, escalate, cleared), and 68 assumptions in 10 stages, each with why and what breaks if it is wrong.</p>
+<p class="parts">Diagram parts: <b>Live states</b></p></div></li>
+<li class="step"><div class="step-n">11</div><div class="step-body">
+<div class="step-head"><span class="tag">Ops</span><h3>A live mission with a ground operator</h3></div>
+<p><span class="k">Why</span>A real spacecraft doesn&#x27;t wait for the ground: an alarm has to reach a person while the satellite keeps flying.</p><p><span class="k">Built</span>Mission clock at 1 second = 1 minute, tickets with diagnosis and suggested fix on a Ground operator page, fix / mitigate / escalate, &#x27;not resolved&#x27; when nobody answers in time, and charts that update in place.</p>
+<p class="parts">Diagram parts: <b>Live states</b></p></div></li>
+<li class="step"><div class="step-n">12</div><div class="step-body">
+<div class="step-head"><span class="tag">Story</span><h3>Structured for presenting</h3></div>
+<p><span class="k">Why</span>The team needs to see every step with its evidence and assumptions.</p><p><span class="k">Built</span>A results summary and test results, and eight step pages with evidence, metrics (precision, recall, F1, accuracy, an ablation) and their own assumptions: 74 in total.</p>
+<p class="parts">Diagram parts: <b>all</b></p></div></li>
+<li class="step"><div class="step-n">13</div><div class="step-body">
+<div class="step-head"><span class="tag">AI</span><h3>Gemini, and AI that never blocks</h3></div>
+<p><span class="k">Why</span>Use a Google AI Studio key, and make sure a slow or failing AI can&#x27;t freeze the monitoring.</p><p><span class="k">Built</span>Gemini next to Claude and offline, clear error messages, time limits with automatic retries, and the AI writing in a background thread while monitoring continues.</p>
+<p class="parts">Diagram parts: <b>O</b></p></div></li></ol>
+</section>
+
+<section id="system">
+  <div class="sec-n">SECTION 2</div>
+  <h2>How the system works</h2>
+  <p class="intro col">Three stages, left to right and top to bottom. Every box has a letter; the cards below
+  explain each one and name the code file behind it.</p>
+  <figure>
+    <div class="figscroll"><svg viewBox="0 0 1112 428" role="img" aria-label="Pipeline: raw workbooks are loaded, cleaned and labelled sunlit or eclipse into one telemetry table. That table trains normal ranges and an ML model from 20 recordings and is checked by the rule engine and ML detector. Alarms become 5-minute verdicts and incidents; incidents drive a knowledge search and an advisor that suggests a cited fix for an operator to approve."><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="t-row" transform="translate(22,50) rotate(-90)" text-anchor="middle">PREPARE</text><text class="t-row" transform="translate(22,218) rotate(-90)" text-anchor="middle">LEARN + DETECT</text><text class="t-row" transform="translate(22,378) rotate(-90)" text-anchor="middle">EXPLAIN + FIX</text><rect class="box" x="48" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="60" y="36">A</text><text class="t-title" x="60" y="53">Raw workbooks</text><text class="t-sub" x="60" y="69">4 CubeSats · 50 sheets</text><rect class="box" x="264" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="276" y="36">B</text><text class="t-title" x="276" y="53">Load &amp; decode</text><text class="t-sub" x="276" y="69">raw hex is the truth</text><rect class="box" x="480" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="492" y="36">C</text><text class="t-title" x="492" y="53">Quality checks</text><text class="t-sub" x="492" y="69">fake zeros &amp; glitches out</text><rect class="box" x="696" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="708" y="36">D</text><text class="t-title" x="708" y="53">Sun or shadow</text><text class="t-sub" x="708" y="69">sunlit = ≥2 panels &gt; 2 V</text><rect class="box" x="912" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="924" y="36">E</text><text class="t-title" x="924" y="53">Clean telemetry</text><text class="t-sub" x="924" y="69">33,565 rows · 18 channels</text><path class="edge" d="M228,50 H263" marker-end="url(#ah2)"/><path class="edge" d="M444,50 H479" marker-end="url(#ah2)"/><path class="edge" d="M660,50 H695" marker-end="url(#ah2)"/><path class="edge" d="M876,50 H911" marker-end="url(#ah2)"/><path class="edge" d="M1002,80 V108 H138 V187" marker-end="url(#ah2)"/><text class="t-edge" x="786" y="101" text-anchor="middle">same table feeds learning and detection</text><path class="edge" d="M570,108 V135" marker-end="url(#ah2)"/><rect class="box" x="48" y="190" width="180" height="60" rx="6"/><text class="t-letter" x="60" y="206">F</text><text class="t-title" x="60" y="223">Split recordings</text><text class="t-sub" x="60" y="239">20 learn · 14 test</text><rect class="frame" x="264" y="136" width="180" height="164" rx="8"/><text class="t-group" x="274" y="152">LEARN NORMAL</text><rect class="frame" x="480" y="136" width="180" height="164" rx="8"/><text class="t-group" x="490" y="152">DETECT</text><rect class="box" x="274" y="160" width="160" height="60" rx="6"/><text class="t-letter" x="286" y="176">G</text><text class="t-title" x="286" y="193">Normal ranges</text><text class="t-sub" x="286" y="209">per satellite &amp; regime</text><rect class="box" x="274" y="230" width="160" height="60" rx="6"/><text class="t-letter" x="286" y="246">H</text><text class="t-title" x="286" y="263">ML model</text><text class="t-sub" x="286" y="279">virtual sensors</text><rect class="box" x="490" y="160" width="160" height="60" rx="6"/><text class="t-letter" x="502" y="176">I</text><text class="t-title" x="502" y="193">Rule engine</text><text class="t-sub" x="502" y="209">11 rules, confirmed</text><rect class="box" x="490" y="230" width="160" height="60" rx="6"/><text class="t-letter" x="502" y="246">J</text><text class="t-title" x="502" y="263">ML detector</text><text class="t-sub" x="502" y="279">adds what rules miss</text><path class="edge" d="M228,220 H263" marker-end="url(#ah2)"/><path class="edge" d="M434,190 H489" marker-end="url(#ah2)"/><text class="t-edge" x="462" y="184" text-anchor="middle">limits</text><path class="edge" d="M434,260 H489" marker-end="url(#ah2)"/><text class="t-edge" x="462" y="254" text-anchor="middle">model</text><rect class="box" x="696" y="190" width="180" height="60" rx="6"/><text class="t-letter" x="708" y="206">K</text><text class="t-title" x="708" y="223">Alarms</text><text class="t-sub" x="708" y="239">86 on the real data</text><rect class="box accent" x="912" y="190" width="180" height="60" rx="6"/><text class="t-letter" x="924" y="206">L</text><text class="t-title" x="924" y="223">5-min verdicts</text><text class="t-sub" x="924" y="239">normal · eclipse · anomaly</text><path class="edge" d="M660,220 H695" marker-end="url(#ah2)"/><path class="edge" d="M876,220 H911" marker-end="url(#ah2)"/><path class="edge" d="M786,250 V326 H138 V347" marker-end="url(#ah2)"/><text class="t-edge" x="462" y="320" text-anchor="middle">each recording&#x27;s alarms</text><rect class="box" x="48" y="348" width="180" height="60" rx="6"/><text class="t-letter" x="60" y="364">M</text><text class="t-title" x="60" y="381">Incidents</text><text class="t-sub" x="60" y="397">grouped + evidence checks</text><rect class="box" x="264" y="348" width="180" height="60" rx="6"/><text class="t-letter" x="276" y="364">N</text><text class="t-title" x="276" y="381">Knowledge search</text><text class="t-sub" x="276" y="397">33 passages · BM25 + tags</text><rect class="box" x="480" y="348" width="180" height="60" rx="6"/><text class="t-letter" x="492" y="364">O</text><text class="t-title" x="492" y="381">Advisor</text><text class="t-sub" x="492" y="397">Claude, Gemini or offline</text><rect class="box" x="696" y="348" width="180" height="60" rx="6"/><text class="t-letter" x="708" y="364">P</text><text class="t-title" x="708" y="381">Suggested fix</text><text class="t-sub" x="708" y="397">every claim cited</text><rect class="box" x="912" y="348" width="180" height="60" rx="6"/><text class="t-letter" x="924" y="364">Q</text><text class="t-title" x="924" y="381">Operator decides</text><text class="t-sub" x="924" y="397">the system only suggests</text><path class="edge" d="M228,378 H263" marker-end="url(#ah2)"/><path class="edge" d="M444,378 H479" marker-end="url(#ah2)"/><path class="edge" d="M660,378 H695" marker-end="url(#ah2)"/><path class="edge" d="M876,378 H911" marker-end="url(#ah2)"/></svg></div>
+    <figcaption><b>One clean table feeds both learning and detection.</b> Normal ranges and the ML model learn only
+    from the 20 learning recordings (F → G, H); the rule engine and ML detector then check any telemetry against
+    them. Alarms branch two ways: into <b>5-minute verdicts</b> (L, highlighted), which measure how well we tell
+    faults from shadow, and into <b>incidents</b> (M), which lead to a cited fix that a person approves.</figcaption>
+  </figure>
+  <h3 class="group-h">Prepare the data</h3><div class="parts-grid">
+<div class="part"><div class="part-h"><span class="letter">A</span><h4>Raw workbooks</h4></div><p>Four Excel files from the BIRDS CubeSat project: Nepalisat, Raavana and Uguisu (BIRDS-3, 5 s sampling) and Tsuru (BIRDS-4, ~10 s). 50 sheets: 48 on-orbit recordings of about one 92.6-minute orbit, and 2 ground tests. 18 channels: voltage, current and temperature of 5 solar panels, plus the battery.</p><code>raw/*.xlsx</code></div>
+<div class="part"><div class="part-h"><span class="letter">B</span><h4>Load &amp; decode</h4></div><p>Reads every sheet into one table with standard channel names. The raw hex codes are the source of truth: a blank raw cell is missing data, even when the converted column shows 0.</p><code>loader.py · schema.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">C</span><h4>Quality checks</h4></div><p>Masks impossible values, the battery codes FF and 00 (sensor errors), and single-sample glitches, and rebuilds broken timestamps. Bad readings become missing, so they can&#x27;t raise alarms.</p><code>quality.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">D</span><h4>Sun or shadow</h4></div><p>Labels every reading sunlit (at least 2 panels above 2 V) or eclipse, and adds power, battery mode (negative current = charging) and rates of change.</p><code>features.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">E</span><h4>Clean telemetry</h4></div><p>One tidy table (33,565 rows) plus one row per recording. Everything after this point reads it.</p><code>data/processed/telemetry.*, orbits.*</code></div>
+</div>
+<h3 class="group-h">Learn what normal is, then detect</h3><div class="parts-grid">
+<div class="part"><div class="part-h"><span class="letter">F</span><h4>Split recordings</h4></div><p>Healthy recordings are split whole, never row by row: 20 to learn from, 14 held back for testing. Recordings with the real faults and 4 suspect ones never teach &#x27;normal&#x27;.</p><code>injected/split.json</code></div>
+<div class="part"><div class="part-h"><span class="letter">G</span><h4>Normal ranges</h4></div><p>For every satellite × sunlit/eclipse × channel, a normal band: the 0.1–99.9 % spread for stepped currents, median ± 4 MAD for temperatures. 172 limits.</p><code>thresholds.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">H</span><h4>ML model</h4></div><p>Virtual sensors: each channel is predicted from the others. When measured and predicted values drift apart, the channels no longer fit together.</p><code>ml.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">I</span><h4>Rule engine</h4></div><p>11 physics rules: dead or weak panel, frozen sensor, overcurrent, not charging in sunlight (energy balance), low battery voltage, panel and battery temperature, eclipse too long, no eclipse, out of normal range. A hit must last the rule&#x27;s minimum time; nearby hits merge into one.</p><code>rules.py · config/eps.yaml</code></div>
+<div class="part"><div class="part-h"><span class="letter">J</span><h4>ML detector</h4></div><p>Adds an alarm only where no rule already explains the data. That is where it helps: slow drifts and subtle sensor errors.</p><code>ml.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">K</span><h4>Alarms</h4></div><p>Each alarm has a fault type, channel, start, end and severity. 86 on the 50 real recordings.</p><code>events.*</code></div>
+<div class="part"><div class="part-h"><span class="letter">L</span><h4>5-minute verdicts</h4></div><p>Each window becomes Normal, Normal: eclipse-related (in shadow or panels dimmed) or Anomaly. This is the headline score: telling faults apart from ordinary shadow.</p><code>verdict.py · scorecard/</code></div>
+</div>
+<h3 class="group-h">Explain and suggest a fix</h3><div class="parts-grid">
+<div class="part"><div class="part-h"><span class="letter">M</span><h4>Incidents</h4></div><p>Groups related alarms into one problem, runs physics evidence checks (for example &#x27;the other panels are fine&#x27;), and gives a likely cause and a confidence. 23 on the real data.</p><code>incidents.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">N</span><h4>Knowledge search</h4></div><p>33 passages from our fault handbook, system facts, eclipse notes and the fault playbook, searched by words (BM25) and by fault type.</p><code>kb.py · knowledge/</code></div>
+<div class="part"><div class="part-h"><span class="letter">O</span><h4>Advisor</h4></div><p>Writes the suggestion from the incident and the passages: Claude (Anthropic key) or Gemini (Google AI Studio key), each checked for the expected structure, or an offline generator from the playbook. In live mode the offline suggestion comes first and the AI writes in the background, with a time limit and automatic retries.</p><code>advisor.py</code></div>
+<div class="part"><div class="part-h"><span class="letter">P</span><h4>Suggested fix</h4></div><p>Immediate actions, checks and longer-term steps. Each one cites a passage or an evidence check; uncited claims are dropped.</p><code>solutions/</code></div>
+<div class="part"><div class="part-h"><span class="letter">Q</span><h4>Operator decides</h4></div><p>The system never commands the spacecraft. A person reviews the evidence and the suggestion.</p></div>
+</div>
+</section>
+
+<section id="testing">
+  <div class="sec-n">SECTION 3</div>
+  <h2>How we know it works</h2>
+  <div class="two">
+    <div class="prose">
+      <p>The dataset has no fault labels, only two known faults, both on a +Y solar panel. So we built our own
+      answer key: take a healthy recording the system never learned from, insert a realistic fault (a dead panel,
+      a frozen sensor, current spikes, a failing charge path, a battery running too low or too warm, and others),
+      and record exactly where and when it was inserted.</p>
+      <p>We also insert <b>harmless</b> events (partial shadow, tumbling, small noise) to check that the system
+      stays quiet when nothing is wrong. Every threshold was tuned on the 20 learning recordings only; the 14 test
+      recordings are touched only for scoring.</p>
+    </div>
+    <div class="prose">
+      <p><b>Two levels of scoring.</b> Per run: was the fault caught, on the right channel, and how fast? Per
+      5-minute window: was the verdict (normal, eclipse-related, anomaly) correct?</p>
+      <p><b>Why split by whole recording?</b> Neighbouring readings from the same orbit are nearly identical;
+      mixing them between learning and testing would leak the answers.</p>
+    </div>
+  </div>
+  <figure>
+    <div class="figscroll"><svg viewBox="0 0 1112 138" role="img" aria-label="Testing loop: a fault is inserted into a held-out healthy recording, the detector runs, and its output is compared with the answer key recorded at insertion time to produce scores."><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box" x="48" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="60" y="36">T1</text><text class="t-title" x="60" y="53">Held-out recordings</text><text class="t-sub" x="60" y="69">14 healthy, never learned</text><rect class="box" x="264" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="276" y="36">T2</text><text class="t-title" x="276" y="53">Insert a fault</text><text class="t-sub" x="276" y="69">10 types + harmless</text><rect class="box" x="480" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="492" y="36">T3</text><text class="t-title" x="492" y="53">Run the detector</text><text class="t-sub" x="492" y="69">same as section 2</text><rect class="box" x="696" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="708" y="36">T4</text><text class="t-title" x="708" y="53">Check the answer</text><text class="t-sub" x="708" y="69">run and window level</text><rect class="box accent" x="912" y="20" width="180" height="60" rx="6"/><text class="t-letter" x="924" y="36">T5</text><text class="t-title" x="924" y="53">Scores</text><text class="t-sub" x="924" y="69">308 runs · 6,410 windows</text><path class="edge" d="M228,50 H263" marker-end="url(#ah3)"/><path class="edge" d="M444,50 H479" marker-end="url(#ah3)"/><path class="edge" d="M660,50 H695" marker-end="url(#ah3)"/><path class="edge" d="M876,50 H911" marker-end="url(#ah3)"/><path class="edge" d="M354,80 V122 H786 V82" marker-end="url(#ah3)"/><text class="t-edge" x="570" y="115" text-anchor="middle">answer key: which fault, which channel, start, end</text></svg></div>
+    <figcaption><b>The answer key is written at insertion time</b> (T2 → T4), so the detector never sees it.
+    308 test runs: 266 with a fault and 42 harmless.</figcaption>
+  </figure>
+</section>
+
+<section id="live">
+  <div class="sec-n">SECTION 4</div>
+  <h2>Live detection and the response</h2>
+  <p class="intro col">In operations nobody waits for a whole orbit. Instant detection plays a recording as a live
+  mission at 1 second = 1 minute and only ever looks at the data received so far. When an alarm is confirmed, a
+  ticket with the diagnosis and a suggested fix goes to the Ground operator page; the satellite keeps flying while
+  the operator decides, and a ticket nobody answers before the recording ends counts as not resolved.</p>
+  <figure>
+    <div class="figscroll"><svg viewBox="0 0 1112 292" role="img" aria-label="Live states: normal or eclipse, watching, a confirmed alarm that stays up until a response, then recovering and finally resolved, cleared or escalated; hardware faults go from the response to mitigated."><defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="s-ok" x="48" y="100" width="130" height="60" rx="6"/><text class="t-title" x="58" y="125">Normal / eclipse</text><text class="t-sub" x="58" y="143">expected behaviour</text><rect class="s-warn" x="238" y="100" width="130" height="60" rx="6"/><text class="t-title" x="248" y="125">Watching</text><text class="t-sub" x="248" y="143">possible problem</text><rect class="s-bad" x="428" y="100" width="130" height="60" rx="6"/><text class="t-title" x="438" y="125">ALARM</text><text class="t-sub" x="438" y="143">confirmed, stays up</text><rect class="s-neutral" x="618" y="100" width="130" height="60" rx="6"/><text class="t-title" x="628" y="125">Response</text><text class="t-sub" x="628" y="143">on board / operator</text><rect class="s-orange" x="808" y="100" width="130" height="60" rx="6"/><text class="t-title" x="818" y="125">Recovering</text><text class="t-sub" x="818" y="143">fix being checked</text><path class="edge" d="M178,130 H237" marker-end="url(#ah4)"/><text class="t-edge" x="208" y="123" text-anchor="middle">looks off</text><path class="edge" d="M368,130 H427" marker-end="url(#ah4)"/><text class="t-edge" x="398" y="123" text-anchor="middle">confirmed</text><path class="edge" d="M558,130 H617" marker-end="url(#ah4)"/><text class="t-edge" x="588" y="123" text-anchor="middle">acted on</text><path class="edge" d="M748,130 H807" marker-end="url(#ah4)"/><text class="t-edge" x="778" y="123" text-anchor="middle">fix on</text><path class="edge" d="M303,100 V72 H113 V99" marker-end="url(#ah4)"/><text class="t-edge" x="208" y="66" text-anchor="middle">blip ended, no alarm</text><rect class="s-ok" x="990" y="30" width="112" height="60" rx="6"/><text class="t-title" x="1000" y="55">Resolved</text><text class="t-sub" x="1000" y="73">3 clean updates</text><rect class="s-gray" x="990" y="100" width="112" height="60" rx="6"/><text class="t-title" x="1000" y="125">Cleared</text><text class="t-sub" x="1000" y="143">stopped by itself</text><rect class="s-bad" x="990" y="170" width="112" height="60" rx="6"/><text class="t-title" x="1000" y="195">Escalate</text><text class="t-sub" x="1000" y="213">no fix / no reply</text><path class="edge" d="M938,130 H962 V60 H989" marker-end="url(#ah4)"/><path class="edge" d="M938,130 H989" marker-end="url(#ah4)"/><path class="edge" d="M938,130 H962 V200 H989" marker-end="url(#ah4)"/><rect class="s-info" x="618" y="222" width="130" height="60" rx="6"/><text class="t-title" x="628" y="247">Mitigated</text><text class="t-sub" x="628" y="265">can&#x27;t repair in orbit</text><path class="edge" d="M683,160 V221" marker-end="url(#ah4)"/><text class="t-edge" x="692" y="196" text-anchor="start">hardware fault</text></svg></div>
+    <figcaption><b>Nothing alarms on a single reading.</b> A suspicious pattern is first <i>watched</i>; it becomes
+    an alarm only after it lasts the rule's minimum time and at least 2 consecutive readings. The alarm stays up
+    until someone responds, then the system checks the fix: 3 clean updates in a row means resolved. Hardware that
+    can't be repaired in orbit is mitigated instead, a fix that doesn't clear the alarm is escalated, and a fault
+    that stops on its own is shown as cleared so the fix gets no false credit.</figcaption>
+  </figure>
+  <div class="two">
+    <div class="prose">
+      <h3>Who responds</h3>
+      <p>Real spacecraft handle faults in two layers. <b>On board, automatic:</b> the satellite's own protection
+      logic does simple, reversible things that can't wait, within seconds. <b>Ground operator:</b> the mission
+      team commands anything that needs judgement, during the next ground-station pass. The app picks the realistic
+      responder for each fault, or you can force one.</p>
+      <p>For inserted faults the fix is simulated: from the response time on, the inserted change is removed, at
+      once or gradually (temperatures and battery voltage take minutes to settle). Real recordings are only watched
+      and acknowledged, because we can't know what a real fix would have done to the data.</p>
+    </div>
+    <div class="tbl"><table><thead><tr><th>Responder</th><th>Problem</th><th>Action</th><th>Recovery</th></tr></thead><tbody><tr><td>On board, automatic</td><td>Battery current spikes</td><td>Current limiter power-cycles the unit</td><td>immediate</td></tr><tr><td>On board, automatic</td><td>Battery voltage too low</td><td>Load shedding switches off non-essential loads</td><td>gradual, τ ≈ 3 min</td></tr><tr><td>On board, automatic</td><td>Battery temperature drift</td><td>Thermostat switches the heater off</td><td>gradual, τ ≈ 8 min</td></tr><tr><td>Ground operator</td><td>Frozen sensor</td><td>Power-cycle the sensor / reset the channel</td><td>immediate</td></tr><tr><td>Ground operator</td><td>Panel overheating</td><td>Change attitude or spin</td><td>gradual, τ ≈ 6 min</td></tr><tr><td>Ground operator</td><td>Battery not charging</td><td>Reset the charge regulator or switch path</td><td>immediate</td></tr><tr><td>Ground operator</td><td>Sensor gain error</td><td>Recalibrate on the ground</td><td>immediate</td></tr><tr><td>Ground operator</td><td>Dead or weak panel, long eclipse</td><td>Re-plan the power budget around it</td><td>mitigated, data stays faulty</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="sec-n">SECTION 5</div>
+  <h2>Results</h2>
+  <p class="intro col">Measured on the 14 held-out test recordings with inserted faults, except the last card,
+  which uses the real data.</p>
+  <div class="results"><div class="res"><div class="res-n">78.9 → 94.0 %</div><div class="res-t">faults caught as the parts are added</div><p>Physics rules alone 78.9 %, + learned normal ranges 92.1 %, + ML 94.0 %.</p></div>
+<div class="res"><div class="res-n">94.0 %</div><div class="res-t">of inserted faults caught by rules + ML</div><p>Rules alone: 92.1 %. 266 fault runs on the 14 test recordings.</p></div>
+<div class="res"><div class="res-n">0 of 42</div><div class="res-t">harmless runs raised an alarm (rules)</div><p>Rules + ML: 1 of 42. Harmless = partial shadow, tumbling, small noise.</p></div>
+<div class="res"><div class="res-n">0.2 %</div><div class="res-t">of eclipse windows wrongly called a fault</div><p>Normal windows: 0.18 %. 6,410 five-minute windows.</p></div>
+<div class="res"><div class="res-n">99.6 %</div><div class="res-t">of &#x27;anomaly&#x27; verdicts were real faults</div><p>When the system says anomaly, it is almost always right.</p></div>
+<div class="res"><div class="res-n">81.6 %</div><div class="res-t">of fault windows caught (clear faults)</div><p>62.5 % including the two subtle faults; windows before the alarm is confirmed also count as missed.</p></div>
+<div class="res"><div class="res-n">9.8 min</div><div class="res-t">median time to a confirmed live alarm</div><p>92 % of faults caught live; minutes to seconds for spikes and dead panels, longer for slow drifts.</p></div>
+<div class="res"><div class="res-n">100 %</div><div class="res-t">right likely cause when an incident was found</div><p>Partly by construction: the cause rules know the shapes of the faults we insert.</p></div>
+<div class="res"><div class="res-n">100 %</div><div class="res-t">of incidents had the right playbook passage</div><p>In the top 6 search results, on all 23 real incidents.</p></div></div>
+</section>
+
+<section id="app">
+  <div class="sec-n">SECTION 6</div>
+  <h2>Where each part shows up in the app</h2>
+  <div class="tbl"><table><thead><tr><th>Menu</th><th>Page</th><th>What it shows</th></tr></thead><tbody><tr><td>Live demo</td><td>Instant detection</td><td>Live states: a mission at 1 s = 1 min, alarm, ticket, response, recovery</td></tr><tr><td>Live demo</td><td>Ground operator</td><td>Tickets with diagnosis and suggested fix; send the fix, mitigate or escalate</td></tr><tr><td>Results</td><td>Summary</td><td>Key numbers, ablation, limitations and next steps</td></tr><tr><td>Results</td><td>Test results</td><td>T1–T5: per fault type, verdicts, live time to alarm, diagnosis and search</td></tr><tr><td>Results</td><td>Detection scorecard</td><td>L: normal vs eclipse vs anomaly, confusion matrix</td></tr><tr><td>Results</td><td>Real recordings / Incidents &amp; fixes</td><td>K and M–Q on the 50 real recordings</td></tr><tr><td>How we built it</td><td>System map</td><td>This page</td></tr><tr><td>How we built it</td><td>1 · Data</td><td>A–E: columns, processing, created columns</td></tr><tr><td>How we built it</td><td>2 · Normal behaviour</td><td>D, G: what healthy data looks like</td></tr><tr><td>How we built it</td><td>3 · Training &amp; testing split</td><td>F: 20 learn / 14 test, plus the Whole-orbit test</td></tr><tr><td>How we built it</td><td>4 · Detection rules</td><td>I: conditions and the evidence behind each limit</td></tr><tr><td>How we built it</td><td>5 · ML models</td><td>H, J: three models compared with precision, recall, F1</td></tr><tr><td>How we built it</td><td>6 · Diagnosis &amp; evidence</td><td>M</td></tr><tr><td>How we built it</td><td>7 · Knowledge base &amp; solutions</td><td>N–P</td></tr><tr><td>How we built it</td><td>8 · Live detection &amp; response</td><td>Live states</td></tr><tr><td>How we built it</td><td>Assumptions (all)</td><td>74 assumptions in 10 stages</td></tr></tbody></table></div>
+  <p class="intro col">Run it with <code>.venv/bin/python -m streamlit run app/streamlit_app.py</code>. The command
+  line rebuilds each stage: <code>eps-guard build · detect · inject · ml · incidents · scorecard · live · kb ·
+  advise</code>.</p>
+</section>
+
+<section id="limits">
+  <div class="sec-n">SECTION 7</div>
+  <h2>What to keep in mind</h2>
+  <p class="intro col">The app's Assumptions page lists all 74 assumptions; 13 are flagged as real risks. The ones
+  that matter most:</p>
+  <ul class="risks col"><li>Only two real faults exist, both on a +Y panel, so real-fault performance rests on little evidence.</li><li>We designed both the inserted faults and the detectors, so the scores are likely optimistic.</li><li>All 14 test recordings are Tsuru; BIRDS-3 performance is less certain.</li><li>Battery and current limits follow NiMH practice, not the mission&#x27;s official values.</li><li>The simulated fix is the best case, and the operator delay is minutes instead of hours to the next pass.</li></ul>
+</section>
+
+<footer>EPS Guard · data: Kyutech BIRDS CubeSat telemetry (Nepalisat, Raavana, Uguisu, Tsuru) · code in
+<code>src/eps_guard/</code> and <code>app/</code></footer>
+</div>

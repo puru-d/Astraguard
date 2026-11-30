@@ -1,0 +1,162 @@
+{
+  "version": "eps-replay-v2",
+  "frozen_before_evaluation": true,
+  "cases": [
+    {
+      "id": "EPS-00-00",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "open_circuit",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-01",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "degradation",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-02",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "stuck_sensor",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-03",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "panel_overheat",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-04",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "overcurrent_pulses",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-05",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "charge_path_fault",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-06",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "deep_discharge",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-07",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "extended_eclipse",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-08",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "battery_temp_drift",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-09",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "current_gain_error",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-10",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "partial_solar_eclipse",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-11",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "control",
+      "seed": 42
+    },
+    {
+      "id": "EPS-00-12",
+      "source_id": "TSURU_2021-04-20",
+      "scenario": "ambiguous",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-00",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "open_circuit",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-01",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "degradation",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-02",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "stuck_sensor",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-03",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "panel_overheat",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-04",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "overcurrent_pulses",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-05",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "charge_path_fault",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-06",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "deep_discharge",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-07",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "extended_eclipse",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-08",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "battery_temp_drift",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-09",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "current_gain_error",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-10",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "partial_solar_eclipse",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-11",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "control",
+      "seed": 42
+    },
+    {
+      "id": "EPS-01-12",
+      "source_id": "TSURU_2021-06-01",
+      "scenario": "ambiguous",
+      "seed": 42
+    }
+  ]
+}

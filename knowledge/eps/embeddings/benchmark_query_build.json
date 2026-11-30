@@ -1,0 +1,7 @@
+{
+  "manifest": "retrieval_v3.json",
+  "manifest_sha256": "733eb90c5d7e7a1c4d0a66786206a772c54b6030aedb51601133a97b73da8948",
+  "query_count": 52,
+  "input_tokens": 1107,
+  "batch_elapsed_s": 0.863
+}

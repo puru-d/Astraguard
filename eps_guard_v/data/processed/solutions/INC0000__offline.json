@@ -1,0 +1,189 @@
+{
+  "incident_id": "INC0000",
+  "orbit_id": "NEPALISAT_2020-11-09",
+  "mode": "offline",
+  "generated_at": "2026-11-28T07:26:22+00:00",
+  "prompt_hash": "3219439babd1",
+  "meta": {
+    "reason": "no Anthropic credentials (set ANTHROPIC_API_KEY or run `ant auth login`)"
+  },
+  "orbit_context": {
+    "facts": [
+      "Eclipse fraction 36% is within the fleet's usual range (26%-46%, median 34%).",
+      "No solar eclipse within 1 day of 2020-11-09 (nearest: total, 2020-12-14, +35 days), so Moon shadowing cannot explain reduced generation."
+    ],
+    "flags": {
+      "eclipse_fraction": "within",
+      "solar_eclipse_near": false,
+      "lunar_eclipse_near": false
+    },
+    "limitations": [
+      "Exact shadow entry/exit from a TLE needs the capture's absolute start time, which the dataset does not record; eclipse state here is measured from the panel voltages."
+    ]
+  },
+  "sources": [
+    {
+      "sid": "S1",
+      "pid": "catalogue#panel_over_temperature",
+      "title": "Fault catalogue \u203a Solar panel over-temperature",
+      "source": "EPS Guard fault catalogue (config/faults.yaml) \u00a7panel_over_temperature",
+      "kind": "catalogue",
+      "faults": [
+        "panel_over_temperature"
+      ],
+      "text": "Solar panel over-temperature (Solar array / thermal). Panel temperature above the healthy range seen across the fleet (~50 \u00b0C). Likely causes: Slower spin or attitude change leaving one face in the Sun for longer; High beta angle season (little or no eclipse); Temperature sensor fault (check neighbours). First checks: Check how long that face stayed lit (panel current) before the peak; Compare with the other panels' temperatures and with the eclipse fraction. Operator actions: Note the reduced cell efficiency at high temperature in the power budget.",
+      "score": 0.826
+    },
+    {
+      "sid": "S2",
+      "pid": "eps_fault_handbook#solar-panel-over-temperature",
+      "title": "EPS fault-handling handbook (project notes) \u203a Solar panel over-temperature",
+      "source": "EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures. \u00a7Solar panel over-temperature",
+      "kind": "authored",
+      "faults": [
+        "panel_over_temperature"
+      ],
+      "text": "A panel hotter than the fleet's usual range is usually a face kept in the Sun for longer than\nusual, for example because the spin slowed or the attitude changed, or because of a high beta\nangle season with short or no eclipses. If one face is far hotter than every other face while it\nwas lit less than half the time, sunlight alone does not explain it: suspect localised heating\n(a fault dissipating power on that face) or a faulty thermistor reading.\n\nResponse: check spin rate and attitude, compare with the eclipse fraction, cross-check the\nthermistor against neighbouring readings, and account for reduced cell efficiency at high\ntemperature in the power budget.",
+      "score": 1.35
+    },
+    {
+      "sid": "S3",
+      "pid": "birds_eps_system#solar-panels-and-sensing",
+      "title": "BIRDS 1U CubeSat EPS - system facts (project notes) \u203a Solar panels and sensing",
+      "source": "EPS Guard project notes summarising Data in Brief 45 (2022) 108697, doi:10.1016/j.dib.2022.108697 (CC BY 4.0), and this project's own data analysis. \u00a7Solar panels and sensing",
+      "kind": "authored",
+      "faults": [
+        "panel_open_circuit",
+        "panel_degradation",
+        "stuck_sensor",
+        "panel_over_temperature"
+      ],
+      "text": "Solar cells are mounted on five faces (+X, +Y, +Z, -X, -Z); the -Y face carries the dipole\nantenna. Each panel has two cells in series and the strings are combined in parallel. Panel\ncurrent is measured with an LMP8640 current-sense amplifier and each face has a temperature\nsensor. In this project's data a dark panel reads about 1.25-1.35 V and a lit panel sits near\nthe 4.5-5.7 V bus; current readings come in steps of about 4.66 mA.",
+      "score": 0.729
+    },
+    {
+      "sid": "S4",
+      "pid": "eclipse_and_orbit#lunar-eclipses-do-not-affect-the-eps",
+      "title": "Eclipses, beta angle and EPS behaviour (project notes) \u203a Lunar eclipses do not affect the EPS",
+      "source": "EPS Guard project notes on orbital geometry, written for this project. Eclipse dates are well-known astronomical events; verify against a published eclipse catalogue. \u00a7Lunar eclipses do not affect the EPS",
+      "kind": "authored",
+      "faults": [
+        "all"
+      ],
+      "text": "A lunar eclipse is the Moon passing through Earth's shadow. It does not change the sunlight that\nreaches a satellite, so it has no effect on solar generation or battery behaviour and is not a\ncause of EPS anomalies. Lunar eclipses in the dataset period: 10 January, 5 June, 5 July and\n30 November 2020 (penumbral), 26 May 2021 (total), 19 November 2021 (partial).",
+      "score": 0.248
+    },
+    {
+      "sid": "S5",
+      "pid": "catalogue#panel_degradation",
+      "title": "Fault catalogue \u203a Solar panel output degraded",
+      "source": "EPS Guard fault catalogue (config/faults.yaml) \u00a7panel_degradation",
+      "kind": "catalogue",
+      "faults": [
+        "panel_degradation"
+      ],
+      "text": "Solar panel output degraded (Solar array). The panel's peak voltage in sunlight stays well below its siblings' peak (below the configured ratio), so it delivers only part of its expected power. Likely causes: Loss of one cell in the panel's series string (BIRDS panels use two cells in series, so roughly half the voltage); Cracked or partially shorted cells, coverglass damage, contamination; Increased series resistance in the panel harness. First checks: Trend the panel's sunlit peak voltage over time (sudden step vs. slow decline); Compare panel current at similar sun angles with the other panels. Operator actions: Derate the panel in the power budget; Keep monitoring for progression to open circuit.",
+      "score": 0.223
+    },
+    {
+      "sid": "S6",
+      "pid": "eps_fault_handbook#solar-panel-produces-no-power",
+      "title": "EPS fault-handling handbook (project notes) \u203a Solar panel produces no power",
+      "source": "EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures. \u00a7Solar panel produces no power",
+      "kind": "authored",
+      "faults": [
+        "panel_open_circuit"
+      ],
+      "text": "A panel whose voltage stays near zero for a whole sunlit period, while the other faces reach\nthe bus voltage, is not delivering power. Typical causes on body-mounted CubeSat panels are an\nopen circuit in the cell string (cracked interconnect, failed solder joint after thermal\ncycling), a broken harness or connector between the panel and the EPS board, or a failed input\nstage (blocking diode, input switch) on the EPS board.\n\nThe key discriminator between an electrical fault and an attitude effect is temperature: if the\npanel's temperature still rises and falls with illumination like the other faces, the face is\nbeing lit and the missing power is electrical. If its current channel also reads a constant\nvalue, that value is most likely the sensor offset and the panel delivers nothing.\n\nResponse: confirm that the condition persists across several orbits; remove the panel from the\npower budget (plan for N-1 panels); review whether the remaining generation still covers the\nworst-case orbit-average load with margin; reduce duty cycles of non-essential loads if not.\nA hardware open circuit cannot normally be repaired in orbit, so the goal is to operate safely\nwith reduced generation and to track whether other panels show early signs of the same failure.",
+      "score": 0.214
+    }
+  ],
+  "citation_check": {
+    "unknown_citations_removed": [],
+    "items_without_citation": 0
+  },
+  "solution": {
+    "headline": "Solar panel over-temperature on +Z temp (\u00b0C) (NEPALISAT_2020-11-09)",
+    "assessment": "Solar panel over-temperature on +Z temp (\u00b0C) (NEPALISAT_2020-11-09, 52\u201368 min). Warning, medium confidence (0.70). Likely cause: localized heating on that face or a thermistor fault. Supporting: Hottest other face peaked at 11.6 \u00b0C vs 66.4 \u00b0C. One face this much hotter while lit less than half the time is hard to explain by sunlight alone.",
+    "evidence_sufficient": true,
+    "root_causes": [
+      {
+        "cause": "localized heating on that face or a thermistor fault",
+        "likelihood": "medium",
+        "reasoning": "Hottest other face peaked at 11.6 \u00b0C vs 66.4 \u00b0C. One face this much hotter while lit less than half the time is hard to explain by sunlight alone.",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "cause": "Slower spin or attitude change leaving one face in the Sun for longer",
+        "likelihood": "low",
+        "reasoning": "Alternative listed in the fault catalogue; not singled out by the evidence.",
+        "citations": [
+          "S1"
+        ]
+      },
+      {
+        "cause": "High beta angle season (little or no eclipse)",
+        "likelihood": "low",
+        "reasoning": "Alternative listed in the fault catalogue; not singled out by the evidence.",
+        "citations": [
+          "S1"
+        ]
+      },
+      {
+        "cause": "Temperature sensor fault (check neighbours)",
+        "likelihood": "low",
+        "reasoning": "Alternative listed in the fault catalogue; not singled out by the evidence.",
+        "citations": [
+          "S1"
+        ]
+      }
+    ],
+    "immediate_actions": [
+      {
+        "action": "Note the reduced cell efficiency at high temperature in the power budget",
+        "rationale": "Planning or monitoring step; does not command the spacecraft.",
+        "risk": "low",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      }
+    ],
+    "investigation_steps": [
+      {
+        "step": "Check how long that face stayed lit (panel current) before the peak",
+        "expected_outcome": "Confirms or rules out the leading cause.",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "step": "Compare with the other panels' temperatures and with the eclipse fraction",
+        "expected_outcome": "Confirms or rules out the leading cause.",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      }
+    ],
+    "monitoring": [
+      {
+        "what": "+Z temp (\u00b0C) in every new capture",
+        "trigger": "Solar panel over-temperature detected again, or a change in its severity"
+      }
+    ],
+    "operational_impact": "Hot cells convert less efficiently; a faulty thermistor would also mislead thermal control.",
+    "caveats": [
+      "Exact shadow entry/exit from a TLE needs the capture's absolute start time, which the dataset does not record; eclipse state here is measured from the panel voltages.",
+      "Generated offline from the fault catalogue and the evidence checks; no language model was used."
+    ]
+  }
+}

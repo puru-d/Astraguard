@@ -1,0 +1,181 @@
+# EPS Guard configuration. Paths are relative to the project root.
+
+paths:
+  raw_dir: raw
+  processed_dir: data/processed
+
+satellites:
+  NEPALISAT: {file: NEPALISAT.xlsx, mission: BIRDS-3}
+  RAAVANA:   {file: RAAVANA.xlsx,   mission: BIRDS-3}
+  UGUISU:    {file: UGUISU.xlsx,    mission: BIRDS-3}
+  TSURU:
+    file: TSURU.xlsx
+    mission: BIRDS-4
+    default_year: 2021          # sheet names like "March 28" carry no year
+    ground_test_sheets: ["Test1 w batt", "Test2 wo batt"]
+
+orbit_period_min: 92.6          # 400 km, 51.6 deg (dataset paper)
+
+illumination:
+  sunlit_panel_voltage_v: 2.0   # dark panels sit at ~1.25-1.35 V; lit bus is 4.5-5.7 V
+  min_lit_panels: 2             # sunlit needs >= 2 panels above that (robust to 1 dead + 1 stuck-high)
+  min_run_samples: 3            # flicker shorter than this is smoothed away
+
+lit_panel_current_ma: 20        # panel counts as "lit" above this (sensor LSB = 4.66 mA)
+
+battery:
+  idle_current_ma: 10           # |Ibatt| below this -> idle. Sign: negative = charging
+
+quality:
+  # Physically possible ranges. Values outside are telemetry errors, not EPS faults.
+  limits:
+    battery_voltage_v: [3.0, 4.35]
+    battery_current_ma: [-3000, 3000]
+    battery_temp_c: [-40, 60]
+    panel_voltage_v: [0.0, 6.5]
+    panel_current_ma: [0, 1000]
+    panel_temp_c: [-60, 110]
+  # 1-byte raw codes that mean "no valid reading" (FF -> -22.68 C, 00 -> 0 C)
+  sentinel_raw:
+    battery_temp_c: ["FF", "00"]
+    battery_voltage_v: ["FF", "00"]
+  # Single-sample jumps (away from both neighbours) larger than this are spikes.
+  spike_threshold:
+    battery_voltage_v: 0.3
+    battery_temp_c: 5.0
+
+# Rule engine (Phase 2). Durations are in seconds so 5 s and 10 s captures behave the same.
+rules:
+  transition_guard_s: 60        # ignore regime-sensitive rules this close to eclipse entry/exit
+  merge_gap_s: 60               # hits closer than this are merged into one event (per-rule override)
+
+  band:                         # out-of-family vs learned per-satellite x regime thresholds
+    enabled: true
+    severity: warning
+    min_duration_s: 60
+    min_samples_per_group: 500  # fewer -> fall back to fleet-wide thresholds
+    methods: {temp_c: mad, default: quantile}
+    k: 4.0                      # MAD method: median +/- k * 1.4826 * MAD
+    quantiles: [0.001, 0.999]   # quantile method (stepped / skewed channels)
+    quantile_margin: 0.05       # widen quantile band by this fraction of its width (tuned on train injections)
+    # Slow channels: one band for both regimes (panels stay warm for minutes into eclipse).
+    regime_free: [temp_c, battery_voltage_v]
+
+  dead_panel:                   # panel never reaches bus voltage while others do
+    enabled: true
+    severity: critical
+    window_s: 600               # trailing sunlit window; rotation lights every face within it
+    min_window_coverage_s: 300
+    dead_voltage_v: 2.0
+    others_lit_voltage_v: 4.0
+    min_duration_s: 120
+
+  degraded_panel:               # panel peak voltage well below its siblings' peak
+    enabled: true
+    severity: warning
+    window_s: 600
+    min_window_coverage_s: 300
+    ratio: 0.8
+    others_lit_voltage_v: 4.0
+    min_duration_s: 300
+
+  stuck_sensor:                 # flat reading over a sunlit window while siblings swing
+    enabled: true
+    severity: warning
+    window_s: 900
+    min_window_coverage_s: 600
+    tolerance: {current_ma: 10.0, voltage_v: 0.05}          # p95 - p5 spread
+    others_active_spread: {current_ma: 100.0, voltage_v: 1.0}
+    dark_level: {current_ma: 10.0, voltage_v: 2.0}           # flat at/below this = unlit face
+    min_duration_s: 120
+
+  battery_overcurrent:
+    enabled: true
+    severity: warning
+    discharge_limit_ma: 700     # healthy eclipse load ~250 mA, p99 ~400 mA
+    charge_limit_ma: -800       # healthy charge peaks ~ -650 mA
+    critical_ma: 1000
+    min_duration_s: 0
+    merge_gap_s: 120            # pulse trains (~1 per minute) become one event
+
+  not_charging_in_sun:          # battery discharges although the panel power should charge it
+    enabled: true
+    severity: warning
+    min_panel_current_ma: 150   # healthy sunlit supply: p5 ~205 mA, median ~280 mA
+    min_discharge_ma: 100       # broken charge path -> battery carries the load (~250 mA);
+                                # a full battery near idle (+/- tens of mA) is normal
+    # Energy balance: Ibatt ~ load - ratio * panel supply (fitted on healthy captures:
+    # ratio 1.13-1.16, residual p99 ~110-136 mA). Missing power = residual above this.
+    supply_to_battery_ratio: 1.14
+    default_load_ma: 250        # used when the capture has no eclipse to measure the load
+    min_residual_ma: 150
+    min_duration_s: 120
+
+  battery_undervoltage:
+    enabled: true
+    severity: warning
+    warning_v: 3.85
+    critical_v: 3.70
+    min_duration_s: 10
+    merge_gap_s: 120
+
+  panel_over_temperature:
+    enabled: true
+    severity: warning
+    warning_c: 55               # healthy captures peak at ~50 C
+    critical_c: 80
+    min_duration_s: 30
+
+  battery_temperature:          # NiMH: charge only above 0 C, keep below 40 C
+    enabled: true
+    severity: warning
+    charge_min_c: -0.5
+    max_c: 40
+    min_duration_s: 60
+
+  eclipse_duration:
+    enabled: true
+    severity: warning
+    max_eclipse_min: 38         # longest healthy eclipse ~35.4 min at 400 km
+
+  no_eclipse:                   # can be legitimate at high beta angle -> info only
+    enabled: true
+    severity: info
+    min_capture_orbits: 0.9
+
+# ML (Phase 4). The detector is trained, tuned and benchmarked by `eps-guard ml`; when
+# enabled, `eps-guard detect` adds its events where no rule explains the data (hybrid).
+ml:
+  enabled: true
+  detector: virtual             # virtual-sensor residuals: best hybrid on held-out test runs
+
+# Solution advisor (Phase 6). Writes the suggested fix with Claude (ANTHROPIC_API_KEY or
+# `ant auth login`), or Gemini (Google AI Studio key in GEMINI_API_KEY or GOOGLE_API_KEY), or an
+# offline evidence-only generator. auto = Claude if its key is set, else Gemini, else offline.
+advisor:
+  writer: auto                  # auto | claude | gemini | offline
+  model: claude-opus-5-5        # Claude model
+  effort: high                  # low | medium | high | xhigh | max
+  gemini_model: gemini-3.8-flash   # Gemini model (stable in Google AI Studio's model list)
+  gemini_timeout_s: 60          # give up on one Gemini call after this long
+  timeout_s: 120                # same for Claude
+  retries: 2                    # extra attempts after a time-out, network error, quota or busy server
+  top_k: 6                      # passages retrieved per incident
+
+# Known on-orbit faults. Used to keep EDA thresholds clean and later as weak labels.
+known_faults:
+  - satellite: RAAVANA
+    channels: [py_voltage_v, py_current_ma]
+    fault_type: panel_open_circuit
+    note: "+Y panel voltage ~0 mV and current stuck at 18.64 mA in every orbit"
+  - satellite: UGUISU
+    channels: [py_voltage_v, py_current_ma]
+    fault_type: panel_degradation
+    note: "+Y panel voltage capped near 3.1 V, current ~1 LSB (4.66 mA)"
+
+# Orbits whose operating mode is unclear. Excluded from healthy-baseline statistics.
+suspect_orbits:
+  TSURU_2021-07-17: "no eclipse, no charge/discharge cycle, Tbatt flat ~24 C"
+  TSURU_2021-12-13: "no eclipse, no charge/discharge cycle, Tbatt flat ~23 C"
+  TSURU_2021-10-29: "short capture (179 rows), no eclipse"
+  TSURU_2021-08-26: "551 empty frames after the capture; only one eclipse exit seen"

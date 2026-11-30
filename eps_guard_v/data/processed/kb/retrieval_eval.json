@@ -1,0 +1,305 @@
+{
+  "incidents": 23,
+  "hit@6": 1.0,
+  "rows": [
+    {
+      "incident_id": "INC0000",
+      "fault_type": "panel_over_temperature",
+      "hit": true,
+      "top": [
+        "catalogue#panel_over_temperature",
+        "eps_fault_handbook#solar-panel-over-temperature",
+        "birds_eps_system#solar-panels-and-sensing",
+        "eclipse_and_orbit#lunar-eclipses-do-not-affect-the-eps",
+        "catalogue#panel_degradation",
+        "eps_fault_handbook#solar-panel-produces-no-power"
+      ]
+    },
+    {
+      "incident_id": "INC0001",
+      "fault_type": "battery_overcurrent_discharge",
+      "hit": true,
+      "top": [
+        "catalogue#battery_overcurrent_discharge",
+        "eps_fault_handbook#battery-discharge-current-spikes",
+        "birds_eps_system#battery-and-sensing",
+        "catalogue#battery_undervoltage",
+        "eps_fault_handbook#battery-voltage-low",
+        "catalogue#battery_overcurrent_charge"
+      ]
+    },
+    {
+      "incident_id": "INC0002",
+      "fault_type": "panel_open_circuit",
+      "hit": true,
+      "top": [
+        "catalogue#panel_open_circuit",
+        "eps_fault_handbook#solar-panel-produces-no-power",
+        "birds_eps_system#solar-panels-and-sensing",
+        "catalogue#panel_degradation",
+        "fleet_baseline#known-faults-and-reviewed-events",
+        "eps_fault_handbook#solar-panel-output-degraded"
+      ]
+    },
+    {
+      "incident_id": "INC0003",
+      "fault_type": "battery_overcurrent_discharge",
+      "hit": true,
+      "top": [
+        "catalogue#battery_overcurrent_discharge",
+        "eps_fault_handbook#battery-discharge-current-spikes",
+        "birds_eps_system#battery-and-sensing",
+        "catalogue#battery_undervoltage",
+        "eps_fault_handbook#battery-voltage-low",
+        "catalogue#battery_overcurrent_charge"
+      ]
+    },
+    {
+      "incident_id": "INC0004",
+      "fault_type": "panel_open_circuit",
+      "hit": true,
+      "top": [
+        "catalogue#panel_open_circuit",
+        "eps_fault_handbook#solar-panel-produces-no-power",
+        "birds_eps_system#solar-panels-and-sensing",
+        "catalogue#panel_degradation",
+        "fleet_baseline#known-faults-and-reviewed-events",
+        "eps_fault_handbook#solar-panel-output-degraded"
+      ]
+    },
+    {
+      "incident_id": "INC0005",
+      "fault_type": "battery_overcurrent_discharge",
+      "hit": true,
+      "top": [
+        "catalogue#battery_overcurrent_discharge",
+        "birds_eps_system#battery-and-sensing",
+        "eps_fault_handbook#battery-discharge-current-spikes",
+        "catalogue#battery_undervoltage",
+        "eps_fault_handbook#battery-voltage-low",
+        "fleet_baseline#known-faults-and-reviewed-events"
+      ]
+    },
+    {
+      "incident_id": "INC0006",
+      "fault_type": "battery_overcurrent_discharge",
+      "hit": true,
+      "top": [
+        "catalogue#battery_overcurrent_discharge",
+        "birds_eps_system#battery-and-sensing",
+        "eps_fault_handbook#battery-discharge-current-spikes",
+        "catalogue#battery_undervoltage",
+        "eps_fault_handbook#battery-voltage-low",
+        "fleet_baseline#known-faults-and-reviewed-events"
+      ]
+    },
+    {
+      "incident_id": "INC0007",
+      "fault_type": "battery_overcurrent_discharge",
+      "hit": true,
+      "top": [
+        "catalogue#battery_overcurrent_discharge",
+        "birds_eps_system#battery-and-sensing",
+        "eps_fault_handbook#battery-discharge-current-spikes",
+        "catalogue#battery_undervoltage",
+        "eps_fault_handbook#battery-voltage-low",
+        "fleet_baseline#known-faults-and-reviewed-events"
+      ]
+    },
+    {
+      "incident_id": "INC0008",
+      "fault_type": "out_of_family",
+      "hit": true,
+      "top": [
+        "catalogue#out_of_family",
+        "eps_fault_handbook#generic-out-of-range-reading",
+        "eclipse_and_orbit#solar-eclipses-caused-by-the-moon",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "catalogue#battery_over_temperature",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis"
+      ]
+    },
+    {
+      "incident_id": "INC0009",
+      "fault_type": "panel_open_circuit",
+      "hit": true,
+      "top": [
+        "catalogue#panel_open_circuit",
+        "eps_fault_handbook#solar-panel-produces-no-power",
+        "birds_eps_system#solar-panels-and-sensing",
+        "catalogue#panel_degradation",
+        "eps_fault_handbook#solar-panel-output-degraded",
+        "catalogue#panel_over_temperature"
+      ]
+    },
+    {
+      "incident_id": "INC0010",
+      "fault_type": "charge_path_fault",
+      "hit": true,
+      "top": [
+        "catalogue#charge_path_fault",
+        "eps_fault_handbook#battery-not-charging-in-sunlight",
+        "catalogue#battery_overcurrent_charge",
+        "birds_eps_system#battery-and-sensing",
+        "catalogue#battery_cold_charging",
+        "eclipse_and_orbit#solar-eclipses-caused-by-the-moon"
+      ]
+    },
+    {
+      "incident_id": "INC0011",
+      "fault_type": "out_of_family",
+      "hit": true,
+      "top": [
+        "catalogue#out_of_family",
+        "eps_fault_handbook#generic-out-of-range-reading",
+        "eclipse_and_orbit#solar-eclipses-caused-by-the-moon",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "catalogue#battery_over_temperature",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis"
+      ]
+    },
+    {
+      "incident_id": "INC0012",
+      "fault_type": "panel_open_circuit",
+      "hit": true,
+      "top": [
+        "catalogue#panel_open_circuit",
+        "eps_fault_handbook#solar-panel-produces-no-power",
+        "birds_eps_system#solar-panels-and-sensing",
+        "eps_fault_handbook#solar-panel-output-degraded",
+        "catalogue#panel_degradation",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet"
+      ]
+    },
+    {
+      "incident_id": "INC0013",
+      "fault_type": "battery_overcurrent_discharge",
+      "hit": true,
+      "top": [
+        "catalogue#battery_overcurrent_discharge",
+        "eps_fault_handbook#battery-discharge-current-spikes",
+        "birds_eps_system#battery-and-sensing",
+        "catalogue#battery_undervoltage",
+        "eps_fault_handbook#battery-voltage-low",
+        "fleet_baseline#known-faults-and-reviewed-events"
+      ]
+    },
+    {
+      "incident_id": "INC0014",
+      "fault_type": "panel_over_temperature",
+      "hit": true,
+      "top": [
+        "catalogue#panel_over_temperature",
+        "eps_fault_handbook#solar-panel-over-temperature",
+        "birds_eps_system#solar-panels-and-sensing",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "eclipse_and_orbit#lunar-eclipses-do-not-affect-the-eps",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis"
+      ]
+    },
+    {
+      "incident_id": "INC0015",
+      "fault_type": "out_of_family",
+      "hit": true,
+      "top": [
+        "catalogue#out_of_family",
+        "eps_fault_handbook#generic-out-of-range-reading",
+        "eclipse_and_orbit#solar-eclipses-caused-by-the-moon",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis",
+        "catalogue#battery_overcurrent_charge"
+      ]
+    },
+    {
+      "incident_id": "INC0016",
+      "fault_type": "out_of_family",
+      "hit": true,
+      "top": [
+        "catalogue#out_of_family",
+        "eps_fault_handbook#generic-out-of-range-reading",
+        "eclipse_and_orbit#solar-eclipses-caused-by-the-moon",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis",
+        "birds_eps_system#solar-panels-and-sensing"
+      ]
+    },
+    {
+      "incident_id": "INC0017",
+      "fault_type": "panel_over_temperature",
+      "hit": true,
+      "top": [
+        "catalogue#panel_over_temperature",
+        "eps_fault_handbook#solar-panel-over-temperature",
+        "birds_eps_system#solar-panels-and-sensing",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "eclipse_and_orbit#lunar-eclipses-do-not-affect-the-eps",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis"
+      ]
+    },
+    {
+      "incident_id": "INC0018",
+      "fault_type": "out_of_family",
+      "hit": true,
+      "top": [
+        "catalogue#out_of_family",
+        "eps_fault_handbook#generic-out-of-range-reading",
+        "eclipse_and_orbit#solar-eclipses-caused-by-the-moon",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis",
+        "catalogue#battery_overcurrent_charge"
+      ]
+    },
+    {
+      "incident_id": "INC0019",
+      "fault_type": "out_of_family",
+      "hit": true,
+      "top": [
+        "catalogue#out_of_family",
+        "eps_fault_handbook#generic-out-of-range-reading",
+        "eclipse_and_orbit#solar-eclipses-caused-by-the-moon",
+        "birds_eps_system#healthy-behaviour-seen-in-this-fleet",
+        "eclipse_and_orbit#using-orbit-context-in-a-diagnosis",
+        "birds_eps_system#solar-panels-and-sensing"
+      ]
+    },
+    {
+      "incident_id": "INC0020",
+      "fault_type": "panel_degradation",
+      "hit": true,
+      "top": [
+        "catalogue#panel_degradation",
+        "birds_eps_system#solar-panels-and-sensing",
+        "eps_fault_handbook#solar-panel-output-degraded",
+        "eps_fault_handbook#solar-panel-produces-no-power",
+        "catalogue#panel_open_circuit",
+        "catalogue#panel_over_temperature"
+      ]
+    },
+    {
+      "incident_id": "INC0021",
+      "fault_type": "panel_degradation",
+      "hit": true,
+      "top": [
+        "catalogue#panel_degradation",
+        "birds_eps_system#solar-panels-and-sensing",
+        "eps_fault_handbook#solar-panel-output-degraded",
+        "eps_fault_handbook#solar-panel-produces-no-power",
+        "catalogue#panel_open_circuit",
+        "catalogue#panel_over_temperature"
+      ]
+    },
+    {
+      "incident_id": "INC0022",
+      "fault_type": "panel_degradation",
+      "hit": true,
+      "top": [
+        "catalogue#panel_degradation",
+        "birds_eps_system#solar-panels-and-sensing",
+        "eps_fault_handbook#solar-panel-output-degraded",
+        "eps_fault_handbook#solar-panel-produces-no-power",
+        "catalogue#panel_open_circuit",
+        "catalogue#panel_over_temperature"
+      ]
+    }
+  ]
+}

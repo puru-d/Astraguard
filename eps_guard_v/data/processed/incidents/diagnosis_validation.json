@@ -1,0 +1,10 @@
+{
+  "fault_runs": 266,
+  "incident_found": 0.921,
+  "diagnosis_correct_given_found": 1.0,
+  "diagnosis_correct_overall": 0.921,
+  "events_per_fault_run": 1.21,
+  "incidents_per_fault_run": 0.92,
+  "benign_runs_with_incident": 0.0,
+  "median_confidence_correct": 0.7
+}

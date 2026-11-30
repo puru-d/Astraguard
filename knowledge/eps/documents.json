@@ -1,0 +1,212 @@
+[
+  {
+    "id": "EPS-PANEL-OPEN-CIRCUIT",
+    "title": "Solar panel produces no power (open circuit)",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "panel_open_circuit",
+    "allowed_actions": [
+      "derate_panel"
+    ],
+    "text": "The panel's voltage stays at ~0 V for a whole sunlit window while the other panels reach the bus voltage, so the panel is not delivering power.\n\nControlled experiment SOP EPS-PANEL-OPEN-CIRCUIT. Supported experiment action: derate_panel. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Broken cell interconnect, solder joint or harness/connector between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond)\nChecks before action: Confirm it persists across several orbits and captures; Check whether the panel temperature still rises in sunlight (lit but not producing points to an electrical fault, not attitude); Check the panel current channel for a frozen value (sensor vs. power-path fault)\nOperator considerations: Remove the panel from the power budget and re-plan duty cycles for N-1 panels; Watch eclipse depth of discharge and minimum battery voltage more closely\nExperiment action: derate_panel\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-PANEL-DEGRADATION",
+    "title": "Solar panel output degraded",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "panel_degradation",
+    "allowed_actions": [
+      "derate_panel"
+    ],
+    "text": "The panel's peak voltage in sunlight stays well below its siblings' peak (below the configured ratio), so it delivers only part of its expected power.\n\nControlled experiment SOP EPS-PANEL-DEGRADATION. Supported experiment action: derate_panel. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Loss of one cell in the panel's series string (BIRDS panels use two cells in series, so roughly half the voltage); Cracked or partially shorted cells, coverglass damage, contamination; Increased series resistance in the panel harness\nChecks before action: Trend the panel's sunlit peak voltage over time (sudden step vs. slow decline); Compare panel current at similar sun angles with the other panels\nOperator considerations: Derate the panel in the power budget; Keep monitoring for progression to open circuit\nExperiment action: derate_panel\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-STUCK-SENSOR",
+    "title": "Frozen telemetry reading",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "stuck_sensor",
+    "allowed_actions": [
+      "reset_sensor"
+    ],
+    "text": "A panel voltage or current reading stays flat above its dark level for a long sunlit window while the other panels swing as the satellite rotates.\n\nControlled experiment SOP EPS-STUCK-SENSOR. Supported experiment action: reset_sensor. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Frozen ADC channel or analogue multiplexer; Current-sense amplifier (LMP8640) failure or loss of its supply; On-board software packing a stale value\nChecks before action: Check whether related channels (same panel's voltage/temperature) still respond; Look at the raw hex value: a constant code points at the acquisition chain\nOperator considerations: Mark the channel as unreliable for detectors until resolved\nExperiment action: reset_sensor\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+    "title": "Battery discharge current spike",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "battery_overcurrent_discharge",
+    "allowed_actions": [
+      "shed_loads"
+    ],
+    "text": "Battery discharge current well above the normal eclipse load (~250 mA). Repeating pulses at a regular interval usually come from a scheduled load.\n\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-DISCHARGE. Supported experiment action: shed_loads. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High-power load switched on (radio transmission, payload, heater); Single-event latch-up in a subsystem drawing excess current; Short or partial short on a distribution line\nChecks before action: Correlate the timing with the operations schedule (downlink, payload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures\nOperator considerations: If unplanned and repeating, power-cycle the suspected subsystem; Reduce simultaneous high loads during eclipse\nExperiment action: shed_loads\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+    "title": "Battery charge current above limit",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "battery_overcurrent_charge",
+    "allowed_actions": [],
+    "text": "Charge current beyond what the NiMH pack should accept.\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-CHARGE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Charge regulator failure; Battery current sensor (ACS722) offset or fault\nChecks before action: Check battery temperature and voltage at the same time\nOperator considerations: Limit charge current if the EPS allows it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-CHARGE-PATH-FAULT",
+    "title": "Battery not charging in sunlight",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "charge_path_fault",
+    "allowed_actions": [
+      "review_power_path"
+    ],
+    "text": "The panels are producing current, but the battery keeps discharging for minutes.\n\nControlled experiment SOP EPS-CHARGE-PATH-FAULT. Supported experiment action: review_power_path. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Charge regulator or power-path switch failure; Load demand above generation (power budget negative); Battery current sensor fault\nChecks before action: Compare total panel power with the estimated load; Check whether the battery voltage is at its 4.2 V charge limit (full battery, charger tapering)\nOperator considerations: Shed non-essential loads; consider safe mode if repeated\nExperiment action: review_power_path\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-BATTERY-UNDERVOLTAGE",
+    "title": "Battery voltage low",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "battery_undervoltage",
+    "allowed_actions": [
+      "shed_loads"
+    ],
+    "text": "Battery voltage below the operating margin (3.85 V for the 3S NiMH pack).\nControlled experiment SOP EPS-BATTERY-UNDERVOLTAGE. Supported experiment action: shed_loads. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Deep discharge from a high load during eclipse; Capacity fade of the NiMH cells; High internal resistance (voltage sag under load)\nChecks before action: Check for a concurrent discharge current spike (sag vs. low state of charge); Trend minimum eclipse voltage across captures\nOperator considerations: Reduce eclipse loads; review low-voltage safe-mode threshold\nExperiment action: shed_loads\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-PANEL-OVER-TEMPERATURE",
+    "title": "Solar panel over-temperature",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "panel_over_temperature",
+    "allowed_actions": [
+      "reduce_thermal_load"
+    ],
+    "text": "Panel temperature above the healthy range seen across the fleet (~50 \u00b0C).\nControlled experiment SOP EPS-PANEL-OVER-TEMPERATURE. Supported experiment action: reduce_thermal_load. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Slower spin or attitude change leaving one face in the Sun for longer; High beta angle season (little or no eclipse); Temperature sensor fault (check neighbours)\nChecks before action: Check how long that face stayed lit (panel current) before the peak; Compare with the other panels' temperatures and with the eclipse fraction\nOperator considerations: Note the reduced cell efficiency at high temperature in the power budget\nExperiment action: reduce_thermal_load\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-BATTERY-COLD-CHARGING",
+    "title": "Battery charging below 0 \u00b0C",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "battery_cold_charging",
+    "allowed_actions": [],
+    "text": "NiMH cells should not be charged below about 0 \u00b0C.\nControlled experiment SOP EPS-BATTERY-COLD-CHARGING. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Cold battery after a long eclipse; heater off or failed\nChecks before action: Check battery heater status and battery temperature trend\nOperator considerations: Enable the battery heater or delay charging\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-BATTERY-OVER-TEMPERATURE",
+    "title": "Battery over-temperature",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "battery_over_temperature",
+    "allowed_actions": [
+      "disable_heater"
+    ],
+    "text": "Battery temperature above 40 \u00b0C.\nControlled experiment SOP EPS-BATTERY-OVER-TEMPERATURE. Supported experiment action: disable_heater. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Overcharge, high discharge current, or heater stuck on\nChecks before action: Check charge current and heater status\nOperator considerations: Reduce charge or load current\nExperiment action: disable_heater\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-EXTENDED-ECLIPSE",
+    "title": "Eclipse longer than physically expected",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "extended_eclipse",
+    "allowed_actions": [],
+    "text": "Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min).\nControlled experiment SOP EPS-EXTENDED-ECLIPSE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Panels or their sensing failed (darkness that is not an eclipse); Attitude or deployment problem\nChecks before action: Compare with the predicted eclipse from the orbit (TLE) for that date\nOperator considerations: Treat as a possible power-generation failure\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-NO-ECLIPSE-OBSERVED",
+    "title": "No eclipse in about one orbit of data",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "no_eclipse_observed",
+    "allowed_actions": [],
+    "text": "No eclipse seen during a capture of about one orbit or more. This can be legitimate in high beta-angle seasons, so it is informational.\n\nControlled experiment SOP EPS-NO-ECLIPSE-OBSERVED. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High beta angle (orbit plane close to the Sun direction); Ground or special-mode data rather than on-orbit telemetry\nChecks before action: Compute the beta angle for the date from the TLE; Check whether the battery shows a normal charge/discharge cycle\nOperator considerations: None if geometry explains it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-OUT-OF-FAMILY",
+    "title": "Reading outside its normal range",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "out_of_family",
+    "allowed_actions": [],
+    "text": "The value is outside the range learned from healthy captures for this satellite and illumination state, and no more specific rule explains it.\n\nControlled experiment SOP EPS-OUT-OF-FAMILY. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Early sign of one of the specific faults above; Unusual but legitimate operating condition\nChecks before action: Look at related channels at the same time\nOperator considerations: Investigate; add a specific rule if it recurs\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Adapted from the contributed EPS Guard fault catalogue; engineering assumptions, not BIRDS flight procedures."
+  },
+  {
+    "id": "EPS-OPS-UNKNOWN",
+    "title": "Insufficient evidence and normal-context verification",
+    "revision": "eps-v2",
+    "kind": "team_authored_procedure",
+    "fault_type": "unknown",
+    "allowed_actions": [],
+    "text": "Check channel validity and units first. Normal eclipse and rotating dark panels need no recovery action. Compare sensor failure, electrical fault and expected operations. If evidence is missing or competing explanations remain unresolved, diagnose unknown, issue no command and escalate. An unusual ML residual does not establish a physical root cause.",
+    "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+    "provenance_note": "Team-authored abstention SOP for this controlled experiment."
+  },
+  {
+    "id": "NASA-SOA-2026",
+    "title": "NASA State-of-the-Art Small Spacecraft Technology (2026)",
+    "url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf",
+    "file": "nasa_soa_2026.pdf",
+    "kind": "engineering_reference",
+    "revision": "2026",
+    "scope": "Technology survey; engineering background, not BIRDS operating procedures.",
+    "pages": 458,
+    "sha256": "df7ecab62786f7d8e9dfa913505e1ff7c0dfa44549bc60c4192cb057be9bcbbd"
+  },
+  {
+    "id": "NASA-FM-DRAFT2",
+    "title": "NASA Fault Management Handbook, Draft 2",
+    "url": "https://www.nasa.gov/wp-content/uploads/2015/04/636372main_nasa-hdbk-1002_draft.pdf",
+    "file": "nasa_fault_management_draft2.pdf",
+    "kind": "engineering_reference",
+    "revision": "2012 draft 2",
+    "scope": "Draft systems-engineering guidance; not an approved flight command procedure.",
+    "pages": 203,
+    "sha256": "c4513188ea5eb4a72aad367a6076ed3cc695b14b49f66922cb17377080ab5d29"
+  },
+  {
+    "id": "BIRDS-NOTE-BIRDS_EPS_SYSTEM",
+    "title": "birds_eps_system",
+    "kind": "team_authored_reference",
+    "revision": "contributed-v1"
+  },
+  {
+    "id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+    "title": "eclipse_and_orbit",
+    "kind": "team_authored_reference",
+    "revision": "contributed-v1"
+  },
+  {
+    "id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK",
+    "title": "eps_fault_handbook",
+    "kind": "team_authored_reference",
+    "revision": "contributed-v1"
+  }
+]

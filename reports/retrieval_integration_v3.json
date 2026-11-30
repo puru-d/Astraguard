@@ -1,0 +1,74 @@
+{
+  "retrieval_method": "semantic",
+  "trials": [
+    {
+      "mode": "rules",
+      "scenario": "open_circuit",
+      "status": "awaiting_approval",
+      "diagnosis": "panel_open_circuit",
+      "validation": {
+        "valid": true,
+        "violations": [],
+        "policy_version": "birds-eps-policy-v2",
+        "approval_required": true,
+        "simulation_only": true
+      },
+      "retrieval_methods": [
+        "semantic"
+      ],
+      "citations": 6,
+      "trace_id": "01a22ca6-4701-722b-8106-e441ecaa1f4e",
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "approved_response": "mitigated"
+    },
+    {
+      "mode": "rag",
+      "scenario": "open_circuit",
+      "status": "escalated",
+      "diagnosis": "panel_open_circuit",
+      "validation": {
+        "valid": true,
+        "violations": [],
+        "policy_version": "birds-eps-policy-v2",
+        "approval_required": false,
+        "simulation_only": true
+      },
+      "retrieval_methods": [
+        "semantic",
+        "semantic",
+        "semantic"
+      ],
+      "citations": 6,
+      "trace_id": "01a22ca6-54d5-7226-83c4-3d9c3fcba1f5",
+      "token_usage": {
+        "input_tokens": 14583,
+        "output_tokens": 1025
+      }
+    },
+    {
+      "mode": "deepagents",
+      "scenario": "ambiguous",
+      "status": "escalated",
+      "diagnosis": "unknown",
+      "validation": {
+        "valid": true,
+        "violations": [],
+        "policy_version": "birds-eps-policy-v2",
+        "approval_required": false,
+        "simulation_only": true
+      },
+      "retrieval_methods": [
+        "semantic"
+      ],
+      "citations": 2,
+      "trace_id": "01a22ca6-99a0-70f3-944b-8d65f70f1973",
+      "token_usage": {
+        "input_tokens": 5832,
+        "output_tokens": 283
+      }
+    }
+  ]
+}

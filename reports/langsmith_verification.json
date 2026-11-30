@@ -1,0 +1,61 @@
+{
+  "verified_utc": "2026-11-30T12:04:09.374056+00:00",
+  "configuration": {
+    "enabled": true,
+    "requested": true,
+    "api_key_configured": true,
+    "agent_id": "astraguard",
+    "environment": "local",
+    "project": null,
+    "configuration_error": null
+  },
+  "runs": [
+    {
+      "mode": "rules",
+      "run_id": "01a22c57-573f-71ba-ba0a-df58ef947829",
+      "cloud_read_verified": true,
+      "trace_url": "https://smith.langchain.com/o/29f9f15f-9d32-45d9-991a-a70e5c776e61/projects/p/01a22c51-b81c-78ff-a869-7507a68d3a5f/r/01a22c57-573f-71ba-ba0a-df58ef947829?poll=true",
+      "child_span_count": 7,
+      "llm_span_count": 0,
+      "custom_steps": [
+        "Independent plan validation",
+        "final_independent_preview",
+        "get_current_telemetry",
+        "get_detector_evidence",
+        "get_telemetry_trends",
+        "preview_response",
+        "search_procedures"
+      ],
+      "diagnosis": "panel_open_circuit",
+      "policy_valid": true,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "hidden_fields_absent": true
+    },
+    {
+      "mode": "rag",
+      "run_id": "01a22c57-761a-7028-ab24-b3b07866384a",
+      "cloud_read_verified": true,
+      "trace_url": "https://smith.langchain.com/o/29f9f15f-9d32-45d9-991a-a70e5c776e61/projects/p/01a22c51-b81c-78ff-a869-7507a68d3a5f/r/01a22c57-761a-7028-ab24-b3b07866384a?poll=true",
+      "child_span_count": 21,
+      "llm_span_count": 2,
+      "custom_steps": [
+        "get_current_telemetry",
+        "get_detector_evidence",
+        "get_telemetry_trends",
+        "preview_response",
+        "search_procedures"
+      ],
+      "diagnosis": "panel_open_circuit",
+      "policy_valid": true,
+      "token_usage": {
+        "input_tokens": 13476,
+        "output_tokens": 1066
+      },
+      "hidden_fields_absent": true
+    }
+  ],
+  "running_server_tracing_enabled": false
+}

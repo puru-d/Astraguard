@@ -16,3 +16,6 @@ data/runtime/
 .ssh/
 .vscode/
 *.log
+*.egg-info/
+.claude/
+knowledge/eps/embeddings/.build/

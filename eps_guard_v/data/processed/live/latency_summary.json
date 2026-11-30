@@ -1,0 +1,8 @@
+{
+  "step_s": 60.0,
+  "fault_runs": 266,
+  "caught_live": 0.921,
+  "median_time_to_alarm_min": 9.79,
+  "benign_runs": 42,
+  "benign_runs_with_alarm": 0.0
+}

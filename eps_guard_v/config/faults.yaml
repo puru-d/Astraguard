@@ -1,0 +1,203 @@
+# Fault catalogue: what each fault_type means and what to check first.
+# Starting point written from EPS engineering practice and this dataset's EDA. Phase 6 (RAG)
+# will attach cited evidence from documents; treat "likely_causes" here as hypotheses.
+
+panel_open_circuit:
+  title: Solar panel produces no power (open circuit)
+  subsystem: Solar array
+  default_severity: critical
+  description: >
+    The panel's voltage stays at ~0 V for a whole sunlit window while the other panels
+    reach the bus voltage, so the panel is not delivering power.
+  likely_causes:
+    - Broken cell interconnect, solder joint or harness/connector between panel and EPS
+    - Failed blocking diode or panel input channel on the EPS board
+    - Voltage-sense channel failure (check whether panel current and temperature still respond)
+  first_checks:
+    - Confirm it persists across several orbits and captures
+    - Check whether the panel temperature still rises in sunlight (lit but not producing points to an electrical fault, not attitude)
+    - Check the panel current channel for a frozen value (sensor vs. power-path fault)
+  operator_actions:
+    - Remove the panel from the power budget and re-plan duty cycles for N-1 panels
+    - Watch eclipse depth of discharge and minimum battery voltage more closely
+
+panel_degradation:
+  title: Solar panel output degraded
+  subsystem: Solar array
+  default_severity: warning
+  description: >
+    The panel's peak voltage in sunlight stays well below its siblings' peak (below the
+    configured ratio), so it delivers only part of its expected power.
+  likely_causes:
+    - Loss of one cell in the panel's series string (BIRDS panels use two cells in series, so roughly half the voltage)
+    - Cracked or partially shorted cells, coverglass damage, contamination
+    - Increased series resistance in the panel harness
+  first_checks:
+    - Trend the panel's sunlit peak voltage over time (sudden step vs. slow decline)
+    - Compare panel current at similar sun angles with the other panels
+  operator_actions:
+    - Derate the panel in the power budget
+    - Keep monitoring for progression to open circuit
+
+stuck_sensor:
+  title: Frozen telemetry reading
+  subsystem: EPS telemetry / sensors
+  default_severity: warning
+  description: >
+    A panel voltage or current reading stays flat above its dark level for a long sunlit
+    window while the other panels swing as the satellite rotates.
+  likely_causes:
+    - Frozen ADC channel or analogue multiplexer
+    - Current-sense amplifier (LMP8640) failure or loss of its supply
+    - On-board software packing a stale value
+  first_checks:
+    - Check whether related channels (same panel's voltage/temperature) still respond
+    - "Look at the raw hex value: a constant code points at the acquisition chain"
+  operator_actions:
+    - Mark the channel as unreliable for detectors until resolved
+
+battery_overcurrent_discharge:
+  title: Battery discharge current spike
+  subsystem: Battery / power distribution
+  default_severity: warning
+  description: >
+    Battery discharge current well above the normal eclipse load (~250 mA). Repeating
+    pulses at a regular interval usually come from a scheduled load.
+  likely_causes:
+    - High-power load switched on (radio transmission, payload, heater)
+    - Single-event latch-up in a subsystem drawing excess current
+    - Short or partial short on a distribution line
+  first_checks:
+    - Correlate the timing with the operations schedule (downlink, payload, mission mode)
+    - Check whether the battery voltage sags at the same time and recovers afterwards
+    - Check whether the spike repeats at the same orbital phase in other captures
+  operator_actions:
+    - If unplanned and repeating, power-cycle the suspected subsystem
+    - Reduce simultaneous high loads during eclipse
+
+battery_overcurrent_charge:
+  title: Battery charge current above limit
+  subsystem: Battery charger
+  default_severity: warning
+  description: Charge current beyond what the NiMH pack should accept.
+  likely_causes:
+    - Charge regulator failure
+    - Battery current sensor (ACS722) offset or fault
+  first_checks:
+    - Check battery temperature and voltage at the same time
+  operator_actions:
+    - Limit charge current if the EPS allows it
+
+charge_path_fault:
+  title: Battery not charging in sunlight
+  subsystem: Battery charger / power path
+  default_severity: warning
+  description: >
+    The panels are producing current, but the battery keeps discharging for minutes.
+  likely_causes:
+    - Charge regulator or power-path switch failure
+    - Load demand above generation (power budget negative)
+    - Battery current sensor fault
+  first_checks:
+    - Compare total panel power with the estimated load
+    - Check whether the battery voltage is at its 4.2 V charge limit (full battery, charger tapering)
+  operator_actions:
+    - Shed non-essential loads; consider safe mode if repeated
+
+battery_undervoltage:
+  title: Battery voltage low
+  subsystem: Battery
+  default_severity: warning
+  description: Battery voltage below the operating margin (3.85 V for the 3S NiMH pack).
+  likely_causes:
+    - Deep discharge from a high load during eclipse
+    - Capacity fade of the NiMH cells
+    - High internal resistance (voltage sag under load)
+  first_checks:
+    - Check for a concurrent discharge current spike (sag vs. low state of charge)
+    - Trend minimum eclipse voltage across captures
+  operator_actions:
+    - Reduce eclipse loads; review low-voltage safe-mode threshold
+
+panel_over_temperature:
+  title: Solar panel over-temperature
+  subsystem: Solar array / thermal
+  default_severity: warning
+  description: Panel temperature above the healthy range seen across the fleet (~50 °C).
+  likely_causes:
+    - Slower spin or attitude change leaving one face in the Sun for longer
+    - High beta angle season (little or no eclipse)
+    - Temperature sensor fault (check neighbours)
+  first_checks:
+    - Check how long that face stayed lit (panel current) before the peak
+    - Compare with the other panels' temperatures and with the eclipse fraction
+  operator_actions:
+    - Note the reduced cell efficiency at high temperature in the power budget
+
+battery_cold_charging:
+  title: Battery charging below 0 °C
+  subsystem: Battery / thermal
+  default_severity: warning
+  description: NiMH cells should not be charged below about 0 °C.
+  likely_causes:
+    - Cold battery after a long eclipse; heater off or failed
+  first_checks:
+    - Check battery heater status and battery temperature trend
+  operator_actions:
+    - Enable the battery heater or delay charging
+
+battery_over_temperature:
+  title: Battery over-temperature
+  subsystem: Battery / thermal
+  default_severity: warning
+  description: Battery temperature above 40 °C.
+  likely_causes:
+    - Overcharge, high discharge current, or heater stuck on
+  first_checks:
+    - Check charge current and heater status
+  operator_actions:
+    - Reduce charge or load current
+
+extended_eclipse:
+  title: Eclipse longer than physically expected
+  subsystem: Orbit geometry / sensing
+  default_severity: warning
+  description: Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min).
+  likely_causes:
+    - Panels or their sensing failed (darkness that is not an eclipse)
+    - Attitude or deployment problem
+  first_checks:
+    - Compare with the predicted eclipse from the orbit (TLE) for that date
+  operator_actions:
+    - Treat as a possible power-generation failure
+
+no_eclipse_observed:
+  title: No eclipse in about one orbit of data
+  subsystem: Orbit geometry / operations
+  default_severity: info
+  description: >
+    No eclipse seen during a capture of about one orbit or more. This can be legitimate in
+    high beta-angle seasons, so it is informational.
+  likely_causes:
+    - High beta angle (orbit plane close to the Sun direction)
+    - Ground or special-mode data rather than on-orbit telemetry
+  first_checks:
+    - Compute the beta angle for the date from the TLE
+    - Check whether the battery shows a normal charge/discharge cycle
+  operator_actions:
+    - None if geometry explains it
+
+out_of_family:
+  title: Reading outside its normal range
+  subsystem: Depends on channel
+  default_severity: warning
+  description: >
+    The value is outside the range learned from healthy captures for this satellite and
+    illumination state, and no more specific rule explains it.
+  likely_causes:
+    - Early sign of one of the specific faults above
+    - Unusual but legitimate operating condition
+  first_checks:
+    - Look at related channels at the same time
+  operator_actions:
+    - Investigate; add a specific rule if it recurs

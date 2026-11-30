@@ -1,0 +1,160 @@
+{
+  "protocol": "11 authored retrieval wiring probes; not an expert-labelled answer-quality benchmark",
+  "sop_recall_at_6": 1.0,
+  "cases": [
+    {
+      "query": "one solar panel has near zero voltage while other faces are lit",
+      "expected_sop": "EPS-PANEL-OPEN-CIRCUIT",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-PANEL-OPEN-CIRCUIT-C000",
+        "NASA-SOA-2026-P0166-C002",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C000",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C001",
+        "EPS-PANEL-OPEN-CIRCUIT-C001"
+      ]
+    },
+    {
+      "query": "one panel peak voltage is half of its siblings",
+      "expected_sop": "EPS-PANEL-DEGRADATION",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-PANEL-DEGRADATION-C000",
+        "NASA-FM-DRAFT2-P0099-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C002",
+        "EPS-PANEL-DEGRADATION-C001",
+        "EPS-PANEL-OPEN-CIRCUIT-C000",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C001"
+      ]
+    },
+    {
+      "query": "a telemetry voltage reading is frozen while neighbouring panels rotate",
+      "expected_sop": "EPS-STUCK-SENSOR",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-STUCK-SENSOR-C000",
+        "NASA-SOA-2026-P0045-C002",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C003",
+        "EPS-STUCK-SENSOR-C001",
+        "EPS-PANEL-OPEN-CIRCUIT-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C000"
+      ]
+    },
+    {
+      "query": "battery current pulses during eclipse and voltage sags",
+      "expected_sop": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+        "NASA-SOA-2026-P0241-C000",
+        "EPS-BATTERY-OVERCURRENT-DISCHARGE-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C004",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C002",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C005"
+      ]
+    },
+    {
+      "query": "battery is discharging despite strong solar supply in sunlight",
+      "expected_sop": "EPS-CHARGE-PATH-FAULT",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-CHARGE-PATH-FAULT-C000",
+        "NASA-SOA-2026-P0056-C000",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C006",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C002",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C005"
+      ]
+    },
+    {
+      "query": "battery voltage below operating margin during discharge",
+      "expected_sop": "EPS-BATTERY-UNDERVOLTAGE",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-BATTERY-UNDERVOLTAGE-C000",
+        "NASA-SOA-2026-P0058-C000",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C005",
+        "EPS-BATTERY-OVERCURRENT-DISCHARGE-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C004",
+        "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000"
+      ]
+    },
+    {
+      "query": "one solar panel temperature is unusually hot compared with other faces",
+      "expected_sop": "EPS-PANEL-OVER-TEMPERATURE",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-PANEL-OVER-TEMPERATURE-C000",
+        "NASA-SOA-2026-P0238-C000",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C000",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C001",
+        "EPS-PANEL-OVER-TEMPERATURE-C001"
+      ]
+    },
+    {
+      "query": "battery temperature above forty degrees heater charging",
+      "expected_sop": "EPS-BATTERY-OVER-TEMPERATURE",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-BATTERY-COLD-CHARGING-C000",
+        "NASA-SOA-2026-P0241-C000",
+        "EPS-BATTERY-OVER-TEMPERATURE-C000",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C007",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C002",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C001"
+      ]
+    },
+    {
+      "query": "battery charging below zero degrees",
+      "expected_sop": "EPS-BATTERY-COLD-CHARGING",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-BATTERY-COLD-CHARGING-C001",
+        "NASA-SOA-2026-P0166-C004",
+        "EPS-BATTERY-COLD-CHARGING-C000",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C002",
+        "BIRDS-NOTE-BIRDS_EPS_SYSTEM-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C006"
+      ]
+    },
+    {
+      "query": "all panels read dark longer than the expected eclipse",
+      "expected_sop": "EPS-EXTENDED-ECLIPSE",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-EXTENDED-ECLIPSE-C000",
+        "NASA-SOA-2026-P0430-C004",
+        "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C001",
+        "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+        "EPS-EXTENDED-ECLIPSE-C001",
+        "EPS-OPS-UNKNOWN-C000"
+      ]
+    },
+    {
+      "query": "missing measurements cannot distinguish faulty sensor from failed panel",
+      "expected_sop": "EPS-OPS-UNKNOWN",
+      "sop_in_top6": true,
+      "source_page_present": true,
+      "chunks": [
+        "EPS-OPS-UNKNOWN-C000",
+        "NASA-SOA-2026-P0173-C000",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C001",
+        "EPS-PANEL-OPEN-CIRCUIT-C001",
+        "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C003",
+        "EPS-PANEL-OPEN-CIRCUIT-C000"
+      ]
+    }
+  ]
+}

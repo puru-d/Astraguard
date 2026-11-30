@@ -1,0 +1,8 @@
+detector,mode,fault_runs,recall,attribution_acc,median_delay_min,precision,benign_runs,benign_false_alarm_rate,false_alarms_per_run,recall_subtle,q,min_duration_s
+rules,rules,266,0.921,1.0,8.48,1.0,42,0.0,0.0,0.625,,
+virtual,standalone,266,0.741,0.883,5.67,0.97,42,0.167,0.023,0.464,0.999,300.0
+virtual,hybrid,266,0.94,0.984,8.49,0.997,42,0.024,0.003,0.714,0.99,600.0
+pca,standalone,266,0.489,0.938,2.17,1.0,42,0.0,0.0,0.054,0.99,300.0
+pca,hybrid,266,0.921,1.0,8.48,1.0,42,0.0,0.0,0.625,0.99,300.0
+iforest,standalone,266,0.064,0.294,0.5,0.467,42,0.071,0.078,0.071,0.995,120.0
+iforest,hybrid,266,0.921,1.0,8.48,0.964,42,0.071,0.039,0.625,0.99,300.0

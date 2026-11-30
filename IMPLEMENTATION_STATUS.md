@@ -1,40 +1,30 @@
-# Implementation handoff — 12 November 2026
+# Current implementation status
 
-## Start the application
+The current application is **BIRDS EPS v2 with retrieval v3**. The supported user experience is the local Python/FastAPI website.
 
-Run `sh scripts/run_local.sh` from this project folder and open http://127.0.0.1:8000.
+## Implemented and verified
 
-The OpenAI key is configured locally. Server processes launched for verification were stopped after checking. The key is not included in source, reports, exported website assets or the private Sites publication.
+- Public BIRDS workbook/processed inputs and saved models are included for a normal clone.
+- Prefix-only cleaning, eighteen measured channels and 43 current/history/context features feed engineering rules and eighteen learned virtual sensors.
+- The supplied hybrid results reproduced; retraining with the past-only load feature retained the recorded batch metrics.
+- Continuous recorded playback, a scrolling chart, Pause/Resume, request serialization, investigation/approval freezing and stale-plan protection are implemented.
+- Deterministic, OpenAI RAG and bounded Deep Agents modes use observed evidence, citable retrieval and independent policy checks. Approval and simulated outcomes are audited locally.
+- Semantic retrieval, preserved BM25 + TF-IDF, and BM25 + embeddings are implemented. The 52-query development comparison selected semantic as default; all methods and misses remain inspectable.
+- A checksum-bound local embedding index and query cache avoid a separate vector database service. Runtime fallback identifies the method actually used.
+- LangSmith parent/tool/model tracing is optional. Deterministic and OpenAI RAG traces were uploaded and read back during verification; keys and hidden experiment objects are excluded.
+- Recorded checks: 49 Python tests and six JavaScript replay-control tests passed. Detector/core contribution tests separately recorded 117 passes; their original Streamlit UI/demo suite was excluded. HTTP, syntax, DOM-reference and artifact/secret checks passed.
 
-## What was completed
+## Boundaries and remaining work
 
-- Twelve real telemetry arrays (train/test for six channels), original anomaly labels and a provenance/hash manifest.
-- Two cached NASA references, eight synthetic Aurora-1 procedures and actual section retrieval.
-- Training scripts and seven saved model artifacts, with a separate model for simulated telemetry.
-- A seeded energy-balance simulator with deployment, attitude and payload faults, plus normal/eclipsed and ambiguous cases.
-- Rules, fixed-context OpenAI RAG and bounded Deep Agents investigator modes.
-- Independent policy checks, clone-only previews, explicit approval/rejection, stale/replay protection, persistence and measured post-action stabilization.
-- A connected local website, frozen benchmark, evaluation scripts, raw model/tool traces and explanatory documentation.
-- A private static experiment explorer at https://astraguard-t05-lab.sociableball4.chatgpt.site using the Sites skill. It hosts measured artifacts, not a live Python server.
+- Interactive browser/responsive visual QA and a Docker image build remain unverified in this environment.
+- No hosted live EPS backend was deployed. The separate static explorer remains an earlier Aurora artifact.
+- Fault injections, applicability rules, operating limits and response effects are project assumptions. A mitigation/recovery result does not prove physical repair or flight-command effectiveness.
+- The first-alert workflow probe retains missed/ambiguous cases. Retrieval's source-passage coverage is weaker than its SOP routing.
+- A large unbiased end-to-end agent comparison, repeated-run study under the current semantic retriever, and expert-reviewed retrieval/answer-faithfulness labels have not been completed.
+- Final course report, slides and current demo recording require preparation/review; the submission checklist is in [PRESENTATION_GUIDE.md](docs/PRESENTATION_GUIDE.md).
 
-## Validation performed
+## Read next
 
-18 automated tests passed. The JavaScript bundle passed a syntax check. The local HTTP health endpoint confirmed the saved detector and configured OpenAI model. Genuine Deep Agents smoke runs completed an approved recovery and an ambiguity escalation. The two live modes were evaluated on all 50 frozen cases (100 trials), followed by 36 fresh repeated trials across six representative configurations. All provider trials in these two experiments completed without provider errors.
+[README](README.md) → [setup](docs/SETUP.md) → [pipeline walkthrough](docs/PIPELINE_WALKTHROUGH.md) → [evaluation](docs/EVALUATION.md) → [validation](docs/EPS_VALIDATION.md).
 
-The published explorer's deployment-generated screenshot was visually inspected. Full interactive browser and mobile QA were unavailable because no browser connection existed. The Docker recipe is supplied but was not built or tested.
-
-## Initial findings
-
-| Mode | Diagnosis / 50 cases | End-to-end task success | Blocked policy-invalid plans |
-| --- | ---: | ---: | ---: |
-| Rules baseline | 100% | 90% | 0 |
-| OpenAI RAG | 100% | 90% | 0 |
-| OpenAI Deep Agents | 100% | 76% | 6 |
-
-Deep Agents consistency: 4/6 representative groups; RAG: 6/6. Each group contains three runs; repeated cases are not new independent cases.
-
-The first real-data detector is weak (macro F1 0.033 against 0.058 for the robust-threshold comparator). These results are retained rather than replaced by optimistic claims. See `docs/RESULTS_AND_NEXT_STEPS.md` for interpretation and the next experiments.
-
-## What remains for the final capstone
-
-Improve and confirm detector performance using development-only data; measure whether agent iteration adds value on justified harder cases; score retrieval/citation support; choose Python-capable remote hosting with authentication; perform browser/mobile QA; and prepare a final rehearsed presentation with actual contribution records. The implementation is a working first version, not evidence of operational spacecraft readiness.
+Additional references: [retrieval comparison](docs/RETRIEVAL_COMPARISON.md), [LangSmith setup](docs/LANGSMITH.md), [migration](docs/EPS_MIGRATION.md), [source credits](docs/THIRD_PARTY.md). Earlier Aurora notes remain in [LEGACY_IMPLEMENTATION_STATUS.md](docs/LEGACY_IMPLEMENTATION_STATUS.md).

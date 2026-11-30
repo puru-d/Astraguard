@@ -1,0 +1,7 @@
+{
+  "default_method": "semantic",
+  "selected_using": "dev queries only",
+  "comparison_report": "reports/retrieval_comparison_v3.json",
+  "benchmark_sha256": "733eb90c5d7e7a1c4d0a66786206a772c54b6030aedb51601133a97b73da8948",
+  "corpus_sha256": "2ff29edaab9e70867d55cf5dee5fb0f884aeec1f5d4edaef533a9c67c566eda6"
+}

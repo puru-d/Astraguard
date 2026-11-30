@@ -1,0 +1,10 @@
+rule_id,alarms,inside_a_fault,share_inside_fault,on_harmless_runs
+band,86,86,1.0,0
+dead_panel,38,38,1.0,0
+degraded_panel,36,36,1.0,0
+battery_undervoltage,35,35,1.0,0
+battery_overcurrent,28,28,1.0,0
+not_charging_in_sun,28,28,1.0,0
+panel_over_temperature,28,28,1.0,0
+stuck_sensor,26,26,1.0,0
+eclipse_duration,16,16,1.0,0

@@ -1,0 +1,13 @@
+scenario,runs,recall,attribution_acc,median_delay_min,runs_with_false_alarm,detected_as
+battery_temp_drift,28,0.643,1.0,22.04,0.0,out_of_family
+charge_path_fault,28,1.0,1.0,0.0,0.0,charge_path_fault
+control,14,,,,0.0,
+current_gain_error,28,0.607,1.0,25.5,0.0,out_of_family
+deep_discharge,28,1.0,1.0,15.25,0.0,battery_undervoltage
+degradation,28,1.0,1.0,9.5,0.0,panel_degradation
+extended_eclipse,16,1.0,1.0,0.0,0.0,extended_eclipse
+open_circuit,28,1.0,1.0,9.695,0.0,panel_open_circuit
+overcurrent_pulses,28,1.0,1.0,0.0,0.0,"battery_overcurrent_discharge,battery_undervoltage"
+panel_overheat,28,1.0,1.0,4.72,0.0,panel_over_temperature
+partial_solar_eclipse,28,,,,0.0,
+stuck_sensor,26,1.0,1.0,13.885,0.0,stuck_sensor

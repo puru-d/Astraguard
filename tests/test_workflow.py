@@ -118,7 +118,7 @@ def test_live_mode_without_key_fails_explicitly(monkeypatch):
         investigate(sim, {}, "deepagents")
 
 def test_api_routes_and_validation(tmp_path, monkeypatch):
-    from astraguard import api
+    from astraguard import legacy_api as api
     monkeypatch.setattr(api, "service", IncidentService(Store(tmp_path / "api.sqlite")))
     client = TestClient(api.app)
     assert client.get("/").status_code == 200

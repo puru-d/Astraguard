@@ -1,0 +1,5 @@
+step,what,recall,precision,benign_false_alarm_rate,median_delay_min,f1
+1. Physics rules only,10 rules about how the hardware behaves (no learned ranges),0.789,1.0,0.0,5.48,0.882
+2. + normal-range rule,readings outside the ranges learned per satellite and sun/shadow,0.921,1.0,0.0,8.48,0.959
+3. + ML (virtual sensors),ML alarms only where no rule fired,0.94,0.997,0.024,8.49,0.968
+"4. Live, data so far only","rules on the data received so far, confirmed alarms",0.921,,0.0,9.79,

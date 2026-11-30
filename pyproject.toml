@@ -1,9 +1,19 @@
 [project]
 name = "astraguard"
-version = "0.1.0"
-description = "Evaluated spacecraft anomaly investigation in a declared simulator"
+version = "2.0.0"
+description = "BIRDS EPS telemetry replay, hybrid detection and operator-reviewed investigation"
 requires-python = ">=3.11"
-dependencies = ["numpy", "scikit-learn", "joblib", "fastapi", "uvicorn", "httpx", "beautifulsoup4", "python-dotenv", "deepagents", "langchain-openai"]
+dependencies = ["numpy", "scikit-learn", "joblib", "fastapi", "uvicorn", "httpx", "beautifulsoup4", "python-dotenv", "deepagents", "langchain-openai", "openai", "langsmith>=0.14.17", "pandas>=2.2,<3", "openpyxl>=3.1", "pyarrow>=15", "pyyaml>=6", "rank-bm25>=0.2", "pypdf>=4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["astraguard", "scripts", "eps_guard"]
+
+[tool.setuptools.package-dir]
+eps_guard = "eps_guard_v/src/eps_guard"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

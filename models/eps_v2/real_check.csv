@@ -1,0 +1,7 @@
+detector,mode,q,min_duration_s,known_fault_captures_flagged,ml_events_on_normal_captures,normal_captures_with_ml_event
+virtual,standalone,0.999,300,5/5,2,2
+virtual,hybrid,0.99,600,0/5,0,0
+pca,standalone,0.99,300,5/5,4,4
+pca,hybrid,0.99,300,0/5,0,0
+iforest,standalone,0.995,120,1/5,4,3
+iforest,hybrid,0.99,300,0/5,2,2

@@ -1,3 +1,5 @@
+> Archived Aurora v1 experiment documentation. The primary application is now BIRDS EPS v2; see [EPS_MIGRATION.md](EPS_MIGRATION.md) and [EPS_RAG.md](EPS_RAG.md). These earlier results remain preserved.
+
 # First implementation results and next steps
 
 These results are from the initial frozen v1 protocol, before any test-informed tuning.

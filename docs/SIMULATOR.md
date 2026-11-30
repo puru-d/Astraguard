@@ -1,3 +1,5 @@
+> Archived Aurora v1 experiment documentation. The primary application is now BIRDS EPS v2; see [EPS_MIGRATION.md](EPS_MIGRATION.md) and [EPS_RAG.md](EPS_RAG.md). These earlier results remain preserved.
+
 # Aurora-1 simulator specification v1
 
 This is a deliberately simplified, seeded energy model, not a flight-dynamics or operational spacecraft model. NASA references in `knowledge/references/manifest.json` support general context. All numbers and command semantics below are team-defined simulation assumptions.

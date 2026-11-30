@@ -1,0 +1,13 @@
+scenario,rules,virtual/standalone,virtual/hybrid,pca/standalone,pca/hybrid,iforest/standalone,iforest/hybrid
+battery_temp_drift,0.643,0.536,0.679,0.071,0.643,0.071,0.643
+charge_path_fault,1.0,1.0,1.0,1.0,1.0,0.036,1.0
+control,,,,,,,
+current_gain_error,0.607,0.393,0.75,0.036,0.607,0.071,0.607
+deep_discharge,1.0,1.0,1.0,0.143,1.0,0.071,1.0
+degradation,1.0,0.821,1.0,0.75,1.0,0.071,1.0
+extended_eclipse,1.0,1.0,1.0,0.562,1.0,0.0,1.0
+open_circuit,1.0,1.0,1.0,1.0,1.0,0.179,1.0
+overcurrent_pulses,1.0,0.429,1.0,0.964,1.0,0.036,1.0
+panel_overheat,1.0,0.929,1.0,0.0,1.0,0.071,1.0
+partial_solar_eclipse,,,,,,,
+stuck_sensor,1.0,0.385,1.0,0.385,1.0,0.0,1.0

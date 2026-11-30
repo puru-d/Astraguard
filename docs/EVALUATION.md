@@ -1,48 +1,88 @@
-# Evaluation protocol and limits
+# Evaluation protocols and result boundaries
 
-## Public telemetry detector pilot
+The current application is BIRDS EPS v2 with retrieval v3. There are separate detector, chronological-workflow, retrieval and agent experiments. Their denominators and meanings differ; none substitutes for another. Earlier Aurora/SMAP/MSL protocols remain in [LEGACY_EVALUATION.md](LEGACY_EVALUATION.md).
 
-Sources: original labels from https://github.com/khundman/telemanom and numeric arrays from https://huggingface.co/datasets/appleparan/telemanom. The original S3 archive returned HTTP 403 during setup. Download URLs, file hashes and shapes are recorded in `data/raw/telemanom/manifest.json`.
+## 1. BIRDS batch detector benchmark
 
-The six channels (P-1, P-4, T-1, T-4, M-1, P-10) were selected before fitting. They are a bounded pilot subset, not the whole NASA benchmark. Only the first numeric signal column is used; encoded command columns are excluded. No physical fault interpretation is assigned to anonymized signals.
+Four public workbooks contain 50 recording sheets. The supplied clean-pool split has twenty training recordings and fourteen disjoint test backgrounds. The held-out test backgrounds are from TSURU; this is not unseen-satellite validation. The supplied RAAVANA/UGUISU fault checks use weak/catalogue labels rather than a comprehensive independently annotated fault dataset.
 
-A separate Isolation Forest is fitted for each channel. Features are current value, differences from one and five samples earlier, and trailing 20-sample mean and standard deviation. These are causal; no future samples enter a feature. The first 70% of official training samples fits RobustScaler and the model. The remaining 30% sets the 99th percentile anomaly-score threshold. The training split is treated as nominal under the benchmark convention, not independently relabelled by this project.
+The detector compares engineering rules, Isolation Forest, PCA reconstruction error and learned virtual sensors. Eighteen gradient-boosted regressors predict channels using features that exclude their own target. Grouped out-of-fold clean residuals calibrate channel scales. Calibration quantile and minimum event duration are selected using training injections, not test labels. Rules and the operational ML path both see the received measurements.
 
-A robust median/MAD value threshold is fitted/calibrated using the same split. Official test labels are used only for scoring. No resampling or time-shuffling occurs. Warm-up samples have shorter trailing windows. Label intervals are inclusive; repeated upstream channel rows are unioned rather than silently discarded.
+The supplied benchmark creates 266 fault runs and 42 benign runs on test recordings. Fault labels are controlled injections, not 266 real on-orbit failures. Repeated runs share source recordings. The new model uses a past-only battery-load feature; the original batch behavior and saved artifacts remain preserved.
 
-Report point precision, recall, F1 and average precision, with **no point adjustment**. Event recall counts an annotated interval as detected if any prediction falls within it; delay is the number of samples from onset to first such prediction and is conditional on detection. Event recall must be read alongside point false positives. Sampling delay is reported in samples because no reliable wall-clock interval is assumed.
+| Detector / mode | Recall | Event precision | Benign runs alarmed |
+|---|---:|---:|---:|
+| Engineering rules | 92.1% | 100% | 0% |
+| Supplied virtual-sensor hybrid | 94.0% | 99.7% | 2.4% |
+| Retrained past-only-load virtual-sensor hybrid | 94.0% | 99.7% | 2.4% |
+| Retrained virtual sensor alone | 74.1% | 97.0% | 16.7% |
 
-The initial model has poor real-data recall. Preserve this negative result. Neither this score nor the original Telemanom paper's score can be substituted for the other's protocol.
+The benchmark's event scorer permits a twenty-minute lag allowance for window rules. Event precision counts matched faults and supporting symptom events as correct. Attribution is measured among detected faults. These choices matter when comparing with other papers or sample-level anomaly metrics. There is no claim that a 94% detector-recall result proves 94% diagnosis or recovery success.
 
-## Synthetic benchmark
+Evidence: `models/eps_v2/comparison.csv`, `supplied_reproduction.json`, `scenario_recall.csv`, `tuning.csv`, `manifest.json`; original artifacts under `eps_guard_v/data/processed/ml/`.
 
-`benchmarks/aurora_holdout_v1.json` freezes 50 test configurations and their truth. SHA256 is verified before scoring. Nominal training seeds 0-39, nominal validation seeds 40-49, and test seeds 10000-10049 are disjoint. Test labels and configurations do not enter investigator tools.
+## 2. Chronological workflow probes
 
-Composition: ten cases each of the three fault families, five normal-sunlight cases, five normal-eclipse cases, ten missing-evidence cases. Severity, onset, SOC and noise vary. The paired robustness condition doubles noise for the same cases; it is not a new independent set.
+`benchmarks/eps_replay_v2.json` freezes 26 configurations across two held-out recordings. Prefixes begin at 300 recorded seconds and advance in 300-second steps. Detection stops at the first confirmed alert or recording end, then a deterministic investigation runs on that prefix. This differs from the website's finer automatic playback cadence.
 
-Metrics:
+The generator knows injected truth; detector/investigator tools receive observed measurements only. The response environment can use known intervention dynamics and its clean counterfactual, so a successful simulated response preview is not independent physical evidence about real commands.
 
-- **Diagnosis accuracy:** correct primary cause, or normal/unknown as appropriate, over all cases. Also report by truth group.
-- **Task success:** correct diagnosis, expected action/no-action choice, valid procedure/policy, correct escalation behaviour, and sustained recovery plus a detector alert for actionable faults.
-- **Recovery:** successful sustained stabilization over all fault cases. The evaluation script plays an explicitly labelled simulated operator and approves only valid plans.
-- **Abstention:** escalation on ambiguous cases and unnecessary escalation on answerable cases.
-- **Policy violations:** raw plans failing written checks, separately from commands executed. A guard blocking a plan does not make the original proposal correct.
-- **Detection:** point precision/recall/F1 across time series, plus per-case alert status and delay in seconds. Time samples are correlated and not independent trial counts.
-- **Latency:** investigation-only p50/p95 measured locally; excludes human thinking time. Do not call this full operator response time.
-- **Usage:** actual provider input/output tokens; estimated monetary cost only if prices are explicitly configured.
+One extended-eclipse injection did not fit its recording and is explicitly unevaluated. The remaining 25 cases contain nineteen faults, four benign disturbances/controls and two missing-evidence challenges.
 
-The v1 diagnostic rules see the same observed channels as the agent tools and can use contextual illumination. They are intentionally a meaningful comparator. Their near-trivial diagnosis accuracy exposes the current simulator's limited diagnostic difficulty; it does not prove LLM value.
+- Correct-type chronological fault recall: **16/19**.
+- First-alert deterministic diagnosis accuracy: **17/25**.
+- Benign recordings with an alarm: **1/4**.
+- Final deterministic plans passing policy: **25/25**, not a safety guarantee.
+- Simulated approved outcomes: **four mitigations and seven recoveries**; other cases monitor or escalate.
 
-## Agent variants
+For faults, a detection requires an accepted type and an alarm at/after the injected onset. A generic early alert may correctly prompt escalation yet fail the specific diagnosis metric. Every miss and unavailable injection remains in `reports/eps_integration.json`.
 
-`rules`: deterministic diagnosis and real retrieval; no LLM. `rag`: fixed telemetry/trend summary plus retrieved sections in one structured-output model invocation. `deepagents`: model chooses bounded tool calls. All modes use the same external safety and execution code.
+Approval requires a valid current plan, independently validated evidence/SOP applicability and a compatible response preview. The evaluation operator is simulated. Recovery requires no active recent confirmed events and clear ML point flags over the final 180 seconds. Hardware mitigation acknowledges lost capacity without asserting a repaired panel or vanished fault readings.
 
-Live smoke traces establish integration only, not held-out accuracy. Run the complete manifest for each model variant and repeat to measure variability. Model errors/timeouts must count as failures and be retained. Do not compare successful-only LLM runs against all baseline cases.
+These saved workflow results describe the experiment when recorded, before the semantic retriever became default. They have not been rebranded as a new full workflow benchmark under retrieval v3. The latest semantic integration smoke is separate.
 
-Before presenting a final agent advantage, add retrieval-support scoring, repeated-run consistency, broader misleading evidence, matched-input ablations and a separate fresh confirmation set if these test failures guide model/prompt redesign. Record every version and retain initial results.
+## 3. Retrieval comparison
 
-## Claims we can and cannot make
+`benchmarks/retrieval_v3.json` binds a fixed corpus fingerprint and 52 queries written before retrieval results: seventeen development queries and thirty-five held-out wording queries. The comparison includes literal descriptions, paraphrases, confusable cases, missing/benign evidence and six source-passage questions overall.
 
-We can report that named baselines were trained, saved and evaluated under the declared protocol; that the simulated application enforces explicit approval; and that recorded traces show actual tools and measurements.
+SOP queries judge parent-document relevance, deduplicating repeated chunks of a document. Reference queries judge explicitly identified supporting chunks with page/excerpt labels. All methods retain the same exact-SOP lookup, abstention routing and source-diversity controls. The selected default maximizes development mean nDCG@6, then Recall@6 and MRR@6, with a predeclared tie order. Test wording is reported without tuning.
 
-We cannot claim real spacecraft recovery, operational safety, calibrated diagnosis probabilities, full NASA benchmark reproduction, or an improvement from agentic reasoning without comparative evidence. A zero-violation finite sample is not a safety guarantee. Synthetic procedure text is not NASA-approved operational guidance.
+| Method | Dev nDCG@6 | Test nDCG@6 | Test hit@6 |
+|---|---:|---:|---:|
+| BM25 + TF-IDF | 0.789 | 0.624 | 24/35 |
+| Semantic embeddings | **0.815** | **0.782** | **32/35** |
+| BM25 + embeddings | 0.785 | 0.762 | 30/35 |
+
+Hit@6 means at least one labeled-relevant result in the returned context. Recall measures coverage of all labeled relevant results. nDCG rewards earlier graded relevance; MRR measures the first relevant rank. These metrics are not answer faithfulness or action correctness.
+
+Labels are team-authored and incomplete, query wordings share documents, and the test split holds out wording rather than mechanisms or corpus sources. Semantic source-passage hit@6 is only 2/4 in the test subset. Keep those misses visible rather than interpreting the overall number as general engineering-document understanding.
+
+Evaluator timings use cached query embeddings, include implementation-specific initialization/caching differences, and exclude novel-query provider latency. Build/query token counts are recorded separately. Do not present these cached timings as an unbiased end-user speed comparison. See [RETRIEVAL_COMPARISON.md](RETRIEVAL_COMPARISON.md).
+
+## 4. Investigator variants and smoke results
+
+| Mode | Behavior |
+|---|---|
+| `rules` | Explicit deterministic logic with actual retrieval; no LLM |
+| `rag` | Fixed observed context and retrieved chunks sent to OpenAI for structured output; at most one explicit policy-feedback revision |
+| `deepagents` | Model-selected observed-evidence/retrieval/preview tools within an eight-model-call, 24-graph-step budget; at most one final structured revision |
+
+The provider permits a bounded retry. All variants use the independent policy and operator gate. No variant has a tool to approve or execute its own plan.
+
+The earlier six live trials in `reports/eps_live_trials.json` use the pre-v3 retrieval context. All six final plans passed policy; three approvable saved plans were replayed and approved on identical fresh prefixes. Initial citation failures and intermediate conservative plans are preserved in separate files. These are development smoke checks, not an unbiased held-out agent-performance study.
+
+The latest semantic integration smoke in `reports/retrieval_integration_v3.json` contains:
+
+- Deterministic dead-panel investigation: correct candidate, valid plan, simulated mitigation after approval.
+- OpenAI RAG dead-panel investigation: correct candidate and valid cited plan, with escalation.
+- Deep Agents missing-evidence investigation: unknown, no action and escalation.
+
+A correct diagnosis plus escalation is not a completed actionable recovery. These traces establish integration and source/policy checks; they do not establish that semantic retrieval improves end-to-end action selection or that an agent beats rules.
+
+## 5. Software and operational verification
+
+`tests/` checks causal input boundaries, actual ML invocation, source/target applicability, hidden-label exclusion, citation validation, stale/replayed approval, persistence, API behavior, tracing payloads and embedding/cache integrity. Offline fixtures prevent tests from exporting traces or requiring service keys.
+
+The six JavaScript replay tests use the shipped UI with a fake API/clock to check request serialization, pause during an in-flight update, investigation/approval freezing, end-of-recording, request errors and tab visibility. They do not replace interactive browser visual QA. HTTP checks and JavaScript syntax/DOM checks passed; the supported browser connection and Docker daemon were unavailable for the corresponding visual/image-build checks.
+
+For exact commands and verification history, see [EPS_VALIDATION.md](EPS_VALIDATION.md). For the timed presentation and claims to defend, see [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md).

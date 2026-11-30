@@ -1,0 +1,56 @@
+{
+  "version": "birds-eps-causal-v2",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.4",
+  "pandas": "2.3.3",
+  "feature_count": 43,
+  "feature_mode": "causal load estimate; chronological prefix preprocessing in service",
+  "split": {
+    "train": [
+      "NEPALISAT_2020-11-25",
+      "NEPALISAT_2021-04-10",
+      "TSURU_2021-03-28",
+      "TSURU_2021-04-27",
+      "TSURU_2021-05-06",
+      "TSURU_2021-05-13",
+      "TSURU_2021-05-28",
+      "TSURU_2021-06-17",
+      "TSURU_2021-08-22",
+      "TSURU_2021-09-03",
+      "TSURU_2021-09-19",
+      "TSURU_2021-09-25",
+      "TSURU_2021-10-15",
+      "TSURU_2021-10-26",
+      "TSURU_2021-11-02",
+      "TSURU_2021-11-16",
+      "TSURU_2021-11-22",
+      "TSURU_2021-11-27",
+      "TSURU_2021-12-07",
+      "TSURU_2022-01-02"
+    ],
+    "test": [
+      "TSURU_2021-03-31",
+      "TSURU_2021-04-20",
+      "TSURU_2021-06-01",
+      "TSURU_2021-06-11",
+      "TSURU_2021-06-25",
+      "TSURU_2021-08-02",
+      "TSURU_2021-08-07",
+      "TSURU_2021-09-07",
+      "TSURU_2021-09-11",
+      "TSURU_2021-09-13",
+      "TSURU_2021-10-03",
+      "TSURU_2021-11-05",
+      "TSURU_2021-12-20",
+      "TSURU_2021-12-25"
+    ]
+  },
+  "benchmark": "injected faults on held-out real BIRDS captures; batch scoring",
+  "files": {
+    "eps_guard_v/raw/NEPALISAT.xlsx": "89ff16ba152712073537ab0bd6a8d653387bfdaf6f38aa19af9a30e2f2699d59",
+    "eps_guard_v/raw/RAAVANA.xlsx": "439edd8a824ff4829d7d2fddd44eb7559fc553cde8726c4eb2860d9b11543035",
+    "eps_guard_v/raw/TSURU.xlsx": "a92442de22185ebeb7964e82ae77a45a9cd59e23606833e8caaf5b81818e353a",
+    "eps_guard_v/raw/UGUISU.xlsx": "4eac4d50e584ac96ba94936b6cd6fe6140b3ab862153b87408bd6911ca88c140"
+  },
+  "model_sha256": "80d73d9f90ff4c97b212ec71c5094154bbd64cf0ba7b635ca2cafe3968cb0cd0"
+}

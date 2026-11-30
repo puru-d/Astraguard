@@ -1,0 +1,8 @@
+detector,mode,label,recall,precision,f1,accuracy,false_alarm_rate_harmless,correct_channel,median_delay_min,fault_runs,harmless_runs
+rules,rules,Rules (11 physics rules),0.921,1.0,0.959,0.932,0.0,1.0,8.48,266,42
+iforest,standalone,Isolation Forest,0.06,0.455,0.106,0.178,0.071,0.312,12.09,266,42
+iforest,hybrid,Isolation Forest + rules,0.921,0.964,0.942,0.922,0.071,1.0,8.48,266,42
+pca,standalone,PCA reconstruction,0.508,1.0,0.674,0.575,0.0,0.904,2.17,266,42
+pca,hybrid,PCA reconstruction + rules,0.921,1.0,0.959,0.932,0.0,1.0,8.48,266,42
+virtual,standalone,Virtual sensors (gradient boosting),0.726,0.978,0.833,0.747,0.119,0.881,5.5,266,42
+virtual,hybrid,Virtual sensors (gradient boosting) + rules,0.94,0.997,0.968,0.945,0.024,0.984,8.49,266,42

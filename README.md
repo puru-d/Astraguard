@@ -1,155 +1,144 @@
-# AstraGuard AI
+# AstraGuard EPS Investigation Lab
 
-A working local spacecraft anomaly-response lab with trained anomaly detectors, actual procedure retrieval, explicit operator approval, simulator recovery, persistent traces and reproducible baseline experiments.
+AstraGuard replays public BIRDS CubeSat electrical-power recordings, detects abnormal behavior with engineering rules and learned virtual sensors, retrieves source-backed guidance, and produces an operator-reviewed response plan. It includes a local website, saved models, reproducible evaluations, and optional LangSmith tracing.
 
-**Current status:** the deterministic baseline completes the full loop. OpenAI fixed-context RAG and a bounded Deep Agents investigator have been exercised using the configured local key. The first 50-case comparison is complete. Both diagnose these synthetic cases correctly, but the agent currently underperforms the simpler baseline on valid end-to-end response.
+**Current application:** BIRDS EPS v2 with semantic retrieval v3. **All responses are controlled simulations.** Original recordings support advisory investigation only. The earlier Aurora simulator, NASA SMAP/MSL pilot and their results are preserved as [legacy experiments](docs/LEGACY_README.md).
 
-## Start here
+## Start from a fresh clone
 
-For teammates cloning the shared repository, install Git LFS first so the original recordings and submission archive download correctly:
+Python **3.13** is the verified runtime; the system's default `python3` may be older. Git LFS is needed for the original presentation recordings and submission archive. The commands below target macOS/Linux.
 
-```sh
+```bash
 git lfs install
 git clone https://github.com/puru-d/Astraguard.git
 cd Astraguard
-```
-
-Then follow **Fresh setup** below, copy `.env.example` to `.env`, and add your own API key locally. The repository excludes `.env`, the virtual environment, runtime databases, caches, and nested Git metadata. Downloaded telemetry, saved models, experiment results, and original project documents are included.
-
-The project virtual environment and trained artifacts already exist on this Mac:
-
-```sh
-sh scripts/run_local.sh
-```
-
-Open **http://127.0.0.1:8000**. API documentation is at **http://127.0.0.1:8000/docs**.
-
-Choose a scenario, click **Run scenario**, then **Investigate incident**. Review the retrieved procedure sections, policy results and recovery preview. Enter an operator name, then approve or reject. Approval executes only that plan and verifies sustained power stabilization from actual resulting telemetry.
-
-Use **Ambiguous / missing evidence** to demonstrate escalation, or **Normal eclipse** to demonstrate monitoring without commanding a recovery.
-
-## Enable genuine OpenAI investigations
-
-```sh
-cp .env.example .env
-```
-
-Edit `.env` locally and set `OPENAI_API_KEY`. The default configurable model is `gpt-4.1-mini`; use a tool-capable model available to your account. Restart the server after changing the environment. Never put a key in chat, browser code, a report or source control.
-
-The investigator menu has three independent modes:
-
-- **Rules:** deterministic diagnostic baseline; real telemetry queries and retrieval, no LLM.
-- **RAG:** OpenAI receives a fixed telemetry/trend summary and retrieved procedures, then returns a structured plan.
-- **Deep Agents:** OpenAI chooses current-telemetry, trend, retrieval and sandbox-preview tool calls. No filesystem/shell tools or subagent delegation are exposed. It cannot approve or execute commands. Six model calls maximum, a 16-step graph limit, 30-second individual request timeouts and bounded output tokens.
-
-Provider/model failures return explicit errors without substituting a fabricated answer. The code records actual usage metadata. Optional price variables enable cost estimation; otherwise cost is displayed as unestimated rather than zero.
-
-## Fresh setup
-
-Python 3.11 or newer is required. This Mac's default `python3` is 3.8; use `/usr/local/opt/python@3.13/bin/python3.13` to create the environment.
-
-```sh
+git lfs pull
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock.txt
-.venv/bin/python -m scripts.download_data
-.venv/bin/python -m scripts.build_corpus
-.venv/bin/python -m scripts.train_models
-.venv/bin/python -m scripts.build_benchmark
-.venv/bin/python -m scripts.evaluate --mode rules
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
+cp .env.example .env
 sh scripts/run_local.sh
 ```
 
-`requirements.lock.txt` records tested dependency versions; `pyproject.toml` describes direct dependencies. A prebuilt cryptography 45.0.7 wheel was used to avoid a native compilation failure on this Mac.
+Open **http://127.0.0.1:8000**. Saved models, BIRDS workbooks/processed inputs, cached NASA references and the embedding index are included; training and document downloads are not required to start the app.
 
-## What has actually been built
+For an existing checkout, keep your `.env` and add missing fields from `.env.example` instead of copying over it. Restart the server after code or environment changes. Refresh the browser to load updated assets. On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`, and launch with `-m uvicorn astraguard.api:app --host 127.0.0.1 --port 8000` instead of the shell script.
 
-| Component | Implementation |
-| --- | --- |
-| Real telemetry | Six preselected SMAP/MSL Telemanom channels, official labels, mirrored arrays, hashes and provenance |
-| Public-data models | Per-channel Isolation Forests with causal features and separate normal-training validation thresholds |
-| Aurora model | Separate nominal-state Isolation Forest; saved artifact, model card and feature schema |
-| Simulator | 1 Hz seeded energy balance, three faults, eclipse and missing-evidence context, noisy sensor observations |
-| Knowledge | Two cached NASA engineering references; eight explicitly synthetic Aurora-1 procedures |
-| Retrieval | TF-IDF section retrieval with procedure ID, revision, passage and background URL |
-| Investigation | Deterministic baseline, fixed-context OpenAI RAG, bounded OpenAI Deep Agents integration |
-| Safety | Schema validation, procedure applicability, observed-sensor constraints, preview, approval and replay protection |
-| Website | Operations, procedure library, measured benchmarks and explanatory workflow |
-| Persistence | JSON snapshots and an audit trail in SQLite; deterministic simulation reconstruction |
-| Evaluation | Frozen 50-case scenario manifest plus paired 2×-noise robustness, separate real-data pilot |
+## Configure the services
 
-## Results and interpretation
+| Capability | Required configuration |
+|---|---|
+| Replay, detector, deterministic investigation and approval | No external service required |
+| Semantic retrieval for a previously unseen query | `OPENAI_API_KEY`; falls back to explicitly labeled lexical retrieval when unavailable |
+| OpenAI RAG / Deep Agents investigation | `OPENAI_API_KEY`; `OPENAI_MODEL` defaults to `gpt-4.1-mini` |
+| Optional LangSmith tracing | LangSmith key, tracing flag and destination; see [setup](docs/LANGSMITH.md) |
+| Choose a retrieval method manually | `EPS_RETRIEVAL_MODE=lexical`, `semantic`, or `hybrid`; blank uses the evaluated default |
 
-See `reports/real_telemetry_results.json` and `reports/synthetic_results.json` for measured outputs. The website reads these files rather than displaying invented metrics.
+Set credentials only in `.env` on the server. Each teammate should supply their own credentials. Keys, virtual environments, query caches, runtime databases and copied Git metadata are excluded from Git. `.env.example` contains placeholders only. Novel embedding queries and live OpenAI investigations incur provider usage; replay itself does not call an LLM.
 
-First baseline results:
+## Try the application
 
-- Synthetic rules diagnosis: **50/50 correct**. Full detect-to-recovery workflow: **45/50**, because the learned detector missed some cases. Correct ambiguity escalation: **10/10**. All 30 fault cases stabilized when investigated and approved by the evaluation's simulated operator.
-- Synthetic point detection: Isolation Forest precision **0.972**, recall **0.683**, F1 **0.802**. Context-aware threshold baseline F1 **1.000** on this simplified benchmark.
-- Real six-channel pilot: Isolation Forest macro point F1 **0.033**, robust-threshold macro F1 **0.058**. This initial learned baseline performs poorly; it is not evidence of deployment readiness.
-- Genuine OpenAI comparison, 50 cases per mode: **RAG 100% diagnosis / 90% task success; Deep Agents 100% diagnosis / 76% task success**. There were zero provider errors. Six Deep Agents proposals failed deterministic policy checks and were blocked. See `reports/comparison_results.json` and its raw JSONL journal.
-- Consistency probe: fixed-context RAG was consistent in **6/6** representative groups (18/18 successful trials); Deep Agents in **4/6** groups (15/18 successful trials). These are repeated configurations, not independent additional cases.
-- Live smoke tests demonstrate actual model-selected tool calls, a completed approval/recovery loop, and missing-evidence escalation. Strong synthetic rules performance means an agent advantage remains unproven.
+1. Select **Dead solar panel**, **TSURU_2021-04-20**, seed **42**, then **Start replay**. The initial received window is thirty recorded minutes. This recording is a worksheet in `TSURU.xlsx`.
+2. Telemetry then advances automatically by approximately one sample interval per update. The chart scrolls over the latest twenty recorded minutes. Use **Pause replay / Resume replay** to inspect it.
+3. Click **Investigate incident**. Playback pauses first. Choose the deterministic baseline, OpenAI RAG, or OpenAI Deep Agents, and inspect the actual tool trace and retrieved chunks.
+4. If a valid response awaits approval, enter an operator name and approve or reject it. The panel-derating example acknowledges reduced capacity; its failed measurements stay failed. No physical repair is claimed.
+5. Try **Battery undervoltage** and let replay reach a confirmed alert for an idealized recovery example. Try **Missing evidence** for abstention. Use **Original recording → RAAVANA_2021-02-13** for advisory analysis of recorded fault evidence.
 
-These are development-stage baseline findings, not final capstone conclusions. Preserve them when improving the model. Use development data for changes, version the configuration, and create a fresh confirmation set if held-out failures guide redesign. Do not claim novel recovery performance on NASA data.
+A pending approval freezes playback. Resuming after a monitoring/escalation report receives new evidence and clears that report; a new investigation is required. Loading a saved incident is paused. Playback also pauses when the tab is hidden or a request fails, and stops at the recording end.
 
-## Reproduce comparisons
+The **Knowledge library** lets you compare three retrieval methods for the same text query. That selector changes library searches only; investigations use the configured default. **Evaluation** displays model/retrieval comparisons and recorded smoke results.
 
-```sh
-.venv/bin/python -m scripts.evaluate --mode rules
-# Requires key and incurs provider usage:
-.venv/bin/python -m scripts.evaluate --mode rag --repeats 3
-.venv/bin/python -m scripts.evaluate --mode deepagents --repeats 3
-# Resume-aware paired comparison on all 50 base-noise cases:
-.venv/bin/python -m scripts.compare_live
-# Six representative cases, 3 fresh runs per live mode:
-.venv/bin/python -m scripts.repeat_probe
+## How the pipeline connects
+
+```text
+BIRDS recording + optional controlled fault injection
+  → received prefix → cleaning and illumination context
+  → 43 features → rules + virtual-sensor ML → incident evidence
+  → text retrieval query → cited chunks → investigator plan
+  → independent policy and response preview → operator decision
+  → simulated response → post-response detector verification
 ```
 
-The benchmark generator reuses its existing frozen manifest. Its SHA256 is checked before evaluation. Test configuration and truth remain outside agent tools. Noise variants reuse the same case configurations and are paired observations, not 50 additional independent scenarios. Repeats measure stochastic consistency and do not increase the count of independent cases.
+- **Measurements:** 18 channels—voltage/current/temperature for five panels and the battery. Panel voltage units are normalized to volts; battery current is negative when charging. State of charge, payload demand, attitude and array-deployment position are not fabricated.
+- **Features:** 18 current measurements plus 25 history/context/engineering quantities. Rolling peaks, ratios and averages use received history. The operational battery-load estimate uses earlier eclipse readings only.
+- **ML:** eighteen gradient-boosted virtual sensors predict channels from features excluding their own measured target. Persistent standardized prediction residuals provide an anomaly score and channel attribution. The score is not a probability or a fault diagnosis.
+- **Rules:** contextual patterns provide specific fault candidates. Unexplained ML events supplement them. A rule can confirm an anomaly even when the latest ML score is below threshold.
+- **Retrieval:** the incident's candidate fault, observed checks and component vocabulary form a search query. Semantic retrieval embeds that query and searches a normalized local vector matrix. The dropdown's hidden injected fault label is not passed to the investigator.
+- **Investigation:** deterministic mode uses explicit code; RAG receives fixed observed context; Deep Agents chooses bounded evidence/retrieval/preview tools. It has no execution, shell, file-access or delegated-subagent tools.
+- **Policy:** cited SOPs/chunks must have been retrieved; action and target must match measured event evidence. Original recordings cannot execute responses. Plans are bound to incident/plan versions; stale or repeated approval is rejected.
 
-## Project map
+For a numerical, file-by-file example, read [the pipeline walkthrough](docs/PIPELINE_WALKTHROUGH.md).
 
-- `astraguard/simulator.py`: equations, faults and action effects.
-- `astraguard/detection.py`: feature transformation and inference.
-- `scripts/train_models.py`: fitting, calibration, saved models and real-data scoring.
-- `astraguard/knowledge.py`, `knowledge/procedures/`: retrieval and readable synthetic guidance.
-- `astraguard/investigation.py`: tool traces and investigator variants.
-- `astraguard/safety.py`, `astraguard/service.py`: external policy and approval state machine.
-- `astraguard/api.py`, `web/`: backend routes and connected web interface.
-- `benchmarks/`, `scripts/evaluate.py`, `reports/`: scenario truth, scoring and measured artifacts.
-- `docs/SIMULATOR.md`, `docs/EVALUATION.md`, `docs/PRESENTATION_GUIDE.md`: assumptions, protocol and explanation.
-- `PROJECT_REVIEW.md`: original document audit and two-week delivery plan.
+## Retrieval and knowledge
 
-## Deployment
+The corpus contains **19 documents and 2,138 chunks**, including 661 pages from two NASA PDFs, engineering notes and fourteen team-authored experiment SOPs. Every PDF chunk retains source and file-page information. NASA documents are engineering references; the Fault Management Handbook is an unapproved draft. They are not BIRDS flight-command procedures.
 
-The full application is a Python server. Run one process/worker in this prototype; its approval lock is process-local. Persist `/app/data/runtime` if using the supplied container. This initial application has a simulated operator name field, not production identity/authentication. Add authentication before exposing the live mutation API on a public host.
+| Retrieval method | Held-out wording queries with a judged-relevant result in the top six |
+|---|---:|
+| Preserved BM25 + TF-IDF | 24/35 (68.6%) |
+| **Semantic embeddings — current default** | **32/35 (91.4%)** |
+| BM25 + embeddings | 30/35 (85.7%) |
 
-```sh
-docker build -t astraguard .
-docker run --rm -p 8000:8000 --env-file .env -v astraguard-data:/app/data/runtime astraguard
+The default was selected using a separate 17-query development split. These are small, team-authored and incomplete relevance judgments. They do not establish answer faithfulness; source-passage retrieval remains weaker than procedure routing. All three methods retain exact SOP lookup, abstention routing and source-diversity controls. See [the retrieval comparison](docs/RETRIEVAL_COMPARISON.md).
+
+The dense index uses OpenAI `text-embedding-3-small`, 1,536 dimensions, and exact cosine search over a local NumPy matrix. Query embeddings are cached in ignored SQLite storage. No separate vector database service is required. If embedding retrieval fails, the returned chunks clearly identify the lexical fallback.
+
+## Results and their boundaries
+
+| Experiment | Recorded result | What it measures |
+|---|---|---|
+| BIRDS batch detector benchmark | Hybrid recall **94.0%**, event precision **99.7%**, benign-run alarm rate **2.4%** | Synthetic faults injected into fourteen held-out real recording sheets; 266 fault and 42 benign runs |
+| Chronological workflow probes | Correct-type fault recall **16/19**; first-alert diagnosis **17/25** | Two-recording integration set; one of 26 requested injections did not fit; early generic alerts may escalate |
+| Retrieval comparison | Semantic test hit@6 **32/35** | Held-out query wording against the same corpus; not new spacecraft failures |
+| Latest semantic integration smoke | Three valid final plans; deterministic panel mitigation; RAG panel diagnosis with escalation; Deep Agents abstention | Wiring and policy checks, not a comparative agent-success benchmark |
+
+Twenty clean recordings train the EPS model, and fourteen disjoint recordings provide test backgrounds. The split is by recording sheet, not by entire workbook or unseen satellite. Repeated injections share source recordings. The original saved hybrid result reproduced, and retraining with a past-only load feature retained its batch metrics. ML alone is weaker than the hybrid; **94% is not an ML-only or end-to-end agent result**.
+
+All command effects are experiment assumptions. Some injected disturbances decay toward a hidden clean recording after an approved response; this is not a validated physical dynamics model. Hardware panel failures are acknowledged as mitigated without restoring readings. Recovery checks recent events and ML flags over the final 180 seconds. No real spacecraft commands are sent, and zero observed policy violations is not a safety guarantee.
+
+See [evaluation definitions](docs/EVALUATION.md), [verification evidence](docs/EPS_VALIDATION.md), and [current status / remaining work](IMPLEMENTATION_STATUS.md).
+
+## Reproduce or extend
+
+Rebuilding is optional for a normal clone. These commands retain the supplied experiment artifacts and write new model outputs under `models/eps_v2/`:
+
+```bash
+.venv/bin/python -m scripts.prepare_eps
+.venv/bin/python -m scripts.build_eps_corpus
+.venv/bin/python -m scripts.build_embeddings --queries benchmarks/retrieval_v3.json
+.venv/bin/python -m scripts.evaluate_retrieval --select-default
+.venv/bin/python -m scripts.evaluate_eps
+.venv/bin/python -m pytest tests -q
+node --test tests/replay_controls.test.cjs
 ```
 
-Container setup is supplied but not validated unless Docker is available. The tested path is the local virtual environment.
+The optional JavaScript checks require Node. Python tests force offline defaults even if your `.env` enables tracing or semantic services. `--queries` pre-populates the local evaluation-query cache; strict retrieval evaluation never disguises a fallback as a semantic result. Rebuilding the corpus invalidates its old embedding index and frozen benchmark fingerprint; changes require a new versioned evaluation, not edited test labels.
 
-Sites hosting cannot run this Python/Deep Agents server. `sites/astraguard-explorer/` is a separate private **static experiment explorer**, showing measured results and a recorded baseline run. Its live controls are disabled. It is not represented as a hosted live backend. Regenerate that artifact with `python -m scripts.export_explorer` after updating reports.
+For six genuine OpenAI smoke trials with a simulated evaluation operator:
 
-## Sources and limits
+```bash
+.venv/bin/python -m scripts.evaluate_eps --live-only
+```
 
-Original dataset and method: https://github.com/khundman/telemanom
+This uses API credits and overwrites `reports/eps_live_trials.json`; archive earlier live-trial files first. If code, prompts or retrieval change, do not present previous live results as a fresh evaluation of the new version.
 
-Download mirror: https://huggingface.co/datasets/appleparan/telemanom
+## Documentation and repository map
 
-NASA power reference: https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/
+| Guide / area | Contents |
+|---|---|
+| [Setup and troubleshooting](docs/SETUP.md) | Fresh/existing checkout, credentials, fallback, operating systems, Docker and common failures |
+| [Pipeline walkthrough](docs/PIPELINE_WALKTHROUGH.md) | One recorded dead-panel example, features, model outputs, query construction and approval |
+| [Evaluation](docs/EVALUATION.md) | Separate detector, workflow, retrieval and agent protocols and denominators |
+| [Presentation guide](docs/PRESENTATION_GUIDE.md) | Ten-minute presentation/demo outline, Q&A and submission checklist |
+| [LangSmith](docs/LANGSMITH.md) | Optional cloud tracing, safe payload boundaries and verification |
+| [Retrieval comparison](docs/RETRIEVAL_COMPARISON.md) | Lexical/semantic/hybrid results, index provenance and limitations |
+| [EPS migration](docs/EPS_MIGRATION.md) | Contributed detector integration and preserved legacy behavior |
+| `astraguard/eps_*.py`, `embeddings.py`, `observability.py` | Primary backend, retrieval, safety and tracing |
+| `eps_guard_v/` | Contributed EPS code, public workbooks and required processed artifacts |
+| `knowledge/eps/`, `models/eps_v2/`, `benchmarks/`, `reports/` | Cached corpus/index, saved detectors, frozen manifests and experiment evidence |
+| `web/`, `astraguard/api.py` | Current website and API |
+| `web/legacy/`, `astraguard/legacy_api.py`, `sites/astraguard-explorer/` | Earlier Aurora UI/API and recorded static explorer |
 
-NASA attitude reference: https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/
+The local Python website is the working EPS application. The separately hosted static explorer remains an earlier recorded Aurora artifact; it is not a hosted EPS backend. Docker configuration is supplied, but an image build has not been verified because the local Docker daemon was unavailable.
 
-Deep Agents: https://docs.langchain.com/oss/python/deepagents/overview
-
-NASA pages provide general context, not Aurora command authority. Procedure limits, spacecraft dynamics and action semantics are declared simulation assumptions. No real spacecraft is controlled. Zero observed unsafe plans on a finite sample is not a safety guarantee.
-
-## Private results explorer
-
-https://astraguard-t05-lab.sociableball4.chatgpt.site
-
-Published using the Sites skill. This is a recorded-results explorer; use the local Python application for live operations. A deployment-generated screenshot was visually inspected. Full interactive browser QA was unavailable in this session.
+Credit: the EPS detector, BIRDS preprocessing, fault catalogue, injection benchmark and original results were supplied through the colleague's **EPS Guard** project. AstraGuard adds causal replay, OpenAI investigation, retrieval comparisons, approval enforcement, observability and integration evaluation. Public data: [BIRDS EPS dataset](https://github.com/BIRDSOpenSource/EPS_dataset). See [source and contribution notes](docs/THIRD_PARTY.md).

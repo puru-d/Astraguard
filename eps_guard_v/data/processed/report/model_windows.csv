@@ -1,0 +1,8 @@
+label,windows,accuracy,normal_precision,normal_recall,normal_f1,eclipse_precision,eclipse_recall,eclipse_f1,anomaly_precision,anomaly_recall,anomaly_f1,macro_f1,eclipse_called_anomaly,normal_called_anomaly
+Rules (11 physics rules),6410,0.825,0.745,0.99,0.85,0.804,0.952,0.872,0.998,0.61,0.757,0.826,0.0,0.0018
+Isolation Forest,6410,0.575,0.573,0.976,0.722,0.581,0.945,0.72,0.455,0.015,0.029,0.49,0.0093,0.015
+Isolation Forest + rules,6410,0.821,0.744,0.984,0.847,0.803,0.945,0.868,0.983,0.61,0.753,0.823,0.0073,0.0075
+PCA reconstruction,6410,0.699,0.674,0.983,0.8,0.637,0.939,0.759,0.952,0.315,0.473,0.677,0.0133,0.0097
+PCA reconstruction + rules,6410,0.825,0.745,0.99,0.85,0.804,0.952,0.872,0.998,0.61,0.757,0.826,0.0,0.0018
+Virtual sensors (gradient boosting),6410,0.745,0.714,0.979,0.826,0.673,0.938,0.784,0.956,0.433,0.596,0.735,0.0146,0.0136
+Virtual sensors (gradient boosting) + rules,6410,0.831,0.75,0.99,0.853,0.815,0.95,0.877,0.996,0.625,0.768,0.833,0.002,0.0018

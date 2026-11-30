@@ -1,0 +1,272 @@
+{
+  "window_s": 300,
+  "test_runs": 308,
+  "modes": {
+    "rules": {
+      "windows": 6410,
+      "accuracy": 0.825,
+      "per_class": {
+        "normal": {
+          "precision": 0.745,
+          "recall": 0.99,
+          "support": 2273
+        },
+        "eclipse": {
+          "precision": 0.804,
+          "recall": 0.952,
+          "support": 1507
+        },
+        "anomaly": {
+          "precision": 0.998,
+          "recall": 0.61,
+          "support": 2630
+        }
+      },
+      "eclipse_flagged_as_anomaly": 0.0,
+      "normal_flagged_as_anomaly": 0.0018,
+      "anomaly_missed": 0.39,
+      "confusion": {
+        "normal": {
+          "normal": 2250,
+          "eclipse": 19,
+          "anomaly": 4
+        },
+        "eclipse": {
+          "normal": 72,
+          "eclipse": 1435,
+          "anomaly": 0
+        },
+        "anomaly": {
+          "normal": 697,
+          "eclipse": 330,
+          "anomaly": 1603
+        }
+      },
+      "clear_faults_only": {
+        "windows": 5250,
+        "accuracy": 0.924,
+        "anomaly_missed": 0.184,
+        "anomaly_recall": 0.816
+      },
+      "per_scenario": [
+        {
+          "scenario": "battery_temp_drift",
+          "windows": 580,
+          "accuracy": 0.498,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "charge_path_fault",
+          "windows": 580,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "control",
+          "windows": 290,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "current_gain_error",
+          "windows": 580,
+          "accuracy": 0.253,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "deep_discharge",
+          "windows": 580,
+          "accuracy": 0.859,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "degradation",
+          "windows": 580,
+          "accuracy": 0.919,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "extended_eclipse",
+          "windows": 346,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "open_circuit",
+          "windows": 580,
+          "accuracy": 0.924,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "overcurrent_pulses",
+          "windows": 580,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "panel_overheat",
+          "windows": 580,
+          "accuracy": 0.907,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "partial_solar_eclipse",
+          "windows": 580,
+          "accuracy": 0.876,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "stuck_sensor",
+          "windows": 554,
+          "accuracy": 0.821,
+          "eclipse_misflag": 0,
+          "normal_misflag": 4
+        }
+      ]
+    },
+    "rules+ml": {
+      "windows": 6410,
+      "accuracy": 0.831,
+      "per_class": {
+        "normal": {
+          "precision": 0.75,
+          "recall": 0.99,
+          "support": 2273
+        },
+        "eclipse": {
+          "precision": 0.815,
+          "recall": 0.95,
+          "support": 1507
+        },
+        "anomaly": {
+          "precision": 0.996,
+          "recall": 0.625,
+          "support": 2630
+        }
+      },
+      "eclipse_flagged_as_anomaly": 0.002,
+      "normal_flagged_as_anomaly": 0.0018,
+      "anomaly_missed": 0.375,
+      "confusion": {
+        "normal": {
+          "normal": 2250,
+          "eclipse": 19,
+          "anomaly": 4
+        },
+        "eclipse": {
+          "normal": 72,
+          "eclipse": 1432,
+          "anomaly": 3
+        },
+        "anomaly": {
+          "normal": 679,
+          "eclipse": 306,
+          "anomaly": 1645
+        }
+      },
+      "clear_faults_only": {
+        "windows": 5250,
+        "accuracy": 0.924,
+        "anomaly_missed": 0.184,
+        "anomaly_recall": 0.816
+      },
+      "per_scenario": [
+        {
+          "scenario": "battery_temp_drift",
+          "windows": 580,
+          "accuracy": 0.522,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "charge_path_fault",
+          "windows": 580,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "control",
+          "windows": 290,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "current_gain_error",
+          "windows": 580,
+          "accuracy": 0.302,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "deep_discharge",
+          "windows": 580,
+          "accuracy": 0.859,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "degradation",
+          "windows": 580,
+          "accuracy": 0.919,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "extended_eclipse",
+          "windows": 346,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "open_circuit",
+          "windows": 580,
+          "accuracy": 0.924,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "overcurrent_pulses",
+          "windows": 580,
+          "accuracy": 1.0,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "panel_overheat",
+          "windows": 580,
+          "accuracy": 0.907,
+          "eclipse_misflag": 0,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "partial_solar_eclipse",
+          "windows": 580,
+          "accuracy": 0.871,
+          "eclipse_misflag": 3,
+          "normal_misflag": 0
+        },
+        {
+          "scenario": "stuck_sensor",
+          "windows": 554,
+          "accuracy": 0.821,
+          "eclipse_misflag": 0,
+          "normal_misflag": 4
+        }
+      ]
+    }
+  }
+}

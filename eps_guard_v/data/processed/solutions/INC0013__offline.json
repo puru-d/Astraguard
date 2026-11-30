@@ -1,0 +1,203 @@
+{
+  "incident_id": "INC0013",
+  "orbit_id": "TSURU_2022-01-24",
+  "mode": "offline",
+  "generated_at": "2026-11-28T07:26:22+00:00",
+  "prompt_hash": "7e789b96c90b",
+  "meta": {
+    "reason": "no Anthropic credentials (set ANTHROPIC_API_KEY or run `ant auth login`)"
+  },
+  "orbit_context": {
+    "facts": [
+      "Eclipse fraction 43% is within the fleet's usual range (26%-46%, median 34%).",
+      "No solar eclipse within 1 day of 2022-01-24 (nearest: total, 2021-12-04, -51 days), so Moon shadowing cannot explain reduced generation."
+    ],
+    "flags": {
+      "eclipse_fraction": "within",
+      "solar_eclipse_near": false,
+      "lunar_eclipse_near": false
+    },
+    "limitations": [
+      "Exact shadow entry/exit from a TLE needs the capture's absolute start time, which the dataset does not record; eclipse state here is measured from the panel voltages."
+    ]
+  },
+  "sources": [
+    {
+      "sid": "S1",
+      "pid": "catalogue#battery_overcurrent_discharge",
+      "title": "Fault catalogue \u203a Battery discharge current spike",
+      "source": "EPS Guard fault catalogue (config/faults.yaml) \u00a7battery_overcurrent_discharge",
+      "kind": "catalogue",
+      "faults": [
+        "battery_overcurrent_discharge"
+      ],
+      "text": "Battery discharge current spike (Battery / power distribution). Battery discharge current well above the normal eclipse load (~250 mA). Repeating pulses at a regular interval usually come from a scheduled load. Likely causes: High-power load switched on (radio transmission, payload, heater); Single-event latch-up in a subsystem drawing excess current; Short or partial short on a distribution line. First checks: Correlate the timing with the operations schedule (downlink, payload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures. Operator actions: If unplanned and repeating, power-cycle the suspected subsystem; Reduce simultaneous high loads during eclipse.",
+      "score": 1.35
+    },
+    {
+      "sid": "S2",
+      "pid": "eps_fault_handbook#battery-discharge-current-spikes",
+      "title": "EPS fault-handling handbook (project notes) \u203a Battery discharge current spikes",
+      "source": "EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures. \u00a7Battery discharge current spikes",
+      "kind": "authored",
+      "faults": [
+        "battery_overcurrent_discharge",
+        "battery_undervoltage"
+      ],
+      "text": "Discharge current far above the normal load, together with a short battery-voltage sag that\nrecovers afterwards, means the battery really supplied a large transient load. A regular train\nof pulses at a fixed interval, or spikes that occur at the same point of the orbit in several\ncaptures, is typical of a scheduled high-power operation such as a radio transmission or payload\nactivity. Irregular, unplanned spikes can indicate a latch-up (a single-event effect that makes a\ndevice draw excess current until it is power-cycled) or a developing short.\n\nResponse: correlate the timing with the operations schedule first. If the load was planned,\ncheck that the depth of discharge it causes, especially in eclipse, stays within the battery's\nsafe limits and avoid stacking high-power operations in eclipse. If it was not planned and it\npersists, power-cycle the suspected subsystem according to procedure and watch whether the\ncurrent returns to normal; repeated unexplained spikes warrant investigating a hardware short.",
+      "score": 1.175
+    },
+    {
+      "sid": "S3",
+      "pid": "birds_eps_system#battery-and-sensing",
+      "title": "BIRDS 1U CubeSat EPS - system facts (project notes) \u203a Battery and sensing",
+      "source": "EPS Guard project notes summarising Data in Brief 45 (2022) 108697, doi:10.1016/j.dib.2022.108697 (CC BY 4.0), and this project's own data analysis. \u00a7Battery and sensing",
+      "kind": "authored",
+      "faults": [
+        "battery_overcurrent_discharge",
+        "battery_overcurrent_charge",
+        "battery_undervoltage",
+        "charge_path_fault",
+        "battery_cold_charging",
+        "battery_over_temperature"
+      ],
+      "text": "The battery is six Eneloop NiMH cells (2000 mAh rated each) in a three-series, two-parallel pack,\nnominally 3.6 V; the charger limits the pack to 4.2 V. Battery current is measured with an\nAllegro ACS722 bidirectional sensor (negative = charging, positive = discharging), battery voltage\nwith the PIC16F1789 microcontroller's ADC, and battery temperature with a thermistor. A raw\nbattery-temperature code of FF or 00 is an invalid reading rather than a temperature.",
+      "score": 1.083
+    },
+    {
+      "sid": "S4",
+      "pid": "catalogue#battery_undervoltage",
+      "title": "Fault catalogue \u203a Battery voltage low",
+      "source": "EPS Guard fault catalogue (config/faults.yaml) \u00a7battery_undervoltage",
+      "kind": "catalogue",
+      "faults": [
+        "battery_undervoltage"
+      ],
+      "text": "Battery voltage low (Battery). Battery voltage below the operating margin (3.85 V for the 3S NiMH pack). Likely causes: Deep discharge from a high load during eclipse; Capacity fade of the NiMH cells; High internal resistance (voltage sag under load). First checks: Check for a concurrent discharge current spike (sag vs. low state of charge); Trend minimum eclipse voltage across captures. Operator actions: Reduce eclipse loads; review low-voltage safe-mode threshold.",
+      "score": 0.806
+    },
+    {
+      "sid": "S5",
+      "pid": "eps_fault_handbook#battery-voltage-low",
+      "title": "EPS fault-handling handbook (project notes) \u203a Battery voltage low",
+      "source": "EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures. \u00a7Battery voltage low",
+      "kind": "authored",
+      "faults": [
+        "battery_undervoltage"
+      ],
+      "text": "A low battery voltage during a current spike is a load sag; a low voltage without a spike points\nto a low state of charge, a deep discharge through a long eclipse, or capacity fade of the cells.\nFor a three-cell NiMH pack the voltage falls steeply near the end of discharge, so a sinking\nminimum eclipse voltage over many orbits is an early warning of reduced capacity.\n\nResponse: reduce eclipse loads, check that the low-voltage safe-mode threshold is configured\ncorrectly, and trend the minimum eclipse voltage across captures.",
+      "score": 0.713
+    },
+    {
+      "sid": "S6",
+      "pid": "fleet_baseline#known-faults-and-reviewed-events",
+      "title": "Fleet baseline from this project's data (generated) \u203a Known faults and reviewed events",
+      "source": "EPS Guard processed telemetry (generated by eps-guard kb) \u00a7Known faults and reviewed events",
+      "kind": "generated",
+      "faults": [
+        "all"
+      ],
+      "text": "RAAVANA: panel_open_circuit on py_voltage_v, py_current_ma - +Y panel voltage ~0 mV and current stuck at 18.64 mA in every orbit.\nUGUISU: panel_degradation on py_voltage_v, py_current_ma - +Y panel voltage capped near 3.1 V, current ~1 LSB (4.66 mA).\nSuspect capture TSURU_2021-07-17: no eclipse, no charge/discharge cycle, Tbatt flat ~24 C.\nSuspect capture TSURU_2021-12-13: no eclipse, no charge/discharge cycle, Tbatt flat ~23 C.\nSuspect capture TSURU_2021-10-29: short capture (179 rows), no eclipse.\nSuspect capture TSURU_2021-08-26: 551 empty frames after the capture; only one eclipse exit seen.",
+      "score": 0.71
+    }
+  ],
+  "citation_check": {
+    "unknown_citations_removed": [],
+    "items_without_citation": 0
+  },
+  "solution": {
+    "headline": "Battery discharge current spike on Battery current (mA) (TSURU_2022-01-24)",
+    "assessment": "Battery discharge current spike on Battery current (mA) (TSURU_2022-01-24, 79\u201386 min). Critical, high confidence (0.95). Likely cause: scheduled high-power load (e.g. radio transmission). Supporting: Battery voltage 4.04 V before, 3.79 V minimum (0.25 V sag), 3.94 V after. Same fault in 4 of 40 captures of TSURU (TSURU_2021-05-21 \u2026 TSURU_2022-01-24): recurring.",
+    "evidence_sufficient": true,
+    "root_causes": [
+      {
+        "cause": "scheduled high-power load (e.g. radio transmission)",
+        "likelihood": "high",
+        "reasoning": "Regular train: one pulse every 56 s (variation 28%). Regular pulses usually come from a scheduled load such as a transmitter duty cycle.",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "cause": "Single-event latch-up in a subsystem drawing excess current",
+        "likelihood": "low",
+        "reasoning": "Alternative listed in the fault catalogue; not singled out by the evidence.",
+        "citations": [
+          "S1"
+        ]
+      },
+      {
+        "cause": "Short or partial short on a distribution line",
+        "likelihood": "low",
+        "reasoning": "Alternative listed in the fault catalogue; not singled out by the evidence.",
+        "citations": [
+          "S1"
+        ]
+      }
+    ],
+    "immediate_actions": [
+      {
+        "action": "If unplanned and repeating, power-cycle the suspected subsystem (per the mission's procedure, with team approval)",
+        "rationale": "Changes spacecraft state; confirm the diagnosis first.",
+        "risk": "medium",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "action": "Reduce simultaneous high loads during eclipse (per the mission's procedure, with team approval)",
+        "rationale": "Changes spacecraft state; confirm the diagnosis first.",
+        "risk": "medium",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      }
+    ],
+    "investigation_steps": [
+      {
+        "step": "Correlate the timing with the operations schedule (downlink, payload, mission mode)",
+        "expected_outcome": "Confirms or rules out the leading cause.",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "step": "Check whether the battery voltage sags at the same time and recovers afterwards",
+        "expected_outcome": "Confirms or rules out the leading cause.",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      {
+        "step": "Check whether the spike repeats at the same orbital phase in other captures",
+        "expected_outcome": "Confirms or rules out the leading cause.",
+        "citations": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      }
+    ],
+    "monitoring": [
+      {
+        "what": "Battery current (mA) in every new capture",
+        "trigger": "Battery discharge current spike detected again, or a change in its severity"
+      }
+    ],
+    "operational_impact": "Short, deep battery discharges raise depth of discharge and stress the NiMH cells if repeated in eclipse.",
+    "caveats": [
+      "Exact shadow entry/exit from a TLE needs the capture's absolute start time, which the dataset does not record; eclipse state here is measured from the panel voltages.",
+      "Generated offline from the fault catalogue and the evidence checks; no language model was used."
+    ]
+  }
+}

@@ -1,0 +1,309 @@
+run_id,scenario,is_fault,incidents,events,found,type_ok,channel_ok,top_fault,top_confidence,likely_cause
+TSURU_2021-03-31__open_circuit_0,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-03-31__open_circuit_1,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-03-31__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-03-31__degradation_1,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-03-31__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-03-31__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-03-31__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-03-31__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-03-31__overcurrent_pulses_0,overcurrent_pulses,True,1,2,True,True,True,battery_overcurrent_discharge,0.8,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-03-31__overcurrent_pulses_1,overcurrent_pulses,True,1,2,True,True,True,battery_overcurrent_discharge,0.8,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-03-31__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-03-31__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-03-31__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-03-31__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-03-31__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-03-31__battery_temp_drift_1,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-03-31__current_gain_error_0,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-03-31__current_gain_error_1,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-03-31__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-03-31__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-03-31__control_0,control,False,0,0,,,,,,
+TSURU_2021-04-20__open_circuit_0,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-04-20__open_circuit_1,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-04-20__degradation_0,degradation,True,1,3,True,True,True,panel_degradation,0.9,loss of one of the two series cells in the panel string
+TSURU_2021-04-20__degradation_1,degradation,True,1,3,True,True,True,panel_degradation,0.9,loss of one of the two series cells in the panel string
+TSURU_2021-04-20__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-04-20__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-04-20__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-04-20__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-04-20__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-04-20__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.7,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-04-20__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-04-20__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-04-20__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-04-20__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-04-20__battery_temp_drift_0,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-04-20__battery_temp_drift_1,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-04-20__current_gain_error_0,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-04-20__current_gain_error_1,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-04-20__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-04-20__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-04-20__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-04-20__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-04-20__control_0,control,False,0,0,,,,,,
+TSURU_2021-06-01__open_circuit_0,open_circuit,True,1,2,True,True,True,panel_open_circuit,0.9,electrical fault in the panel string or its harness
+TSURU_2021-06-01__open_circuit_1,open_circuit,True,1,2,True,True,True,panel_open_circuit,0.9,electrical fault in the panel string or its harness
+TSURU_2021-06-01__degradation_0,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-06-01__degradation_1,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-06-01__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-06-01__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-06-01__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-06-01__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-06-01__overcurrent_pulses_0,overcurrent_pulses,True,1,2,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-06-01__overcurrent_pulses_1,overcurrent_pulses,True,1,2,True,True,True,battery_overcurrent_discharge,0.8,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-06-01__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-06-01__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-06-01__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-06-01__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-06-01__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-06-01__battery_temp_drift_1,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-06-01__current_gain_error_0,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-06-01__current_gain_error_1,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-06-01__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-06-01__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-06-01__control_0,control,False,0,0,,,,,,
+TSURU_2021-06-11__open_circuit_0,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-06-11__open_circuit_1,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-06-11__degradation_0,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-06-11__degradation_1,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-06-11__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-06-11__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-06-11__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-06-11__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-06-11__overcurrent_pulses_0,overcurrent_pulses,True,1,2,True,True,True,battery_overcurrent_discharge,0.8,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-06-11__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-06-11__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-06-11__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-06-11__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-06-11__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-06-11__battery_temp_drift_0,battery_temp_drift,True,1,2,True,True,True,out_of_family,0.5,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-06-11__battery_temp_drift_1,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-06-11__current_gain_error_0,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-06-11__current_gain_error_1,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-06-11__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-06-11__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-06-11__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-06-11__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-06-11__control_0,control,False,0,0,,,,,,
+TSURU_2021-06-25__open_circuit_0,open_circuit,True,1,2,True,True,True,panel_open_circuit,0.9,electrical fault in the panel string or its harness
+TSURU_2021-06-25__open_circuit_1,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-06-25__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-06-25__degradation_1,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-06-25__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-06-25__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-06-25__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-06-25__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-06-25__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-06-25__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-06-25__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-06-25__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-06-25__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-06-25__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-06-25__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-06-25__battery_temp_drift_1,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-06-25__current_gain_error_0,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-06-25__current_gain_error_1,current_gain_error,True,1,2,True,True,True,out_of_family,0.5,current-sensor gain/offset error
+TSURU_2021-06-25__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-06-25__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-06-25__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-06-25__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-06-25__control_0,control,False,0,0,,,,,,
+TSURU_2021-08-02__open_circuit_0,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-08-02__open_circuit_1,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.6,"Broken cell interconnect, solder joint or harness/connector between panel and EPS"
+TSURU_2021-08-02__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-08-02__degradation_1,degradation,True,1,1,True,True,True,panel_degradation,0.55,loss of one of the two series cells in the panel string
+TSURU_2021-08-02__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-08-02__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-08-02__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-08-02__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-08-02__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-08-02__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-08-02__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-08-02__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-08-02__battery_temp_drift_0,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-08-02__battery_temp_drift_1,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-08-02__current_gain_error_0,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-08-02__current_gain_error_1,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-08-02__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-08-02__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-08-02__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-08-02__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-08-02__control_0,control,False,0,0,,,,,,
+TSURU_2021-08-07__open_circuit_0,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-08-07__open_circuit_1,open_circuit,True,1,2,True,True,True,panel_open_circuit,0.9,electrical fault in the panel string or its harness
+TSURU_2021-08-07__degradation_0,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-08-07__degradation_1,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-08-07__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-08-07__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-08-07__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-08-07__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-08-07__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-08-07__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-08-07__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-08-07__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-08-07__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-08-07__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.7,deep discharge or capacity fade
+TSURU_2021-08-07__battery_temp_drift_0,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-08-07__battery_temp_drift_1,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-08-07__current_gain_error_0,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-08-07__current_gain_error_1,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-08-07__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-08-07__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-08-07__control_0,control,False,0,0,,,,,,
+TSURU_2021-09-07__open_circuit_0,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-09-07__open_circuit_1,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-09-07__degradation_0,degradation,True,1,3,True,True,True,panel_degradation,0.9,loss of one of the two series cells in the panel string
+TSURU_2021-09-07__degradation_1,degradation,True,1,3,True,True,True,panel_degradation,0.9,loss of one of the two series cells in the panel string
+TSURU_2021-09-07__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-09-07__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-09-07__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-09-07__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-09-07__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-09-07__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-09-07__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-09-07__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-09-07__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.7,deep discharge or capacity fade
+TSURU_2021-09-07__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-09-07__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-09-07__battery_temp_drift_1,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-09-07__current_gain_error_0,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-09-07__current_gain_error_1,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-09-07__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-09-07__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-09-07__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-09-07__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-09-07__control_0,control,False,0,0,,,,,,
+TSURU_2021-09-11__open_circuit_0,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-09-11__open_circuit_1,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-09-11__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-09-11__degradation_1,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-09-11__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-09-11__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-09-11__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-09-11__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-09-11__overcurrent_pulses_0,overcurrent_pulses,True,1,2,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-09-11__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-09-11__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-09-11__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-09-11__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-09-11__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-09-11__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-09-11__battery_temp_drift_1,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-09-11__current_gain_error_0,current_gain_error,True,1,3,True,True,True,out_of_family,0.55,current-sensor gain/offset error
+TSURU_2021-09-11__current_gain_error_1,current_gain_error,True,1,2,True,True,True,out_of_family,0.5,current-sensor gain/offset error
+TSURU_2021-09-11__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-09-11__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-09-11__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-09-11__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-09-11__control_0,control,False,0,0,,,,,,
+TSURU_2021-09-13__open_circuit_0,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.7,"Broken cell interconnect, solder joint or harness/connector between panel and EPS"
+TSURU_2021-09-13__open_circuit_1,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-09-13__degradation_0,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-09-13__degradation_1,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-09-13__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-09-13__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-09-13__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-09-13__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-09-13__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.7,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-09-13__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-09-13__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-09-13__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-09-13__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-09-13__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-09-13__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-09-13__battery_temp_drift_1,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-09-13__current_gain_error_0,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-09-13__current_gain_error_1,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-09-13__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-09-13__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-09-13__control_0,control,False,0,0,,,,,,
+TSURU_2021-10-03__open_circuit_0,open_circuit,True,1,3,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-10-03__open_circuit_1,open_circuit,True,1,4,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-10-03__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-10-03__degradation_1,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-10-03__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-10-03__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-10-03__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-10-03__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-10-03__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-10-03__overcurrent_pulses_1,overcurrent_pulses,True,1,2,True,True,True,battery_overcurrent_discharge,0.8,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-10-03__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-10-03__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-10-03__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-10-03__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-10-03__battery_temp_drift_0,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-10-03__battery_temp_drift_1,battery_temp_drift,True,0,0,False,False,False,,,
+TSURU_2021-10-03__current_gain_error_0,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-10-03__current_gain_error_1,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-10-03__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-10-03__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-10-03__control_0,control,False,0,0,,,,,,
+TSURU_2021-11-05__open_circuit_0,open_circuit,True,1,4,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-11-05__open_circuit_1,open_circuit,True,1,4,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-11-05__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.55,loss of one of the two series cells in the panel string
+TSURU_2021-11-05__degradation_1,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-11-05__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-11-05__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-11-05__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-11-05__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-11-05__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-11-05__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-11-05__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-11-05__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-11-05__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-11-05__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-11-05__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-11-05__battery_temp_drift_1,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-11-05__current_gain_error_0,current_gain_error,True,1,4,True,True,True,out_of_family,0.55,current-sensor gain/offset error
+TSURU_2021-11-05__current_gain_error_1,current_gain_error,True,1,1,True,True,True,out_of_family,0.45,current-sensor gain/offset error
+TSURU_2021-11-05__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-11-05__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-11-05__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-11-05__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-11-05__control_0,control,False,0,0,,,,,,
+TSURU_2021-12-20__open_circuit_0,open_circuit,True,1,1,True,True,True,panel_open_circuit,0.85,electrical fault in the panel string or its harness
+TSURU_2021-12-20__open_circuit_1,open_circuit,True,1,5,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-12-20__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-12-20__degradation_1,degradation,True,1,2,True,True,True,panel_degradation,0.85,loss of one of the two series cells in the panel string
+TSURU_2021-12-20__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-12-20__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.7,frozen ADC/multiplexer channel or sensor supply
+TSURU_2021-12-20__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-12-20__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-12-20__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-12-20__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-12-20__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-12-20__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-12-20__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.7,deep discharge or capacity fade
+TSURU_2021-12-20__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.7,deep discharge or capacity fade
+TSURU_2021-12-20__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-12-20__battery_temp_drift_1,battery_temp_drift,True,1,2,True,True,True,out_of_family,0.5,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-12-20__current_gain_error_0,current_gain_error,True,1,2,True,True,True,out_of_family,0.5,current-sensor gain/offset error
+TSURU_2021-12-20__current_gain_error_1,current_gain_error,True,1,2,True,True,True,out_of_family,0.5,current-sensor gain/offset error
+TSURU_2021-12-20__extended_eclipse_0,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-12-20__extended_eclipse_1,extended_eclipse,True,1,1,True,True,True,extended_eclipse,0.6,Panels or their sensing failed (darkness that is not an eclipse)
+TSURU_2021-12-20__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-12-20__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-12-20__control_0,control,False,0,0,,,,,,
+TSURU_2021-12-25__open_circuit_0,open_circuit,True,1,4,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-12-25__open_circuit_1,open_circuit,True,1,4,True,True,True,panel_open_circuit,0.95,electrical fault in the panel string or its harness
+TSURU_2021-12-25__degradation_0,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-12-25__degradation_1,degradation,True,1,1,True,True,True,panel_degradation,0.8,loss of one of the two series cells in the panel string
+TSURU_2021-12-25__stuck_sensor_0,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-12-25__stuck_sensor_1,stuck_sensor,True,1,1,True,True,True,stuck_sensor,0.45,Frozen ADC channel or analogue multiplexer
+TSURU_2021-12-25__panel_overheat_0,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.7,localized heating on that face or a thermistor fault
+TSURU_2021-12-25__panel_overheat_1,panel_overheat,True,1,1,True,True,True,panel_over_temperature,0.8,face kept in the Sun for longer (spin/attitude)
+TSURU_2021-12-25__overcurrent_pulses_0,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.7,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-12-25__overcurrent_pulses_1,overcurrent_pulses,True,1,1,True,True,True,battery_overcurrent_discharge,0.75,scheduled high-power load (e.g. radio transmission)
+TSURU_2021-12-25__charge_path_fault_0,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-12-25__charge_path_fault_1,charge_path_fault,True,1,1,True,True,True,charge_path_fault,0.7,charge regulator or power-path failure
+TSURU_2021-12-25__deep_discharge_0,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-12-25__deep_discharge_1,deep_discharge,True,1,1,True,True,True,battery_undervoltage,0.75,deep discharge or capacity fade
+TSURU_2021-12-25__battery_temp_drift_0,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-12-25__battery_temp_drift_1,battery_temp_drift,True,1,1,True,True,True,out_of_family,0.45,"battery heater stuck on, high load, or thermistor drift"
+TSURU_2021-12-25__current_gain_error_0,current_gain_error,True,1,3,True,True,True,out_of_family,0.55,current-sensor gain/offset error
+TSURU_2021-12-25__current_gain_error_1,current_gain_error,True,0,0,False,False,False,,,
+TSURU_2021-12-25__partial_solar_eclipse_0,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-12-25__partial_solar_eclipse_1,partial_solar_eclipse,False,0,0,,,,,,
+TSURU_2021-12-25__control_0,control,False,0,0,,,,,,

@@ -1,0 +1,191 @@
+{
+  "incident_id": "INC0021",
+  "orbit_id": "UGUISU_2021-02-13",
+  "mode": "offline",
+  "generated_at": "2026-11-28T07:26:22+00:00",
+  "prompt_hash": "8550b13c9127",
+  "meta": {
+    "reason": "no Anthropic credentials (set ANTHROPIC_API_KEY or run `ant auth login`)"
+  },
+  "orbit_context": {
+    "facts": [
+      "Eclipse fraction 35% is within the fleet's usual range (26%-46%, median 34%).",
+      "No solar eclipse within 1 day of 2021-02-13 (nearest: total, 2020-12-14, -61 days), so Moon shadowing cannot explain reduced generation."
+    ],
+    "flags": {
+      "eclipse_fraction": "within",
+      "solar_eclipse_near": false,
+      "lunar_eclipse_near": false
+    },
+    "limitations": [
+      "Exact shadow entry/exit from a TLE needs the capture's absolute start time, which the dataset does not record; eclipse state here is measured from the panel voltages."
+    ]
+  },
+  "sources": [
+    {
+      "sid": "S1",
+      "pid": "catalogue#panel_degradation",
+      "title": "Fault catalogue \u203a Solar panel output degraded",
+      "source": "EPS Guard fault catalogue (config/faults.yaml) \u00a7panel_degradation",
+      "kind": "catalogue",
+      "faults": [
+        "panel_degradation"
+      ],
+      "text": "Solar panel output degraded (Solar array). The panel's peak voltage in sunlight stays well below its siblings' peak (below the configured ratio), so it delivers only part of its expected power. Likely causes: Loss of one cell in the panel's series string (BIRDS panels use two cells in series, so roughly half the voltage); Cracked or partially shorted cells, coverglass damage, contamination; Increased series resistance in the panel harness. First checks: Trend the panel's sunlit peak voltage over time (sudden step vs. slow decline); Compare panel current at similar sun angles with the other panels. Operator actions: Derate the panel in the power budget; Keep monitoring for progression to open circuit.",
+      "score": 1.303
+    },
+    {
+      "sid": "S2",
+      "pid": "birds_eps_system#solar-panels-and-sensing",
+      "title": "BIRDS 1U CubeSat EPS - system facts (project notes) \u203a Solar panels and sensing",
+      "source": "EPS Guard project notes summarising Data in Brief 45 (2022) 108697, doi:10.1016/j.dib.2022.108697 (CC BY 4.0), and this project's own data analysis. \u00a7Solar panels and sensing",
+      "kind": "authored",
+      "faults": [
+        "panel_open_circuit",
+        "panel_degradation",
+        "stuck_sensor",
+        "panel_over_temperature"
+      ],
+      "text": "Solar cells are mounted on five faces (+X, +Y, +Z, -X, -Z); the -Y face carries the dipole\nantenna. Each panel has two cells in series and the strings are combined in parallel. Panel\ncurrent is measured with an LMP8640 current-sense amplifier and each face has a temperature\nsensor. In this project's data a dark panel reads about 1.25-1.35 V and a lit panel sits near\nthe 4.5-5.7 V bus; current readings come in steps of about 4.66 mA.",
+      "score": 1.35
+    },
+    {
+      "sid": "S3",
+      "pid": "eps_fault_handbook#solar-panel-output-degraded",
+      "title": "EPS fault-handling handbook (project notes) \u203a Solar panel output degraded",
+      "source": "EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures. \u00a7Solar panel output degraded",
+      "kind": "authored",
+      "faults": [
+        "panel_degradation"
+      ],
+      "text": "A panel that still produces some output but whose peak voltage stays well below its siblings'\nhas lost part of its string. When panel cells are wired two in series, losing one cell roughly\nhalves the panel's open-circuit voltage, so a peak near half of the bus voltage is a strong hint\nthat one series cell no longer contributes. Other causes are cracked or partially shorted cells,\ncoverglass or contamination damage, and increased series resistance in the harness.\n\nResponse: derate the panel in the power budget using its measured output, trend its sunlit peak\nvoltage over time to distinguish a sudden step (cell or interconnect failure) from a slow\ndecline (radiation or contamination), and keep monitoring for progression to an open circuit.",
+      "score": 1.162
+    },
+    {
+      "sid": "S4",
+      "pid": "eps_fault_handbook#solar-panel-produces-no-power",
+      "title": "EPS fault-handling handbook (project notes) \u203a Solar panel produces no power",
+      "source": "EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures. \u00a7Solar panel produces no power",
+      "kind": "authored",
+      "faults": [
+        "panel_open_circuit"
+      ],
+      "text": "A panel whose voltage stays near zero for a whole sunlit period, while the other faces reach\nthe bus voltage, is not delivering power. Typical causes on body-mounted CubeSat panels are an\nopen circuit in the cell string (cracked interconnect, failed solder joint after thermal\ncycling), a broken harness or connector between the panel and the EPS board, or a failed input\nstage (blocking diode, input switch) on the EPS board.\n\nThe key discriminator between an electrical fault and an attitude effect is temperature: if the\npanel's temperature still rises and falls with illumination like the other faces, the face is\nbeing lit and the missing power is electrical. If its current channel also reads a constant\nvalue, that value is most likely the sensor offset and the panel delivers nothing.\n\nResponse: confirm that the condition persists across several orbits; remove the panel from the\npower budget (plan for N-1 panels); review whether the remaining generation still covers the\nworst-case orbit-average load with margin; reduce duty cycles of non-essential loads if not.\nA hardware open circuit cannot normally be repaired in orbit, so the goal is to operate safely\nwith reduced generation and to track whether other panels show early signs of the same failure.",
+      "score": 0.855
+    },
+    {
+      "sid": "S5",
+      "pid": "catalogue#panel_open_circuit",
+      "title": "Fault catalogue \u203a Solar panel produces no power (open circuit)",
+      "source": "EPS Guard fault catalogue (config/faults.yaml) \u00a7panel_open_circuit",
+      "kind": "catalogue",
+      "faults": [
+        "panel_open_circuit"
+      ],
+      "text": "Solar panel produces no power (open circuit) (Solar array). The panel's voltage stays at ~0 V for a whole sunlit window while the other panels reach the bus voltage, so the panel is not delivering power. Likely causes: Broken cell interconnect, solder joint or harness/connector between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond). First checks: Confirm it persists across several orbits and captures; Check whether the panel temperature still rises in sunlight (lit but not producing points to an electrical fault, not attitude); Check the panel current channel for a frozen value (sensor vs. power-path fault). Operator actions: Remove the panel from the power budget and re-plan duty cycles for N-1 panels; Watch eclipse depth of discharge and minimum battery voltage more closely.",
+      "score": 0.586
+    },
+    {
+      "sid": "S6",
+      "pid": "catalogue#panel_over_temperature",
+      "title": "Fault catalogue \u203a Solar panel over-temperature",
+      "source": "EPS Guard fault catalogue (config/faults.yaml) \u00a7panel_over_temperature",
+      "kind": "catalogue",
+      "faults": [
+        "panel_over_temperature"
+      ],
+      "text": "Solar panel over-temperature (Solar array / thermal). Panel temperature above the healthy range seen across the fleet (~50 \u00b0C). Likely causes: Slower spin or attitude change leaving one face in the Sun for longer; High beta angle season (little or no eclipse); Temperature sensor fault (check neighbours). First checks: Check how long that face stayed lit (panel current) before the peak; Compare with the other panels' temperatures and with the eclipse fraction. Operator actions: Note the reduced cell efficiency at high temperature in the power budget.",
+      "score": 0.5
+    }
+  ],
+  "citation_check": {
+    "unknown_citations_removed": [],
+    "items_without_citation": 0
+  },
+  "solution": {
+    "headline": "Solar panel output degraded on +Y voltage (V) (UGUISU_2021-02-13)",
+    "assessment": "Solar panel output degraded on +Y voltage (V) (UGUISU_2021-02-13, 5\u201390 min). Warning, high confidence (0.95). Likely cause: loss of one of the two series cells in the panel string. Supporting: +Y temperature swings 40.0 \u00b0C in sunlight vs 38.8 \u00b0C for the other faces, so the face is being lit. The missing power is an electrical fault, not attitude. +Y current stays at 4.66 mA in sunlight (spread 0.0 mA): no power is delivered; a constant non-zero value is most likely the sensor's offset. Peak 3.04 V is 56% of the other faces' 5.44 V, consistent with one of the two series cells no longer contributing. Same fault in 3 of 3 captures of UGUISU (UGUISU_2020-10-23 \u2026 UGUISU_2021-04-10): persistent (present in nearly every capture).",
+    "evidence_sufficient": true,
+    "root_causes": [
+      {
+        "cause": "loss of one of the two series cells in the panel string",
+        "likelihood": "high",
+        "reasoning": "Peak 3.04 V is 56% of the other faces' 5.44 V, consistent with one of the two series cells no longer contributing.",
+        "citations": [
+          "S1",
+          "S3",
+          "S2"
+        ]
+      },
+      {
+        "cause": "Cracked or partially shorted cells, coverglass damage, contamination",
+        "likelihood": "low",
+        "reasoning": "Alternative listed in the fault catalogue; not singled out by the evidence.",
+        "citations": [
+          "S1"
+        ]
+      },
+      {
+        "cause": "Increased series resistance in the panel harness",
+        "likelihood": "low",
+        "reasoning": "Alternative listed in the fault catalogue; not singled out by the evidence.",
+        "citations": [
+          "S1"
+        ]
+      }
+    ],
+    "immediate_actions": [
+      {
+        "action": "Derate the panel in the power budget",
+        "rationale": "Planning or monitoring step; does not command the spacecraft.",
+        "risk": "low",
+        "citations": [
+          "S1",
+          "S3",
+          "S2"
+        ]
+      },
+      {
+        "action": "Keep monitoring for progression to open circuit",
+        "rationale": "Planning or monitoring step; does not command the spacecraft.",
+        "risk": "low",
+        "citations": [
+          "S1",
+          "S3",
+          "S2"
+        ]
+      }
+    ],
+    "investigation_steps": [
+      {
+        "step": "Trend the panel's sunlit peak voltage over time (sudden step vs. slow decline)",
+        "expected_outcome": "Confirms or rules out the leading cause.",
+        "citations": [
+          "S1",
+          "S3",
+          "S2"
+        ]
+      },
+      {
+        "step": "Compare panel current at similar sun angles with the other panels",
+        "expected_outcome": "Confirms or rules out the leading cause.",
+        "citations": [
+          "S1",
+          "S3",
+          "S2"
+        ]
+      }
+    ],
+    "monitoring": [
+      {
+        "what": "+Y voltage (V) in every new capture",
+        "trigger": "Solar panel output degraded detected again, or a change in its severity"
+      }
+    ],
+    "operational_impact": "One of the five solar faces contributes only part of its output, so orbit-average generation is reduced; the margin over the eclipse load shrinks, most in orbits where that face would have faced the Sun.",
+    "caveats": [
+      "Exact shadow entry/exit from a TLE needs the capture's absolute start time, which the dataset does not record; eclipse state here is measured from the panel voltages.",
+      "Generated offline from the fault catalogue and the evidence checks; no language model was used."
+    ]
+  }
+}
