@@ -79,10 +79,29 @@ The latest semantic integration smoke in `reports/retrieval_integration_v3.json`
 
 A correct diagnosis plus escalation is not a completed actionable recovery. These traces establish integration and source/policy checks; they do not establish that semantic retrieval improves end-to-end action selection or that an agent beats rules.
 
-## 5. Software and operational verification
+## 5. EPS golden development protocol
+
+`birds-eps-golden-v1` adds 400 Rules-only plus 100 disjoint paired development
+configurations. It is separate from the chronological 26-case EPS probe set and
+does not inherit Aurora cases or results. Received evidence, explicit references,
+production approval and actual final response state determine end-to-end success.
+Human label review remains pending. See [EPS_GOLDEN.md](EPS_GOLDEN.md) for the
+frozen dataset, current reports, resume semantics and paid-service gates.
+
+The frozen-code evaluation completed on November 30, 2026 UTC (December 1 local).
+Rules passed 299/400 and 75/100 on the two stages. Authorized QGenie runs using
+`azure::gpt-5.4-mini` with reasoning `none` completed paired RAG 20/100 and Deep
+Agents 23/100. All 700 mode trials completed with zero execution errors and
+matched three-mode coverage is 100/100. All 283 reference-check failures remain
+in the denominator. All modes used the same strict lexical retrieval profile;
+this does not establish performance under semantic/hybrid retrieval. The
+automated audit reviewed 500 labels (78 review questions), but human label and
+answer-faithfulness approval remain pending.
+
+## 6. Software and operational verification
 
 `tests/` checks causal input boundaries, actual ML invocation, source/target applicability, hidden-label exclusion, citation validation, stale/replayed approval, persistence, API behavior, tracing payloads and embedding/cache integrity. Offline fixtures prevent tests from exporting traces or requiring service keys.
 
-The six JavaScript replay tests use the shipped UI with a fake API/clock to check request serialization, pause during an in-flight update, investigation/approval freezing, end-of-recording, request errors and tab visibility. They do not replace interactive browser visual QA. HTTP checks and JavaScript syntax/DOM checks passed; the supported browser connection and Docker daemon were unavailable for the corresponding visual/image-build checks.
+The six JavaScript replay tests use the shipped UI with a fake API/clock to check request serialization, pause during an in-flight update, investigation/approval freezing, end-of-recording, request errors and tab visibility. Thirteen additional golden-control tests cover explicit paid confirmation, profile-specific result selection, stale asynchronous responses and report/error rendering. The November 30, 2026 integration run passed all 193 Python and 19 JavaScript tests. They do not replace interactive browser visual QA. HTTP checks and JavaScript syntax/DOM checks passed; the supported browser connection and Docker daemon were unavailable for the corresponding visual/image-build checks.
 
 For exact commands and verification history, see [EPS_VALIDATION.md](EPS_VALIDATION.md). For the timed presentation and claims to defend, see [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md).

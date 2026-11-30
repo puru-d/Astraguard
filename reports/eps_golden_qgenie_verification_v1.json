@@ -1,0 +1,40 @@
+{
+  "configured_model_advertised": true,
+  "created_utc": "2026-11-30T18:06:11.564482+00:00",
+  "credentials": "Read from the existing local project .env and supplied only to process environment; no key exported.",
+  "documentation_access": "Documentation redirect required interactive Microsoft sign-in; live API and existing local configuration verified instead.",
+  "gateway": "qgenie-api.qualcomm.com/v1",
+  "kind": "live_qgenie_verification",
+  "model": "azure::gpt-5.4-mini",
+  "model_list_http_status": 200,
+  "model_list_payload_field": "models",
+  "responses_preflight": {
+    "input_tokens": 9,
+    "output_tokens": 5,
+    "status": "verified"
+  },
+  "structured_output_checks": [
+    {
+      "execution_errors": 0,
+      "mode": "rag",
+      "report": "eps_golden_run_67b4fdc283487877e2eeb049.json",
+      "status": "complete",
+      "task_passed": 0,
+      "token_usage": {
+        "input_tokens": 6429,
+        "output_tokens": 725
+      }
+    },
+    {
+      "execution_errors": 0,
+      "mode": "deepagents",
+      "report": "eps_golden_run_2357b9fa6b24ad8aa31b5b5c.json",
+      "status": "complete",
+      "task_passed": 0,
+      "token_usage": {
+        "input_tokens": 11874,
+        "output_tokens": 957
+      }
+    }
+  ]
+}

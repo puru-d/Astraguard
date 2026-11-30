@@ -1,0 +1,125 @@
+{
+  "accepted": 500,
+  "candidate_budget": 10000,
+  "candidates": 581,
+  "complete": true,
+  "generation_seed": 1000,
+  "protocol": "birds-eps-golden-v1",
+  "rejections": {
+    "duplicate_effective_input": 6,
+    "evidence: declared predicate not met": 19,
+    "evidence: insufficient received history": 12,
+    "placement: prefix or follow-up unavailable": 8,
+    "unplaceable_injection": 36
+  },
+  "requested": 500,
+  "scenario_counts": {
+    "ambiguous": {
+      "paired": 7,
+      "rules": 30
+    },
+    "battery_temp_drift": {
+      "paired": 8,
+      "rules": 31
+    },
+    "charge_path_fault": {
+      "paired": 8,
+      "rules": 31
+    },
+    "control": {
+      "paired": 7,
+      "rules": 30
+    },
+    "current_gain_error": {
+      "paired": 8,
+      "rules": 31
+    },
+    "deep_discharge": {
+      "paired": 8,
+      "rules": 31
+    },
+    "degradation": {
+      "paired": 8,
+      "rules": 31
+    },
+    "extended_eclipse": {
+      "paired": 7,
+      "rules": 31
+    },
+    "open_circuit": {
+      "paired": 8,
+      "rules": 31
+    },
+    "overcurrent_pulses": {
+      "paired": 8,
+      "rules": 31
+    },
+    "panel_overheat": {
+      "paired": 8,
+      "rules": 31
+    },
+    "partial_solar_eclipse": {
+      "paired": 7,
+      "rules": 30
+    },
+    "stuck_sensor": {
+      "paired": 8,
+      "rules": 31
+    }
+  },
+  "scenario_targets": {
+    "ambiguous": {
+      "paired": 7,
+      "rules": 30
+    },
+    "battery_temp_drift": {
+      "paired": 8,
+      "rules": 31
+    },
+    "charge_path_fault": {
+      "paired": 8,
+      "rules": 31
+    },
+    "control": {
+      "paired": 7,
+      "rules": 30
+    },
+    "current_gain_error": {
+      "paired": 8,
+      "rules": 31
+    },
+    "deep_discharge": {
+      "paired": 8,
+      "rules": 31
+    },
+    "degradation": {
+      "paired": 8,
+      "rules": 31
+    },
+    "extended_eclipse": {
+      "paired": 7,
+      "rules": 31
+    },
+    "open_circuit": {
+      "paired": 8,
+      "rules": 31
+    },
+    "overcurrent_pulses": {
+      "paired": 8,
+      "rules": 31
+    },
+    "panel_overheat": {
+      "paired": 8,
+      "rules": 31
+    },
+    "partial_solar_eclipse": {
+      "paired": 7,
+      "rules": 30
+    },
+    "stuck_sensor": {
+      "paired": 8,
+      "rules": 31
+    }
+  },
+  "shortfall": 0
+}

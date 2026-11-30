@@ -1,8 +1,8 @@
 """Evidence-only EPS investigator with deterministic, RAG and bounded agent modes."""
 import copy
 import json
-import os
 import time
+from .config import chat_configured, chat_model, chat_options
 from .eps_schemas import EPSPlan, EPSHypothesis, EPS_ACTION_MAP
 from .eps_knowledge import search, configured_method
 from .eps_safety import validate_plan
@@ -35,9 +35,11 @@ citations. An escalated plan must have actions=[]. Retrieve at least the EPS-OPS
 when data is missing or nominal; every final plan requires retrieved document evidence.'''
 
 class Tools:
-    def __init__(self, replay, event):
+    def __init__(self, replay, event, *, retrieval_method=None, allow_retrieval_fallback=True):
         self.replay = copy.deepcopy(replay)
         self.event = copy.deepcopy(event)
+        self.retrieval_method = retrieval_method
+        self.allow_retrieval_fallback = allow_retrieval_fallback
         self.trace = []
         self.retrieved = {}
 
@@ -70,7 +72,7 @@ class Tools:
 
     def retrieve(self, query):
         def result():
-            docs = search(query,6)
+            docs = search(query,6,method=self.retrieval_method,allow_fallback=self.allow_retrieval_fallback)
             self.retrieved.update({d['chunk_id']:d for d in docs})
             return {'allowed_procedure_ids':sorted({d['procedure_id'] for d in docs if d.get('procedure_id')}),
                     'allowed_evidence_ids':[d['chunk_id'] for d in docs], 'chunks':docs,
@@ -118,11 +120,37 @@ def rules_plan(tools):
         procedure_ids=actual,evidence_ids=list(tools.retrieved),actions=actions,target_channel=channel,
         escalation_required=escalation,missing_evidence=missing)
 
+def _chat_client(**options):
+    """Preserve unknown usage before SDK coercion and LangChain's zero defaults."""
+    from openai import OpenAI
+
+    class UsagePreservingOpenAI(OpenAI):
+        def _process_response_data(self, *, data, cast_to, response):
+            # This SDK boundary receives the original decoded HTTP payload. Using
+            # AIMessage.usage_metadata is too late: missing counts become zeros.
+            if isinstance(data,dict) and 'usage' in data:
+                usage=data['usage']
+                valid=isinstance(usage,dict) and all(
+                    type(usage.get(key)) is int and usage[key]>=0
+                    for key in ('input_tokens','output_tokens'))
+                if valid and usage.get('total_tokens') is not None:
+                    valid=type(usage['total_tokens']) is int and usage['total_tokens']>=0
+                if not valid:
+                    data={**data,'usage':None}
+            return super()._process_response_data(data=data,cast_to=cast_to,response=response)
+
+    return UsagePreservingOpenAI(**options)
+
+
 def live_plan(tools, mode):
-    if not os.getenv('OPENAI_API_KEY'): raise RuntimeError('Configure OPENAI_API_KEY in the local .env file')
+    if not chat_configured(): raise RuntimeError('Configure EPS_CHAT_API_KEY or OPENAI_API_KEY in the local .env file')
     from langchain_openai import ChatOpenAI
-    name = os.getenv('OPENAI_MODEL','gpt-4.1-mini')
-    model = ChatOpenAI(model=name,timeout=60,max_retries=1,max_tokens=3000,temperature=0,use_responses_api=True)
+    name = chat_model()
+    options=chat_options()
+    connection_limits={'timeout':60,'max_retries':1}
+    client=_chat_client(api_key=options['api_key'],base_url=options['base_url'],**connection_limits)
+    model = ChatOpenAI(model=name,max_tokens=3000,temperature=0,use_responses_api=True,
+                       root_client=client,client=client.chat.completions,**connection_limits,**options)
     if mode=='rag':
         evidence = tools.evidence(); current = tools.telemetry(); trends = tools.trends()
         candidate = next(iter(evidence.get('incidents',[])),{})
@@ -130,7 +158,7 @@ def live_plan(tools, mode):
         if candidate.get('fault_type'): tools.retrieve(candidate['fault_type'].replace('_',' '))
         context={'telemetry':current,'trends':trends,'detector':evidence,'retrieved':list(tools.retrieved.values()),
                  'citation_contract':citation_contract(tools)}
-        response = model.with_structured_output(EPSPlan,method='json_schema',include_raw=True).invoke(
+        response = model.with_structured_output(EPSPlan,method='json_schema',strict=True,include_raw=True).invoke(
             [('system',PROMPT),('human',json.dumps(context))])
         if response.get('parsed') is None: raise RuntimeError('OpenAI did not return a valid EPS plan')
         plan=response['parsed']
@@ -139,6 +167,7 @@ def live_plan(tools, mode):
         return repair_if_needed(tools,plan,[response['raw']],model,name)
     from deepagents import create_deep_agent, HarnessProfile, GeneralPurposeSubagentProfile, register_harness_profile
     from langchain.agents.middleware import ModelCallLimitMiddleware
+    from langchain.agents.structured_output import ProviderStrategy
     from langchain_core.tools import tool
     @tool
     def get_current_telemetry() -> dict:
@@ -163,7 +192,8 @@ def live_plan(tools, mode):
     register_harness_profile('openai:'+name,HarnessProfile(general_purpose_subagent=GeneralPurposeSubagentProfile(enabled=False),
         excluded_tools=frozenset({'ls','read_file','write_file','edit_file','glob','grep','execute'})))
     agent=create_deep_agent(model=model,tools=[get_current_telemetry,get_telemetry_trends,get_detector_evidence,
-        search_procedures,preview_response],system_prompt=PROMPT,response_format=EPSPlan,subagents=[],
+        search_procedures,preview_response],system_prompt=PROMPT,
+        response_format=ProviderStrategy(EPSPlan,strict=True),subagents=[],
         middleware=[ModelCallLimitMiddleware(run_limit=8,exit_behavior='error')])
     response=agent.invoke({'messages':[('user','Investigate the observed EPS incident. Gather evidence and return a cited plan.')]},
         config={'recursion_limit':24})
@@ -190,7 +220,7 @@ def repair_if_needed(tools,plan,messages,model,name):
              'current_telemetry':tools.replay.observe(),'detector':tools.event,
              'instruction':'Revise once using observed evidence. Cite exact source IDs. Never combine escalation with actions. If unsure, abstain and escalate with retrieved evidence.'}
     start=time.perf_counter()
-    response=model.with_structured_output(EPSPlan,method='json_schema',include_raw=True).invoke(
+    response=model.with_structured_output(EPSPlan,method='json_schema',strict=True,include_raw=True).invoke(
         [('system',PROMPT),('human',json.dumps(payload))])
     if response.get('parsed') is None: raise RuntimeError('OpenAI returned no valid revised EPS plan')
     revised=response['parsed']; messages=list(messages)+[response['raw']]
@@ -200,7 +230,7 @@ def repair_if_needed(tools,plan,messages,model,name):
         'latency_ms':round((time.perf_counter()-start)*1000,2)})
     return revised,messages,name
 
-def investigate(replay,event,mode='rules'):
+def investigate(replay,event,mode='rules',*,retrieval_method=None,allow_retrieval_fallback=True):
     # Explicit safe inputs: the replay object also contains hidden injection labels
     # and the clean counterfactual, so it must never be passed to auto-serialization.
     inputs={'mode':mode,'current_telemetry':replay.observe(),
@@ -208,14 +238,17 @@ def investigate(replay,event,mode='rules'):
                         'threshold','attributed_channel']}}
     with span('AstraGuard EPS investigation',inputs=inputs,metadata={'mode':mode,
               'pipeline_version':'birds-eps-v2','prompt_version':'birds-eps-investigator-v2',
-              'retrieval_method':configured_method()}) as run:
-        result=_investigate(replay,event,mode)
+              'retrieval_method':retrieval_method or configured_method()}) as run:
+        result=_investigate(replay,event,mode,retrieval_method=retrieval_method,
+                            allow_retrieval_fallback=allow_retrieval_fallback)
         if run is not None: result['langsmith_trace_id']=str(run.id)
         finish(run,result)
         return result
 
-def _investigate(replay,event,mode='rules'):
-    start=time.perf_counter(); tools=Tools(replay,event); messages=[]; model='deterministic'
+def _investigate(replay,event,mode='rules',*,retrieval_method=None,allow_retrieval_fallback=True):
+    start=time.perf_counter()
+    tools=Tools(replay,event,retrieval_method=retrieval_method,allow_retrieval_fallback=allow_retrieval_fallback)
+    messages=[]; model='deterministic'
     if mode=='rules': plan=rules_plan(tools)
     else: plan,messages,model=live_plan(tools,mode)
     with span('Independent plan validation',inputs={'plan':plan.model_dump()},run_type='tool') as run:
@@ -228,8 +261,15 @@ def _investigate(replay,event,mode='rules'):
         if not preview.get('ready'):
             validation['valid']=False; validation['violations'].append('E12: independent response preview failed')
     usage={'input_tokens':0,'output_tokens':0}
-    for message in messages:
-        for key in usage: usage[key]+=(getattr(message,'usage_metadata',None) or {}).get(key,0)
+    if mode!='rules':
+        from langchain_core.messages import AIMessage
+        reported=[message.usage_metadata for message in messages if isinstance(message,AIMessage)]
+        # Partial paid usage must not masquerade as a complete (or zero) total.
+        if not reported or any(values is None or any(values.get(key) is None for key in usage)
+                               for values in reported):
+            usage={key:None for key in usage}
+        else:
+            usage={key:sum(values[key] for values in reported) for key in usage}
     return {'mode':mode,'model':model,'plan':plan.model_dump(),'validation':validation,'preview':preview,
         'citations':[c for c in tools.retrieved.values() if c['chunk_id'] in plan.evidence_ids or c.get('procedure_id') in plan.procedure_ids],
         'trace':tools.trace,'latency_ms':round((time.perf_counter()-start)*1000,2),

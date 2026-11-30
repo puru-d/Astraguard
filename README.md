@@ -31,6 +31,7 @@ For an existing checkout, keep your `.env` and add missing fields from `.env.exa
 | Replay, detector, deterministic investigation and approval | No external service required |
 | Semantic retrieval for a previously unseen query | `OPENAI_API_KEY`; falls back to explicitly labeled lexical retrieval when unavailable |
 | OpenAI RAG / Deep Agents investigation | `OPENAI_API_KEY`; `OPENAI_MODEL` defaults to `gpt-4.1-mini` |
+| Optional chat-only gateway | `EPS_CHAT_BASE_URL`, `EPS_CHAT_API_KEY`, `EPS_CHAT_MODEL`, optional `EPS_CHAT_REASONING_EFFORT`; embedding settings stay separate |
 | Optional LangSmith tracing | LangSmith key, tracing flag and destination; see [setup](docs/LANGSMITH.md) |
 | Choose a retrieval method manually | `EPS_RETRIEVAL_MODE=lexical`, `semantic`, or `hybrid`; blank uses the evaluated default |
 
@@ -47,6 +48,12 @@ Set credentials only in `.env` on the server. Each teammate should supply their 
 A pending approval freezes playback. Resuming after a monitoring/escalation report receives new evidence and clears that report; a new investigation is required. Loading a saved incident is paused. Playback also pauses when the tab is hidden or a request fails, and stops at the recording end.
 
 The **Knowledge library** lets you compare three retrieval methods for the same text query. That selector changes library searches only; investigations use the configured default. **Evaluation** displays model/retrieval comparisons and recorded smoke results.
+
+**Evaluation → EPS golden evaluation** adds 500 EPS-native development configurations
+(400 Rules-only and 100 disjoint paired cases), reference checks, resumable offline
+evaluation and explicitly confirmed paid single-case runs. The existing EPS app
+and legacy results remain intact. See [EPS golden evaluation](docs/EPS_GOLDEN.md)
+for commands, provider configuration and limitations; human label review is pending.
 
 ## How the pipeline connects
 
@@ -91,6 +98,7 @@ The dense index uses OpenAI `text-embedding-3-small`, 1,536 dimensions, and exac
 | Chronological workflow probes | Correct-type fault recall **16/19**; first-alert diagnosis **17/25** | Two-recording integration set; one of 26 requested injections did not fit; early generic alerts may escalate |
 | Retrieval comparison | Semantic test hit@6 **32/35** | Held-out query wording against the same corpus; not new spacecraft failures |
 | Latest semantic integration smoke | Three valid final plans; deterministic panel mitigation; RAG panel diagnosis with escalation; Deep Agents abstention | Wiring and policy checks, not a comparative agent-success benchmark |
+| EPS golden development comparison | Rules-only **299/400**; paired Rules **75/100**, RAG **20/100**, Deep Agents **23/100**; zero execution errors | All 100 paired cases attempted in every mode with lexical retrieval and verified QGenie access; human labels pending |
 
 Twenty clean recordings train the EPS model, and fourteen disjoint recordings provide test backgrounds. The split is by recording sheet, not by entire workbook or unseen satellite. Repeated injections share source recordings. The original saved hybrid result reproduced, and retraining with a past-only load feature retained its batch metrics. ML alone is weaker than the hybrid; **94% is not an ML-only or end-to-end agent result**.
 
@@ -109,7 +117,7 @@ Rebuilding is optional for a normal clone. These commands retain the supplied ex
 .venv/bin/python -m scripts.evaluate_retrieval --select-default
 .venv/bin/python -m scripts.evaluate_eps
 .venv/bin/python -m pytest tests -q
-node --test tests/replay_controls.test.cjs
+node --test tests/*.test.cjs
 ```
 
 The optional JavaScript checks require Node. Python tests force offline defaults even if your `.env` enables tracing or semantic services. `--queries` pre-populates the local evaluation-query cache; strict retrieval evaluation never disguises a fallback as a semantic result. Rebuilding the corpus invalidates its old embedding index and frozen benchmark fingerprint; changes require a new versioned evaluation, not edited test labels.
