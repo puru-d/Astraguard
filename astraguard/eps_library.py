@@ -23,6 +23,7 @@ def project_procedures():
         if title == heading:
             raise ValueError(f"Invalid project procedure heading in {path.name}")
         _, _, revision_line = body.lstrip("\n").partition("Revision: ")
+        tags = re.search(r"^<!-- faults: (.+) -->$", body, re.M)
         procedures[procedure_id] = {
             "id": procedure_id,
             "title": title,
@@ -31,6 +32,7 @@ def project_procedures():
             "text": re.sub(r"<!--.*?-->\n", "", body.strip(), flags=re.S),
             "source_url": f"/api/project-procedures/{procedure_id}",
             "allowed_actions": [],
+            "fault_tags": tags[1].split(", ") if tags else [],
         }
     return procedures
 
@@ -48,7 +50,7 @@ def documents():
     return [*corpus(), *project_procedures().values()]
 
 
-def library_search(query, method=None):
+def search_with_project_procedures(query, method=None):
     existing = search(query, method=method)
     if not query.strip() or not project_procedures():
         return existing

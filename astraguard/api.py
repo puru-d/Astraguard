@@ -41,7 +41,7 @@ def recordings(): return catalog()
 def procedures(): return eps_library.documents()
 
 @app.get('/api/knowledge/search')
-def knowledge_search(q:str,method:str | None=None): return eps_library.library_search(q,method)
+def knowledge_search(q:str,method:str | None=None): return eps_library.search_with_project_procedures(q,method)
 
 @app.get('/api/project-procedures/{procedure_id}')
 def project_procedure(procedure_id:str):

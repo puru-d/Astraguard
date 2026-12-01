@@ -9,10 +9,11 @@ ACTION_CAUSES = {'derate_panel': {'panel_open_circuit','panel_degradation'},
 def validate_plan(plan, observed, retrieved, event):
     errors = []
     docs = {d['id']:d for d in corpus() if d.get('kind')=='team_authored_procedure'}
-    retrieved_procs = {c.get('procedure_id') for c in retrieved}
+    retrieved_procs = {c.get('procedure_id') for c in retrieved
+                       if c.get('procedure_id') in docs or c.get('kind')=='project_procedure'}
     retrieved_chunks = {c['chunk_id'] for c in retrieved}
-    if any(p not in docs or p not in retrieved_procs for p in plan.procedure_ids):
-        errors.append('E01: procedure must be a team-authored SOP actually retrieved in this investigation')
+    if any(p not in retrieved_procs for p in plan.procedure_ids):
+        errors.append('E01: cite an EPS SOP or project procedure actually retrieved in this investigation')
     if any(c not in retrieved_chunks for c in plan.evidence_ids):
         errors.append('E02: evidence citations must name retrieved chunk IDs')
     if not plan.evidence_ids:

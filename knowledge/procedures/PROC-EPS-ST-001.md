@@ -1,6 +1,6 @@
 # PROC-EPS-ST-001: Confirm a frozen reading
 
-Revision: 1. BIRDS EPS project procedure.
+Revision: 2. BIRDS EPS project procedure.
 
 ## Applicability
 
@@ -10,9 +10,9 @@ a panel voltage or current stays flat above its dark level in sunlight while oth
 
 ## Diagnostic checks
 
-1. Count consecutive identical raw codes; with 5 s sampling and a ~120 s spin period, more than ~24 identical lit samples cannot be a real signal.
+1. Measure the duration of the flat run using recording timestamps and exclude gaps. Compare it with the observed cycle on healthy faces. Use raw codes when available and treat repeated readings as evidence of a possible freeze.
 2. Check the same panel's other channels.
-3. If they still respond, the panel works and the channel is frozen. Escalate if several channels freeze together.
+3. If they still respond, a frozen channel is more likely. Escalate if several channels freeze together.
 
 ## Allowed actions
 
@@ -27,3 +27,5 @@ Apply the checks to the available evidence and record the outcome.
 EPS Guard procedure library, written for this project from general small-spacecraft EPS practice and the BIRDS system facts. Not a mission-approved procedure; every commanded step needs operations-team approval.
 
 Source: `proc_sensors_telemetry.md`, **Sensor and telemetry procedures**, entry `ST-01`.
+
+Sampling reference: https://github.com/BIRDSOpenSource/EPS_dataset
