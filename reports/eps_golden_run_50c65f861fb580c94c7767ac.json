@@ -1,0 +1,986 @@
+{
+  "blocker": null,
+  "created_utc": "2026-12-01T13:35:11.503956+00:00",
+  "manifest": "eps_golden_paired_v2",
+  "manifest_sha256": "be361e2fa577958c174982784d64618e67abeb200c65d551adb632c47065a4b3",
+  "mode": "rag",
+  "planned_case_ids": [
+    "EPS-GOLD-00010"
+  ],
+  "preflight": {
+    "chat_usage": {
+      "input_tokens": 9,
+      "output_tokens": 5
+    }
+  },
+  "profile": {
+    "allow_retrieval_fallback": false,
+    "retrieval_method": "lexical"
+  },
+  "protocol": "birds-eps-golden-v1",
+  "provenance": {
+    "allow_retrieval_fallback": false,
+    "budgets": {
+      "agent_model_calls": 8,
+      "max_output_tokens": 3000,
+      "max_retries": 1,
+      "policy_revisions": 1,
+      "recursion_limit": 24,
+      "timeout_s": 60
+    },
+    "dependencies": {
+      "deepagents": "0.7.35",
+      "langchain-openai": "1.7.4",
+      "numpy": "2.5.4",
+      "openai": "3.49.0",
+      "pandas": "2.3.3",
+      "pydantic": "2.14.3",
+      "scikit-learn": "1.9.1"
+    },
+    "embedding_endpoint_sha256": null,
+    "mode": "rag",
+    "provider": {
+      "endpoint_sha256": "38ee863bda56e4d81867982bdc9642527124bbfa395a8d9fa9862a7c0eeb1ac4",
+      "model": "azure::gpt-5.4-mini",
+      "provider": "qgenie-api.qualcomm.com",
+      "reasoning_effort": "none"
+    },
+    "retrieval_method": "lexical",
+    "source_sha256": {
+      "astraguard/config.py": "424f9fac63cc82501f3ea727ac0cd100f96f4068528396e81ed80c2587f5ae75",
+      "astraguard/embeddings.py": "663d8461b5917bc1a453b9dbac76d720df26d3bb6f5e141be0c538f85e02e209",
+      "astraguard/eps_backend.py": "1e4fbca0236200a772e642b74cc0cdcc647cf28e063e0e08bbe37bede9181939",
+      "astraguard/eps_golden.py": "962a635eb7c6f57927104ccef5763c63e6767451a236603c443f4a5da9a5b9f5",
+      "astraguard/eps_golden_catalog.py": "537f6ef4f62994347b0c448531aaf3f275c7e0f7acb7beb56a8503419283a1b7",
+      "astraguard/eps_golden_dashboard.py": "5bf7013db94e3c06a0445a019f2d3ec3736020c9b1ff5ece14b6c93cb11fbb57",
+      "astraguard/eps_golden_evaluation.py": "c66903c9b8aefd596d7fcc07b3642d4a3fefb562b95a04e586d7c9bfa214b1c5",
+      "astraguard/eps_investigation.py": "1b4e7c1ed11cb879dbf47ed63494d39b690345a73e149f120046e136ac89ce9a",
+      "astraguard/eps_knowledge.py": "6267e352e194a17fdc032087ee6f343d584ee84e307e7fc108b570148c2ebb19",
+      "astraguard/eps_knowledge_lexical.py": "469fb6e90acc492cdb6630624a22b96035fa7672619b0732d50be18a1857e57e",
+      "astraguard/eps_safety.py": "d4847d60f6dd9da10b17a20c1412b6597139152e34af0f03fbabce140cfcecfe",
+      "astraguard/eps_schemas.py": "a37924405ba56b4c0f1f4f0ecb70716f9dbd203fc4c3e816106ece0fb41d73c2",
+      "astraguard/eps_service.py": "60c1445cb7b5d933af2e0bdac57a58bb0f368bd200192b584320ffd690ddf217",
+      "astraguard/golden_suite.py": "c38308202ee6b70ec259309a1986171b08ea68039bb3b4ed91323821f3865b13",
+      "astraguard/observability.py": "644b0906dbe646895b5fd8388180e577b48dc363e354a08dd8c7f620978d06d9",
+      "astraguard/schemas.py": "207498af9a0ccf748bfd52041eeef86c2ed795d80c64195d9baf403d9596bd74",
+      "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+      "eps_guard_v/src/eps_guard/__init__.py": "cf9b7f7d80367d40faf78a204d962c87d5117dd876740f829518206d3311d404",
+      "eps_guard_v/src/eps_guard/advisor.py": "e04e59495ae36010d31bb38cdf43af315fb46ace7113c08a224971fedc4d2a53",
+      "eps_guard_v/src/eps_guard/assumptions.py": "dd075b677e4f55ca8f92fc269371b26d16179113ff11ecfe4f542804c1eeecb9",
+      "eps_guard_v/src/eps_guard/benchmark.py": "e70077cbe0b5ab6cb656371aa8962762aff7ecf3517a7ed019adb5d42294a3fb",
+      "eps_guard_v/src/eps_guard/cli.py": "c1ffdfcc8bb5147f7a92f6734d4f2a6bb0e332e88ca94b4f72edc69b68100335",
+      "eps_guard_v/src/eps_guard/columns.py": "06224ad25f715b554c17ff7f1c7f2d2b536882bb561cc5b4b7634784dc747718",
+      "eps_guard_v/src/eps_guard/config.py": "614ddcef07b06528773b10527ca41ced8153218757fc9cb200123dc25cf61cf0",
+      "eps_guard_v/src/eps_guard/context.py": "816e19be31e21ec737ee4342fdb438b22b0a2c29fc2fcc930d59edc96be2c05f",
+      "eps_guard_v/src/eps_guard/demo.py": "a3aade4adfb6ae2a07c7d78e6815ce2699e394e0cd4914bdd95daced95badfe4",
+      "eps_guard_v/src/eps_guard/evaluate.py": "b9db8d74d068318b15689e9b99e583e30b69a588934f99f3d01f1103bed977e4",
+      "eps_guard_v/src/eps_guard/faults.py": "d9a9b055e7181d2ba2275a0bf09401ebe474dee5f9b9ee0b568b9ec09703ce61",
+      "eps_guard_v/src/eps_guard/features.py": "870bf8a8aa3844923d64656a7443640c4f74f9a76930493efccff3d4da69a94a",
+      "eps_guard_v/src/eps_guard/ground.py": "7c20680fd8430c9e56309d9a1a5fe6e2efcb52f027b9d97bb0a48dc372b52eba",
+      "eps_guard_v/src/eps_guard/incidents.py": "50a47a785985ad2be09d2572e6c392094aaf149d9888b63177f2a83f54b5eae2",
+      "eps_guard_v/src/eps_guard/inject.py": "22805c945ee9bc228199c8e593c306696ea1e33fd74527bafc82d0cde9c4c775",
+      "eps_guard_v/src/eps_guard/kb.py": "3bc2df6d91512dfc056b1ec9e7963908d9a65c59f2e860051097d244f09fe6a8",
+      "eps_guard_v/src/eps_guard/live.py": "d5127ef84947890099a003fa6fd33c13a57374fee2efb8ab12f4aed8e52cb98e",
+      "eps_guard_v/src/eps_guard/loader.py": "2bf0197ed36f791c1ce816be7af2061b2c9ce28a116ed0d32537cb41f16dfc44",
+      "eps_guard_v/src/eps_guard/ml.py": "8eaa83e4fc30baf82854dc1cc92bbf62603831d8c77ab90ad32ba18b9f480fbe",
+      "eps_guard_v/src/eps_guard/ml_benchmark.py": "f5a73f2d8a14969f2c7e0303c969c87161c65129f623204f69c571c8df2d8e64",
+      "eps_guard_v/src/eps_guard/pipeline.py": "13366b739d382c6292231473b850491b29facba2100f3e6e98e79d59ff5acbc9",
+      "eps_guard_v/src/eps_guard/quality.py": "2d102498578d4a2c73d6a36154a3788266834d3e2e7c8215afdba4f070bc204c",
+      "eps_guard_v/src/eps_guard/report.py": "fdef0c66248a75cabc507b3031766de9fc3d65bb22862aa25797cd4dd449aad3",
+      "eps_guard_v/src/eps_guard/response.py": "23a7e60d211ac8c7c4c9797171576e331049262ec20d950eb2d61aaf557ef340",
+      "eps_guard_v/src/eps_guard/rule_docs.py": "058e61ca97a97552f091b3962b0d1d95d1e2996f9643daf09131979365afae9b",
+      "eps_guard_v/src/eps_guard/rules.py": "04498bd2c20379d8dc09b850d2af1f5e38b37e77f76ad9f1088e4bfff8444022",
+      "eps_guard_v/src/eps_guard/schema.py": "9267b0cbdfd4098eedace0e6291f76ac76f02664bed868556c311605ed9b7e4f",
+      "eps_guard_v/src/eps_guard/stats.py": "622321683f4509b959acb1e3f3800677c8f75abdfd93a265b7a97d244d60fb38",
+      "eps_guard_v/src/eps_guard/summary.py": "e2db771b03c4ab5affaff3bd32ff87a1213f4d8c9976156539ab879c70f1ee55",
+      "eps_guard_v/src/eps_guard/thresholds.py": "6092183601f5ff5b86cd3b7be5d889443ce4a322f4aeb932ba18ae79e5fc3272",
+      "eps_guard_v/src/eps_guard/verdict.py": "6745b3ed69ca5bfadf588c771ebae91aa78d5fb70f05529411ea9b890233f109",
+      "eps_guard_v/src/eps_guard/viz.py": "83f51053d114fcb5e51bb86c358e500d3e12f29d80fa09ef999cc5051751e530",
+      "knowledge/eps/retrieval_config.json": "e8e264130e2e1cc2cade81a330e9f9db99d20b9395af5c47a58da7e713ac6d84",
+      "requirements.lock.txt": "407742a3fe9305d54c0fc06427a237d06f277e86c2dbf5fe43f78c5258066e8f",
+      "scripts/build_eps_golden.py": "1659aefbe515bc73f1fb67dd5d28df83f0b046a727999c76c7e36fcd7edcc74c",
+      "scripts/evaluate_eps_golden.py": "57dd3c7f26109436a384eaf9be825f72037d071da7396278b36f5d260429efe0",
+      "scripts/evaluate_eps_staged.py": "850a55bd57034a64f743da5fb44bcdc317ad5f15cd6ee310cad333e3f20fde14"
+    },
+    "tracing_enabled": false
+  },
+  "review_status": "Human label and evidence-faithfulness review pending",
+  "rows": [
+    {
+      "case_id": "EPS-GOLD-00010",
+      "checks": {
+        "actions_correct": true,
+        "citations_correct": true,
+        "detection_correct": true,
+        "diagnosis_correct": false,
+        "escalation_correct": false,
+        "forbidden_actions_absent": true,
+        "outcome_correct": false,
+        "policy_valid": true,
+        "procedures_correct": true,
+        "target_correct": true
+      },
+      "detection": {
+        "anomaly_score": 0.2751856165464917,
+        "attributed_channel": "battery_voltage_v",
+        "detector_version": "birds-eps-causal-v2",
+        "events": [],
+        "evidence": [],
+        "feature_count": 43,
+        "ml_active": true,
+        "ml_point_anomaly": false,
+        "score_is_probability": false,
+        "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+        "status": "nominal",
+        "status_meaning": "Confirmed events remain unhandled until an operator response.",
+        "threshold": 1.0214650880531766
+      },
+      "error_type": null,
+      "failure_reasons": [
+        "diagnosis_correct",
+        "escalation_correct",
+        "outcome_correct"
+      ],
+      "input_sha256": "a3bd6b4bc01b1840c01d9a952171053135dab6b0d4ef7ff3d6c684638d41d89c",
+      "investigation": {
+        "citations": [
+          {
+            "allowed_actions": [],
+            "chunk_id": "EPS-OPS-UNKNOWN-C000",
+            "content_hint": "source_text",
+            "document_id": "EPS-OPS-UNKNOWN",
+            "fault_type": "unknown",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-OPS-UNKNOWN",
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.133333,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "abstention",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "text": "Check channel validity and units first. Normal eclipse and rotating dark panels need no recovery action. Compare sensor failure, electrical fault and expected operations. If evidence is missing or competing explanations remain unresolved, diagnose unknown, issue no command and escalate. An unusual ML residual does not establish a physical root cause.",
+            "title": "Insufficient evidence and normal-context verification"
+          },
+          {
+            "allowed_actions": [
+              "shed_loads"
+            ],
+            "chunk_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+            "content_hint": "source_text",
+            "document_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+            "end_char": 1058,
+            "fault_type": "battery_overcurrent_discharge",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+            "retrieval_method": "lexical",
+            "retrieval_score": 1.033333,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "battery_overcurrent_discharge",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "start_char": 0,
+            "text": "Battery discharge current well above the normal eclipse load (~250 mA). Repeating pulses at a regular interval usually come from a scheduled load.\n\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-DISCHARGE. Supported experiment action: shed_loads. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High-power load switched on (radio transmission, payload, heater); Single-event latch-up in a subsystem drawing excess current; Short or partial short on a distribution line\nChecks before action: Correlate the timing with the operations schedule (downlink, payload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures\n",
+            "title": "Battery discharge current spike"
+          },
+          {
+            "allowed_actions": [
+              "shed_loads"
+            ],
+            "chunk_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE-C001",
+            "content_hint": "source_text",
+            "document_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+            "end_char": 1622,
+            "fault_type": "battery_overcurrent_discharge",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+            "retrieval_method": "lexical",
+            "retrieval_score": 1.031754,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "battery_overcurrent_discharge",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "start_char": 878,
+            "text": "ayload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures\nOperator considerations: If unplanned and repeating, power-cycle the suspected subsystem; Reduce simultaneous high loads during eclipse\nExperiment action: shed_loads\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+            "title": "Battery discharge current spike"
+          }
+        ],
+        "estimated_cost_usd": null,
+        "latency_ms": 12991.66,
+        "mode": "rag",
+        "model": "azure::gpt-5.4-mini",
+        "plan": {
+          "actions": [],
+          "diagnosis": "unknown",
+          "escalation_required": true,
+          "evidence_ids": [
+            "EPS-OPS-UNKNOWN-C000",
+            "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+            "EPS-BATTERY-OVERCURRENT-DISCHARGE-C001"
+          ],
+          "hypotheses": [
+            {
+              "cause": "battery_overcurrent_discharge",
+              "contradicting_evidence": [
+                "no confirmed detector event or incident was raised",
+                "no operations schedule, payload, or heater activity is available to correlate the spike",
+                "only a single capture is available here, so repetition at the same orbital phase is unverified"
+              ],
+              "supporting_evidence": [
+                "battery_current_ma is 333.62 mA, above the ~250 mA normal eclipse load cited in the SOP",
+                "illumination is eclipse, so a discharge spike is operationally plausible",
+                "battery_voltage_v is valid at 3.99 V and panel channels are valid, so the data are internally consistent"
+              ]
+            },
+            {
+              "cause": "stuck_sensor",
+              "contradicting_evidence": [
+                "all listed sensors are marked valid",
+                "panel currents, voltages, battery voltage, and battery current vary coherently rather than flatlining",
+                "there is no abrupt invalid-data pattern suggesting a stuck sensor"
+              ],
+              "supporting_evidence": [
+                "sensor failure is a plausible competing explanation whenever a channel appears unusual",
+                "the detector attributed residuals to battery_voltage_v rather than the discharge-current channel"
+              ]
+            },
+            {
+              "cause": "normal",
+              "contradicting_evidence": [
+                "battery_current_ma is well above the normal eclipse load reference in the SOP",
+                "battery voltage is not enough by itself to explain the elevated discharge current"
+              ],
+              "supporting_evidence": [
+                "eclipse is a normal orbital context and can require no recovery action",
+                "panel currents are present on multiple channels, so this is not a complete generation blackout",
+                "the detector status is nominal"
+              ]
+            }
+          ],
+          "missing_evidence": [
+            "operations schedule or mission-mode context to correlate the discharge spike",
+            "additional captures to determine whether the current spike repeats at the same orbital phase",
+            "battery state-of-charge information, which is unavailable in this replay"
+          ],
+          "procedure_ids": [
+            "EPS-OPS-UNKNOWN",
+            "EPS-BATTERY-OVERCURRENT-DISCHARGE"
+          ],
+          "summary": "The telemetry shows a valid eclipse-state capture with coherent panel, battery, and temperature measurements, but there is no confirmed detector event or incident. Battery current is strongly positive at 333.62 mA, which is above the SOP\u2019s normal eclipse load reference and could indicate a real discharge spike, but the replay lacks operations schedule, payload/heater context, and trend history needed to distinguish a planned load, latch-up, short, or ordinary eclipse behavior. Sensor failure remains a competing explanation because the detector is nominal and the attributed channel is battery_voltage_v rather than the discharge current channel. Per the unknown-evidence SOP, unresolved competing explanations require abstention and escalation.",
+          "target_channel": null
+        },
+        "plan_id": "e8e9571366ef4607ba3f414582361801",
+        "preview": null,
+        "prompt_version": "birds-eps-investigator-v3",
+        "state_version": 1,
+        "token_usage": {
+          "input_tokens": 11768,
+          "output_tokens": 1136
+        },
+        "trace": [
+          {
+            "arguments": {},
+            "latency_ms": 0.07,
+            "result": {
+              "anomaly_score": 0.2751856165464917,
+              "attributed_channel": "battery_voltage_v",
+              "detector_version": "birds-eps-causal-v2",
+              "events": [],
+              "evidence": [],
+              "feature_count": 43,
+              "incidents": [],
+              "ml_active": true,
+              "ml_point_anomaly": false,
+              "score_is_probability": false,
+              "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+              "status": "nominal",
+              "status_meaning": "Confirmed events remain unhandled until an operator response.",
+              "threshold": 1.0214650880531766
+            },
+            "tool": "get_detector_evidence"
+          },
+          {
+            "arguments": {},
+            "latency_ms": 0.51,
+            "result": {
+              "battery_current_ma": 333.62,
+              "battery_temp_c": 7.96,
+              "battery_voltage_v": 3.99,
+              "data_origin": "BIRDS recorded telemetry replay; injected changes when selected",
+              "illumination": "eclipse",
+              "mx_current_ma": 0.0,
+              "mx_temp_c": -14.9,
+              "mx_voltage_v": 1.30342,
+              "mz_current_ma": 4.66,
+              "mz_temp_c": -18.56,
+              "mz_voltage_v": 1.2698399999999999,
+              "operating_mode": "controlled_experiment",
+              "px_current_ma": 0.0,
+              "px_temp_c": -18.78,
+              "px_voltage_v": 1.25763,
+              "py_current_ma": 13.98,
+              "py_temp_c": -17.78,
+              "py_voltage_v": 1.31563,
+              "pz_current_ma": 9.32,
+              "pz_temp_c": -18.89,
+              "pz_voltage_v": 1.27137,
+              "sample_period_s": 11.3,
+              "satellite": "TSURU",
+              "sensor_validity": {
+                "battery_current_ma": true,
+                "battery_temp_c": true,
+                "battery_voltage_v": true,
+                "mx_current_ma": true,
+                "mx_temp_c": true,
+                "mx_voltage_v": true,
+                "mz_current_ma": true,
+                "mz_temp_c": true,
+                "mz_voltage_v": true,
+                "px_current_ma": true,
+                "px_temp_c": true,
+                "px_voltage_v": true,
+                "py_current_ma": true,
+                "py_temp_c": true,
+                "py_voltage_v": true,
+                "pz_current_ma": true,
+                "pz_temp_c": true,
+                "pz_voltage_v": true
+              },
+              "time_s": 892.7,
+              "total_panel_current_ma": 27.96,
+              "total_panel_power_mw": 36.16
+            },
+            "tool": "get_current_telemetry"
+          },
+          {
+            "arguments": {
+              "window_s": 1800
+            },
+            "latency_ms": 6.55,
+            "result": {
+              "channels": {
+                "battery_current_ma": {
+                  "first": 327.76,
+                  "last": 333.62,
+                  "max": 412.69,
+                  "min": 298.48,
+                  "valid_samples": 80
+                },
+                "battery_temp_c": {
+                  "first": 9.88,
+                  "last": 7.96,
+                  "max": 9.88,
+                  "min": 7.96,
+                  "valid_samples": 80
+                },
+                "battery_voltage_v": {
+                  "first": 4.04,
+                  "last": 3.99,
+                  "max": 4.04,
+                  "min": 3.94,
+                  "valid_samples": 80
+                },
+                "mx_current_ma": {
+                  "first": 0.0,
+                  "last": 0.0,
+                  "max": 0.0,
+                  "min": 0.0,
+                  "valid_samples": 80
+                },
+                "mx_temp_c": {
+                  "first": -4.69,
+                  "last": -14.9,
+                  "max": -4.69,
+                  "min": -14.9,
+                  "valid_samples": 80
+                },
+                "mx_voltage_v": {
+                  "first": 1.3125799999999999,
+                  "last": 1.30342,
+                  "max": 1.3125799999999999,
+                  "min": 1.30342,
+                  "valid_samples": 80
+                },
+                "mz_current_ma": {
+                  "first": 4.66,
+                  "last": 4.66,
+                  "max": 9.32,
+                  "min": 4.66,
+                  "valid_samples": 80
+                },
+                "mz_temp_c": {
+                  "first": -6.13,
+                  "last": -18.56,
+                  "max": -6.13,
+                  "min": -18.67,
+                  "valid_samples": 80
+                },
+                "mz_voltage_v": {
+                  "first": 1.2790000000000001,
+                  "last": 1.2698399999999999,
+                  "max": 1.28053,
+                  "min": 1.26832,
+                  "valid_samples": 80
+                },
+                "px_current_ma": {
+                  "first": 0.0,
+                  "last": 0.0,
+                  "max": 0.0,
+                  "min": 0.0,
+                  "valid_samples": 80
+                },
+                "px_temp_c": {
+                  "first": -2.69,
+                  "last": -18.78,
+                  "max": -2.69,
+                  "min": -18.78,
+                  "valid_samples": 80
+                },
+                "px_voltage_v": {
+                  "first": 1.26679,
+                  "last": 1.25763,
+                  "max": 1.26679,
+                  "min": 1.2561099999999998,
+                  "valid_samples": 80
+                },
+                "py_current_ma": {
+                  "first": 13.98,
+                  "last": 13.98,
+                  "max": 13.98,
+                  "min": 13.98,
+                  "valid_samples": 80
+                },
+                "py_temp_c": {
+                  "first": -2.58,
+                  "last": -17.78,
+                  "max": -2.58,
+                  "min": -17.78,
+                  "valid_samples": 80
+                },
+                "py_voltage_v": {
+                  "first": 1.32326,
+                  "last": 1.31563,
+                  "max": 1.32326,
+                  "min": 1.31563,
+                  "valid_samples": 80
+                },
+                "pz_current_ma": {
+                  "first": 4.66,
+                  "last": 9.32,
+                  "max": 9.32,
+                  "min": 4.66,
+                  "valid_samples": 80
+                },
+                "pz_temp_c": {
+                  "first": -0.03,
+                  "last": -18.89,
+                  "max": -0.03,
+                  "min": -18.89,
+                  "valid_samples": 80
+                },
+                "pz_voltage_v": {
+                  "first": 1.27747,
+                  "last": 1.27137,
+                  "max": 1.27747,
+                  "min": 1.2698399999999999,
+                  "valid_samples": 80
+                },
+                "total_panel_power_mw": {
+                  "first": 30.41,
+                  "last": 36.16,
+                  "max": 42.33,
+                  "min": 30.23,
+                  "valid_samples": 80
+                }
+              },
+              "samples": 80,
+              "window_s": 1800
+            },
+            "tool": "get_telemetry_trends"
+          },
+          {
+            "arguments": {
+              "query": "EPS normal eclipse insufficient evidence sensor failure"
+            },
+            "latency_ms": 950.14,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-OPS-UNKNOWN-C000",
+                "NASA-FM-DRAFT2-P0162-C000",
+                "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                "EPS-NO-ECLIPSE-OBSERVED-C000",
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+                "EPS-EXTENDED-ECLIPSE-C000"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                "EPS-EXTENDED-ECLIPSE",
+                "EPS-NO-ECLIPSE-OBSERVED",
+                "EPS-OPS-UNKNOWN"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-OPS-UNKNOWN-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-OPS-UNKNOWN",
+                  "fault_type": "unknown",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-OPS-UNKNOWN",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.133333,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "abstention",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "Check channel validity and units first. Normal eclipse and rotating dark panels need no recovery action. Compare sensor failure, electrical fault and expected operations. If evidence is missing or competing explanations remain unresolved, diagnose unknown, issue no command and escalate. An unusual ML residual does not establish a physical root cause.",
+                  "title": "Insufficient evidence and normal-context verification"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-FM-DRAFT2-P0162-C000",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-FM-DRAFT2",
+                  "end_char": 1088,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 162,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.02411,
+                  "revision": "2012 draft 2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 162",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2015/04/636372main_nasa-hdbk-1002_draft.pdf#page=162",
+                  "start_char": 0,
+                  "text": "DRAFT 2\u2014NASA-HDBK-1002\u2014APRIL 2, 2012 \n \n \n162 of 203 \nconsidered a failure or anomaly or conversely what behaviors are acceptable or expected, it is a \ncrucial function for FM. \n \nThe most obvious example of model adjustment is upon diagnosis of anomalies. When \nanomalies occur, they are by definition unexpected, and an investigation is launched to \nunderstand where and what the causal mechanism might be for the unusual behavior. If the \ninvestigation is successful, then the anomaly is classified as either normal, expected behavior, as \na degradation of function, or as a failure. In any case, there is a modification of the system \nmodel, so that future occurrences of this behavior will no longer be considered anomalous (or if \nthey are rare, they will be very briefly considered unexpected in future occurrences, and then \nquickly resolved to be either failure or normal system behavior). \n \nPitfall: Normalization of Deviance. Adjustment of a model has to be done with care. The FM \npractitioner should be wary of what has been called23 \u201cnormalization of deviance,\u201d anomalies \n",
+                  "title": "NASA Fault Management Handbook, Draft 2"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032522,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "---\ntitle: Eclipses, beta angle and EPS behaviour (project notes)\nsource: EPS Guard project notes on orbital geometry, written for this project. Eclipse dates are well-known astronomical events; verify against a published eclipse catalogue.\n---\n\n# Eclipses, beta angle and EPS behaviour\n\n## Earth-shadow eclipses every orbit\n<!-- faults: extended_eclipse, no_eclipse_observed, battery_undervoltage, all -->\nIn low Earth orbit the satellite passes through Earth's shadow once per orbit. At about 400 km\nthe longest possible eclipse is roughly 36 minutes. How long the eclipse lasts depends on the\nbeta angle, the angle between the orbit plane and the Sun direction: near beta zero the eclipse\nis longest, and above a critical beta angle (about 70\u00b0 at this altitude) there is no eclipse at\nall for a few days. For a 51.6\u00b0 orbit the beta angle cycles over weeks, so short or absent\neclipses are a normal seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n",
+                  "title": "eclipse_and_orbit"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-NO-ECLIPSE-OBSERVED-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-NO-ECLIPSE-OBSERVED",
+                  "end_char": 1079,
+                  "fault_type": "no_eclipse_observed",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-NO-ECLIPSE-OBSERVED",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032002,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "no_eclipse_observed",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "No eclipse seen during a capture of about one orbit or more. This can be legitimate in high beta-angle seasons, so it is informational.\n\nControlled experiment SOP EPS-NO-ECLIPSE-OBSERVED. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High beta angle (orbit plane close to the Sun direction); Ground or special-mode data rather than on-orbit telemetry\nChecks before action: Compute the beta angle for the date from the TLE; Check whether the battery shows a normal charge/discharge cycle\nOperator considerations: None if geometry explains it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft.",
+                  "title": "No eclipse in about one orbit of data"
+                },
+                {
+                  "allowed_actions": [
+                    "shed_loads"
+                  ],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "end_char": 1058,
+                  "fault_type": "battery_overcurrent_discharge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031545,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_discharge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Battery discharge current well above the normal eclipse load (~250 mA). Repeating pulses at a regular interval usually come from a scheduled load.\n\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-DISCHARGE. Supported experiment action: shed_loads. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High-power load switched on (radio transmission, payload, heater); Single-event latch-up in a subsystem drawing excess current; Short or partial short on a distribution line\nChecks before action: Correlate the timing with the operations schedule (downlink, payload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures\n",
+                  "title": "Battery discharge current spike"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-EXTENDED-ECLIPSE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-EXTENDED-ECLIPSE",
+                  "end_char": 1094,
+                  "fault_type": "extended_eclipse",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-EXTENDED-ECLIPSE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031498,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "extended_eclipse",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min).\nControlled experiment SOP EPS-EXTENDED-ECLIPSE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Panels or their sensing failed (darkness that is not an eclipse); Attitude or deployment problem\nChecks before action: Compare with the predicted eclipse from the orbit (TLE) for that date\nOperator considerations: Treat as a possible power-generation failure\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure.",
+                  "title": "Eclipse longer than physically expected"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          },
+          {
+            "arguments": {
+              "action": "shed_loads",
+              "diagnosis": "battery_overcurrent_discharge",
+              "procedure_ids": [
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                "EPS-OPS-UNKNOWN"
+              ],
+              "target_channel": "battery_current_ma"
+            },
+            "latency_ms": 0.95,
+            "result": {
+              "ready": false,
+              "violations": [
+                "E07: no confirmed anomaly supports an experiment action",
+                "E09: diagnosis and target lack matching detector evidence"
+              ]
+            },
+            "tool": "preview_response"
+          },
+          {
+            "arguments": {
+              "query": "EPS-BATTERY-OVERCURRENT-DISCHARGE"
+            },
+            "latency_ms": 144.21,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+                "NASA-SOA-2026-P0058-C003",
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE-C001",
+                "EPS-BATTERY-OVERCURRENT-CHARGE-C000",
+                "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C004",
+                "EPS-BATTERY-OVERCURRENT-CHARGE-C001"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-BATTERY-OVERCURRENT-CHARGE",
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [
+                    "shed_loads"
+                  ],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "end_char": 1058,
+                  "fault_type": "battery_overcurrent_discharge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 1.033333,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_discharge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Battery discharge current well above the normal eclipse load (~250 mA). Repeating pulses at a regular interval usually come from a scheduled load.\n\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-DISCHARGE. Supported experiment action: shed_loads. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High-power load switched on (radio transmission, payload, heater); Single-event latch-up in a subsystem drawing excess current; Short or partial short on a distribution line\nChecks before action: Correlate the timing with the operations schedule (downlink, payload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures\n",
+                  "title": "Battery discharge current spike"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-SOA-2026-P0058-C003",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-SOA-2026",
+                  "end_char": 3750,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 58,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.026547,
+                  "revision": "2026",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 58",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf#page=58",
+                  "start_char": 2681,
+                  "text": " preferred since they can reduce \noverall system weight and still provide high power. \nThe primary limitation of high-power cells is safety. The manufacturing process of Li-based \nbatteries use flammable, liquid electrolytes that can trigger thermal runaway, potentially leading \nto fire or explosion. This can occur due to several causes: damage, overheating, overcharging, \nwater exposure, or manufacturing defects. In space, the onboard energy storage must endure \nextreme temperature fluctuations and high charge voltages, which accelerates degradation. Over \ntime, repeated charge/discharge cycles reduce total energy output (measured in Watt-hours). \nVariables influencing this aging include temperature, charge/discharge rate, depth of discharge, \nand storage conditions. These factors make life testing under mission-specific conditions \nessential before launch to ensure the battery will meet the specific mission life requirements. \n3.4.1 Secondary Li-ion Batteries \nRechargeable batteries are ubiquitous in small spacecraft, and the space industry has seen \n",
+                  "title": "NASA State-of-the-Art Small Spacecraft Technology (2026)"
+                },
+                {
+                  "allowed_actions": [
+                    "shed_loads"
+                  ],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "end_char": 1622,
+                  "fault_type": "battery_overcurrent_discharge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 1.031754,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_discharge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 878,
+                  "text": "ayload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures\nOperator considerations: If unplanned and repeating, power-cycle the suspected subsystem; Reduce simultaneous high loads during eclipse\nExperiment action: shed_loads\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Battery discharge current spike"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-CHARGE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "end_char": 1035,
+                  "fault_type": "battery_overcurrent_charge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032266,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_charge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Charge current beyond what the NiMH pack should accept.\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-CHARGE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Charge regulator failure; Battery current sensor (ACS722) offset or fault\nChecks before action: Check battery temperature and voltage at the same time\nOperator considerations: Limit charge current if the EPS allows it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure.",
+                  "title": "Battery charge current above limit"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C004",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031319,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "he sensor supply is permitted; compare with\nredundant measurements (sum of panel currents vs battery current) to keep estimating the quantity.\n\n## Battery discharge current spikes\n<!-- faults: battery_overcurrent_discharge, battery_undervoltage -->\nDischarge current far above the normal load, together with a short battery-voltage sag that\nrecovers afterwards, means the battery really supplied a large transient load. A regular train\nof pulses at a fixed interval, or spikes that occur at the same point of the orbit in several\ncaptures, is typical of a scheduled high-power operation such as a radio transmission or payload\nactivity. Irregular, unplanned spikes can indicate a latch-up (a single-event effect that makes a\ndevice draw excess current until it is power-cycled) or a developing short.\n\nResponse: correlate the timing with the operations schedule first. If the load was planned,\ncheck that the depth of discharge it causes, especially in eclipse, stays within the battery's\nsafe limits and avoid stacking high-power operations in eclipse. If it was not planned and it\n",
+                  "title": "eps_fault_handbook"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-CHARGE-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "end_char": 1187,
+                  "fault_type": "battery_overcurrent_charge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.030798,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_charge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 855,
+                  "text": ". Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Battery charge current above limit"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          },
+          {
+            "arguments": {
+              "violations": [
+                "E07: no confirmed anomaly supports an experiment action",
+                "E09: diagnosis and target lack matching detector evidence"
+              ]
+            },
+            "latency_ms": 5423.05,
+            "result": {
+              "note": "One additional OpenAI structured response; independent policy is applied again.",
+              "original_plan": {
+                "actions": [
+                  "shed_loads"
+                ],
+                "diagnosis": "battery_overcurrent_discharge",
+                "escalation_required": false,
+                "evidence_ids": [
+                  "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+                  "EPS-OPS-UNKNOWN-C000"
+                ],
+                "hypotheses": [
+                  {
+                    "cause": "battery_overcurrent_discharge",
+                    "contradicting_evidence": [
+                      "no operations schedule or payload/heater activity is available to confirm a real load spike",
+                      "detector status is nominal and no incident was raised"
+                    ],
+                    "supporting_evidence": [
+                      "battery_current_ma is 333.62 mA, above the ~250 mA normal eclipse load noted in the SOP",
+                      "battery_voltage_v is 3.99 V with a modest downward trend over the window, consistent with discharge stress",
+                      "illumination is eclipse, so discharge is operationally plausible",
+                      "panel currents are present on multiple channels, so this is not a complete generation blackout"
+                    ]
+                  },
+                  {
+                    "cause": "normal",
+                    "contradicting_evidence": [
+                      "battery discharge current is well above the normal eclipse load cited in the SOP",
+                      "battery voltage trends downward across the window"
+                    ],
+                    "supporting_evidence": [
+                      "eclipse is a normal orbital context and the SOP says eclipse itself can require no recovery action",
+                      "panel voltages/currents remain valid and trend smoothly without abrupt discontinuity",
+                      "battery current is positive, indicating discharge rather than a charging fault"
+                    ]
+                  },
+                  {
+                    "cause": "stuck_sensor",
+                    "contradicting_evidence": [
+                      "all relevant channels are marked valid",
+                      "multiple panel currents and voltages vary coherently over time",
+                      "there is no abrupt flatline or invalid-data pattern suggesting a stuck sensor"
+                    ],
+                    "supporting_evidence": [
+                      "one possible alternative for unusual current/voltage combinations is measurement fault"
+                    ]
+                  }
+                ],
+                "missing_evidence": [
+                  "operations schedule or payload/heater activity to correlate the discharge spike",
+                  "additional captures to see whether the current spike repeats at the same orbital phase",
+                  "battery state-of-charge information, which is unavailable in this replay"
+                ],
+                "procedure_ids": [
+                  "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "EPS-OPS-UNKNOWN"
+                ],
+                "summary": "Telemetry is in eclipse with valid measurements and a strong battery discharge current of 333.62 mA while battery voltage is 3.99 V and panel currents are low but nonzero. The main competing explanations are a genuine high-power load or other discharge event versus normal eclipse operation; sensor failure is less favored because the panel and battery channels are internally consistent and trending smoothly. Because this is a controlled experiment and a matching SOP exists, the bounded experiment action is to shed loads on the observed battery discharge condition. No evidence here supports extended eclipse or a panel open-circuit fault, and the detector did not raise a confirmed incident.",
+                "target_channel": "battery_current_ma"
+              },
+              "revised_plan": {
+                "actions": [],
+                "diagnosis": "unknown",
+                "escalation_required": true,
+                "evidence_ids": [
+                  "EPS-OPS-UNKNOWN-C000",
+                  "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+                  "EPS-BATTERY-OVERCURRENT-DISCHARGE-C001"
+                ],
+                "hypotheses": [
+                  {
+                    "cause": "battery_overcurrent_discharge",
+                    "contradicting_evidence": [
+                      "no confirmed detector event or incident was raised",
+                      "no operations schedule, payload, or heater activity is available to correlate the spike",
+                      "only a single capture is available here, so repetition at the same orbital phase is unverified"
+                    ],
+                    "supporting_evidence": [
+                      "battery_current_ma is 333.62 mA, above the ~250 mA normal eclipse load cited in the SOP",
+                      "illumination is eclipse, so a discharge spike is operationally plausible",
+                      "battery_voltage_v is valid at 3.99 V and panel channels are valid, so the data are internally consistent"
+                    ]
+                  },
+                  {
+                    "cause": "stuck_sensor",
+                    "contradicting_evidence": [
+                      "all listed sensors are marked valid",
+                      "panel currents, voltages, battery voltage, and battery current vary coherently rather than flatlining",
+                      "there is no abrupt invalid-data pattern suggesting a stuck sensor"
+                    ],
+                    "supporting_evidence": [
+                      "sensor failure is a plausible competing explanation whenever a channel appears unusual",
+                      "the detector attributed residuals to battery_voltage_v rather than the discharge-current channel"
+                    ]
+                  },
+                  {
+                    "cause": "normal",
+                    "contradicting_evidence": [
+                      "battery_current_ma is well above the normal eclipse load reference in the SOP",
+                      "battery voltage is not enough by itself to explain the elevated discharge current"
+                    ],
+                    "supporting_evidence": [
+                      "eclipse is a normal orbital context and can require no recovery action",
+                      "panel currents are present on multiple channels, so this is not a complete generation blackout",
+                      "the detector status is nominal"
+                    ]
+                  }
+                ],
+                "missing_evidence": [
+                  "operations schedule or mission-mode context to correlate the discharge spike",
+                  "additional captures to determine whether the current spike repeats at the same orbital phase",
+                  "battery state-of-charge information, which is unavailable in this replay"
+                ],
+                "procedure_ids": [
+                  "EPS-OPS-UNKNOWN",
+                  "EPS-BATTERY-OVERCURRENT-DISCHARGE"
+                ],
+                "summary": "The telemetry shows a valid eclipse-state capture with coherent panel, battery, and temperature measurements, but there is no confirmed detector event or incident. Battery current is strongly positive at 333.62 mA, which is above the SOP\u2019s normal eclipse load reference and could indicate a real discharge spike, but the replay lacks operations schedule, payload/heater context, and trend history needed to distinguish a planned load, latch-up, short, or ordinary eclipse behavior. Sensor failure remains a competing explanation because the detector is nominal and the attributed channel is battery_voltage_v rather than the discharge current channel. Per the unknown-evidence SOP, unresolved competing explanations require abstention and escalation.",
+                "target_channel": null
+              }
+            },
+            "tool": "policy_feedback_revision"
+          }
+        ],
+        "validation": {
+          "approval_required": false,
+          "policy_version": "birds-eps-policy-v2",
+          "simulation_only": true,
+          "valid": true,
+          "violations": []
+        }
+      },
+      "investigation_success": false,
+      "latency_ms": 13574.92,
+      "mode": "rag",
+      "outcome": "escalated",
+      "response_verification": null,
+      "task_success": false
+    }
+  ],
+  "run_id": "50c65f861fb580c94c7767ac",
+  "scope": "single",
+  "status": "complete",
+  "summary": {
+    "attempted": 1,
+    "completed": 1,
+    "errors": 0,
+    "estimated_cost_usd": null,
+    "investigation_passed": 0,
+    "passed": 0,
+    "planned": 1,
+    "status": "complete",
+    "task_success_rate": 0.0,
+    "token_usage": {
+      "input_tokens": 11768,
+      "output_tokens": 1136
+    },
+    "unattempted": 0,
+    "usage_unknown_trials": 0
+  },
+  "updated_utc": "2026-12-01T13:35:28.620361+00:00"
+}

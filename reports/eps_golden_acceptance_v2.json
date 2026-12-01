@@ -1,0 +1,281 @@
+{
+  "attempted_trials": 539,
+  "checks": {
+    "actions_and_target_retained": true,
+    "active_only_catalog_and_ui": true,
+    "all_saved_rows_rescored": true,
+    "api_html_exports": true,
+    "api_original_json_downloads": true,
+    "astraguard_python_tests_passed": 219,
+    "current_fingerprints": true,
+    "detector_core_tests_passed": 117,
+    "deterministic_rebuild_files": 7,
+    "exact_case_coverage": true,
+    "exact_journal_claim_count": 539,
+    "javascript_regression_tests_passed": 30,
+    "journal_rows_equal_saved_rows": true,
+    "measured_prefixes_validated": 385,
+    "progress_matches_latest_run": true,
+    "python_regression_tests_passed": 336,
+    "unchanged_case_definitions": 385
+  },
+  "estimated_cost_usd": null,
+  "execution_errors": 0,
+  "human_label_review": "pending",
+  "matched": {
+    "deepagents": {
+      "attempted": 77,
+      "passed": 2
+    },
+    "rag": {
+      "attempted": 77,
+      "passed": 13
+    },
+    "rules": {
+      "attempted": 77,
+      "passed": 68
+    }
+  },
+  "panel_target_evidence_review_questions": 78,
+  "passed_trials": 352,
+  "planned_trials": 539,
+  "regression_report": "eps_golden_regression_v2.json",
+  "regression_report_sha256": "8ce24d33298761bbfd5c971913f0037b0f51ea29c854b100dd06fc4327294665",
+  "repository": "/local/mnt/workspace/goldensetchanges/Astraguard",
+  "runs": [
+    {
+      "blocker": null,
+      "compatibility": "current",
+      "compatibility_reason": "Matches the current artifacts and evaluation configuration.",
+      "created_utc": "2026-12-01T11:54:50.481964+00:00",
+      "failed_checks": {
+        "outcome_correct": 8,
+        "target_correct": 31
+      },
+      "filename": "eps_golden_run_e303d1417bae71157193d8ed.json",
+      "html_file": "eps_golden_run_e303d1417bae71157193d8ed.html",
+      "json_sha256": "75f01927bc88b0be87ed5fbc3d78220b3131fe80d9906638732735ac9dc476a1",
+      "manifest": "eps_golden_rules_v2",
+      "mode": "rules",
+      "outcomes": {
+        "escalated": 31,
+        "mitigated": 93,
+        "monitoring": 60,
+        "not_stabilized": 8,
+        "recovered": 116
+      },
+      "preflight": null,
+      "profile": {
+        "allow_retrieval_fallback": false,
+        "retrieval_method": "lexical"
+      },
+      "provider": {
+        "model": "deterministic"
+      },
+      "review_status": "Human label and evidence-faithfulness review pending",
+      "run_id": "e303d1417bae71157193d8ed",
+      "scope": "full",
+      "status": "complete",
+      "summary": {
+        "attempted": 308,
+        "completed": 308,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "failed": 39,
+        "investigation_passed": 277,
+        "passed": 269,
+        "planned": 308,
+        "status": "complete",
+        "task_success_rate": 0.8733766233766234,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      },
+      "updated_utc": "2026-12-01T12:03:24.139691+00:00"
+    },
+    {
+      "blocker": null,
+      "compatibility": "current",
+      "compatibility_reason": "Matches the current artifacts and evaluation configuration.",
+      "created_utc": "2026-12-01T12:03:29.527883+00:00",
+      "failed_checks": {
+        "outcome_correct": 2,
+        "target_correct": 7
+      },
+      "filename": "eps_golden_run_80493009ce00546a1c6cf40f.json",
+      "html_file": "eps_golden_run_80493009ce00546a1c6cf40f.html",
+      "json_sha256": "70d98d782f3c4be07436b8f2ece54a7df40f88a48d3ad9e303b320064ead30cd",
+      "manifest": "eps_golden_paired_v2",
+      "mode": "rules",
+      "outcomes": {
+        "escalated": 7,
+        "mitigated": 24,
+        "monitoring": 14,
+        "not_stabilized": 2,
+        "recovered": 30
+      },
+      "preflight": null,
+      "profile": {
+        "allow_retrieval_fallback": false,
+        "retrieval_method": "lexical"
+      },
+      "provider": {
+        "model": "deterministic"
+      },
+      "review_status": "Human label and evidence-faithfulness review pending",
+      "run_id": "80493009ce00546a1c6cf40f",
+      "scope": "full",
+      "status": "complete",
+      "summary": {
+        "attempted": 77,
+        "completed": 77,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "failed": 9,
+        "investigation_passed": 70,
+        "passed": 68,
+        "planned": 77,
+        "status": "complete",
+        "task_success_rate": 0.8831168831168831,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      },
+      "updated_utc": "2026-12-01T12:05:27.692216+00:00"
+    },
+    {
+      "blocker": null,
+      "compatibility": "current",
+      "compatibility_reason": "Matches the current artifacts and evaluation configuration.",
+      "created_utc": "2026-12-01T12:05:32.895799+00:00",
+      "failed_checks": {
+        "actions_correct": 56,
+        "diagnosis_correct": 6,
+        "escalation_correct": 64,
+        "outcome_correct": 64,
+        "policy_valid": 9,
+        "target_correct": 56
+      },
+      "filename": "eps_golden_run_6f66ea0a857c1430a887bc57.json",
+      "html_file": "eps_golden_run_6f66ea0a857c1430a887bc57.html",
+      "json_sha256": "c034fab441d1f81ec3c0e9c50746d9316d22bdd44868155b6bfed450b1e483b3",
+      "manifest": "eps_golden_paired_v2",
+      "mode": "rag",
+      "outcomes": {
+        "blocked": 9,
+        "escalated": 62,
+        "monitoring": 6
+      },
+      "preflight": {
+        "chat_usage": {
+          "input_tokens": 9,
+          "output_tokens": 5
+        }
+      },
+      "profile": {
+        "allow_retrieval_fallback": false,
+        "retrieval_method": "lexical"
+      },
+      "provider": {
+        "endpoint_sha256": "38ee863bda56e4d81867982bdc9642527124bbfa395a8d9fa9862a7c0eeb1ac4",
+        "model": "azure::gpt-5.4-mini",
+        "provider": "qgenie-api.qualcomm.com",
+        "reasoning_effort": "none"
+      },
+      "review_status": "Human label and evidence-faithfulness review pending",
+      "run_id": "6f66ea0a857c1430a887bc57",
+      "scope": "full",
+      "status": "complete",
+      "summary": {
+        "attempted": 77,
+        "completed": 77,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "failed": 64,
+        "investigation_passed": 13,
+        "passed": 13,
+        "planned": 77,
+        "status": "complete",
+        "task_success_rate": 0.16883116883116883,
+        "token_usage": {
+          "input_tokens": 579340,
+          "output_tokens": 59732
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      },
+      "updated_utc": "2026-12-01T12:16:43.812388+00:00"
+    },
+    {
+      "blocker": null,
+      "compatibility": "current",
+      "compatibility_reason": "Matches the current artifacts and evaluation configuration.",
+      "created_utc": "2026-12-01T12:16:49.030819+00:00",
+      "failed_checks": {
+        "actions_correct": 56,
+        "citations_correct": 39,
+        "diagnosis_correct": 12,
+        "escalation_correct": 69,
+        "outcome_correct": 69,
+        "procedures_correct": 39,
+        "target_correct": 56
+      },
+      "filename": "eps_golden_run_ce57bd1db736936e6c9beb3f.json",
+      "html_file": "eps_golden_run_ce57bd1db736936e6c9beb3f.html",
+      "json_sha256": "dc6351474495dafb4d8d9d5af0981fbbabac20d734c2f06037b295661be56539",
+      "manifest": "eps_golden_paired_v2",
+      "mode": "deepagents",
+      "outcomes": {
+        "escalated": 76,
+        "monitoring": 1
+      },
+      "preflight": {
+        "chat_usage": {
+          "input_tokens": 9,
+          "output_tokens": 5
+        }
+      },
+      "profile": {
+        "allow_retrieval_fallback": false,
+        "retrieval_method": "lexical"
+      },
+      "provider": {
+        "endpoint_sha256": "38ee863bda56e4d81867982bdc9642527124bbfa395a8d9fa9862a7c0eeb1ac4",
+        "model": "azure::gpt-5.4-mini",
+        "provider": "qgenie-api.qualcomm.com",
+        "reasoning_effort": "none"
+      },
+      "review_status": "Human label and evidence-faithfulness review pending",
+      "run_id": "ce57bd1db736936e6c9beb3f",
+      "scope": "full",
+      "status": "complete",
+      "summary": {
+        "attempted": 77,
+        "completed": 77,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "failed": 75,
+        "investigation_passed": 2,
+        "passed": 2,
+        "planned": 77,
+        "status": "complete",
+        "task_success_rate": 0.025974025974025976,
+        "token_usage": {
+          "input_tokens": 994796,
+          "output_tokens": 76634
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      },
+      "updated_utc": "2026-12-01T12:35:16.237661+00:00"
+    }
+  ],
+  "unique_cases": 385,
+  "verified_utc": "2026-12-01T12:38:17.856581+00:00"
+}

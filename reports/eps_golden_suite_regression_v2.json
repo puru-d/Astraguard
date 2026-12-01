@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-01",
+  "branch": "goldensetchanges",
+  "python": {
+    "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -B -m pytest tests -q --tb=short -o faulthandler_timeout=45",
+    "passed": 255,
+    "failed": 0,
+    "duration_s": 78.67
+  },
+  "javascript": {
+    "runtime": "Node.js 22",
+    "golden_controls": {"passed": 18, "failed": 0},
+    "report_dashboard": {"passed": 9, "failed": 0},
+    "replay_controls": {"passed": 6, "failed": 0},
+    "total_passed": 33
+  },
+  "coverage": {
+    "unique_cases": 385,
+    "visible_manifests": 1,
+    "planned_executions": 1155,
+    "canonical_case_definitions_changed": false,
+    "expected_unknown_references_excluded": 115
+  },
+  "live_startup": {
+    "ui_single_suite_verified": true,
+    "full_suite_controls_verified": true,
+    "catalog_count_verified": true,
+    "original_four_saved_runs_accessible": true
+  },
+  "live_ui_diagnostic": {
+    "verification_scope": "Passed against the current nano suite with 385 catalog cases and 1,155 dashboard rows",
+    "read_only": true,
+    "suite_cases": 385,
+    "dashboard_planned_executions": 1155,
+    "whole_suite_downloads_available": true,
+    "case_actions_and_target_visible": true,
+    "all_http_requests_succeeded": true,
+    "environment": "Live HTTP data with a simulated DOM; visual browser QA is separate"
+  },
+  "checks": [
+    "Full-suite background worker covers each requested mode",
+    "Completed compatible suites resume without trials or preflights",
+    "Checkpoints contain each completed case before the next submission",
+    "Blocked runs preserve completed results and explicit unattempted coverage",
+    "Interrupted suites recover durable journal results without provider calls",
+    "Invalid completed child coverage is rejected before resume",
+    "Source changes between modes block the suite before provider calls",
+    "Parallel cases overlap and completed journal rows are not resubmitted",
+    "Process workers execute real offline cases in isolated PIDs",
+    "Invalid parallel worker counts are rejected before execution",
+    "Provider blockers drain in-flight cases and preserve their completed rows",
+    "Deep Agent tools within each case execute serially",
+    "Error-only retries skip passes and completed reference-check failures",
+    "Retry resolution preserves original bytes and per-attempt model provenance",
+    "All-attempt usage accounting includes earlier errors and unknown usage",
+    "Single-mode CLI execution saves the combined suite snapshot",
+    "HTML and original-byte JSON exports are read-only",
+    "Case inspection preserves mode and shows Actions and Target"
+  ],
+  "current_live_server": {
+    "pid": 629052,
+    "port": 8000,
+    "ui_http": 200,
+    "catalog_http": 200,
+    "reports_http": 200,
+    "visible_manifests": 1,
+    "catalog_cases": 385
+  },
+  "fresh_full_suite_execution": {
+    "status": "complete_with_execution_errors",
+    "blocker": null,
+    "suite_id": "8ba26bf06255938934aa0dec",
+    "workers": 16,
+    "executor": "process",
+    "model": "azure::gpt-5.4-nano",
+    "planned_executions": 1155,
+    "attempted": 1155,
+    "execution_errors": 434,
+    "other_session_stopped_with_user_approval": true,
+    "earlier_rules_results_preserved": true,
+    "final_verified_counts": "See eps_golden_first_pass_acceptance_v2.json; targeted retries have separate resolution and acceptance reports"
+  },
+  "targeted_retry_execution": {
+    "status": "complete",
+    "model": "azure::gpt-5.4-mini",
+    "workers": 8,
+    "executor": "process",
+    "dispatch_paced": true,
+    "completed_cases_skipped": 721,
+    "execution_errors_retried": 434,
+    "unresolved_execution_errors": 0,
+    "latest_selected_results": 1155,
+    "latest_selected_passes": 727,
+    "latest_selected_failed_checks": 428,
+    "total_actual_attempts": 1589,
+    "first_pass_errors_preserved": 434,
+    "same_model_benchmark": false,
+    "acceptance": "eps_golden_retry_acceptance_v2.json"
+  },
+  "human_label_review": "pending"
+}

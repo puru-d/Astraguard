@@ -1,0 +1,144 @@
+{
+  "actions_and_target_verified": true,
+  "api_original_json_bytes_verified": true,
+  "filename": "eps_golden_suite_8ba26bf06255938934aa0dec.json",
+  "html_sha256": "6598cd98acf5db5db2c8f59430bb6d6efa642cc229981f01cdf98b4ed73bac2f",
+  "human_label_review": "pending",
+  "javascript_tests_passed": 33,
+  "journal_rows_verified": 1155,
+  "manifest_sha256": "4dfdc5c7a7e465ae9b81621c3b3f4cd70997c61678065345d49bdad4fb3c76dd",
+  "matched": {
+    "deepagents": {
+      "attempted": 385,
+      "passed": 15
+    },
+    "rag": {
+      "attempted": 385,
+      "passed": 207
+    },
+    "rules": {
+      "attempted": 385,
+      "passed": 337
+    }
+  },
+  "original_reports_preserved": [
+    "e303d1417bae71157193d8ed",
+    "80493009ce00546a1c6cf40f",
+    "6f66ea0a857c1430a887bc57",
+    "ce57bd1db736936e6c9beb3f"
+  ],
+  "planned_executions": 1155,
+  "python_regression_tests_passed": 250,
+  "reports": {
+    "deepagents": {
+      "filename": "eps_golden_run_125e690e4eadf8104a2b08ff.json",
+      "html_sha256": "e40ee6007faa51e8960d7e12e63ed00d822e4e6cadc04eb6c21c52194b6568d1",
+      "preflight": {
+        "chat_usage": {
+          "input_tokens": 9,
+          "output_tokens": 6
+        }
+      },
+      "sha256": "3fadf37936a25c634d8d2c9387039610dc98028aaadb1d69ac8a8df839731929",
+      "summary": {
+        "attempted": 385,
+        "blocker": null,
+        "completed": 25,
+        "errors": 360,
+        "estimated_cost_usd": null,
+        "failed": 10,
+        "investigation_passed": 15,
+        "passed": 15,
+        "planned": 385,
+        "status": "complete",
+        "task_success_rate": 0.03896103896103896,
+        "token_usage": {
+          "input_tokens": 619162,
+          "output_tokens": 23119
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 360
+      }
+    },
+    "rag": {
+      "filename": "eps_golden_run_1e9352401498df42d10e7691.json",
+      "html_sha256": "c419d6be281b2ca943525f6c510b325fcd0b659c94a15846d2060cf4850af4c9",
+      "preflight": {
+        "chat_usage": {
+          "input_tokens": 9,
+          "output_tokens": 6
+        }
+      },
+      "sha256": "c169af1ca9b07038947954540d33beae7bf9094a19141693478ef6de6981bdc6",
+      "summary": {
+        "attempted": 385,
+        "blocker": null,
+        "completed": 311,
+        "errors": 74,
+        "estimated_cost_usd": null,
+        "failed": 104,
+        "investigation_passed": 215,
+        "passed": 207,
+        "planned": 385,
+        "status": "complete",
+        "task_success_rate": 0.5376623376623376,
+        "token_usage": {
+          "input_tokens": 2150322,
+          "output_tokens": 216081
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 74
+      }
+    },
+    "rules": {
+      "filename": "eps_golden_run_eecc5fb6d0c4cd99b8b86ea6.json",
+      "html_sha256": "de5a03017fc6b62567133b249c9002ba5bd7820b2afaddcd354fdd0fcf42e81b",
+      "preflight": null,
+      "sha256": "ee8a60495cb0d59b2560731fb512b4d7b0e55f5bee57a1c8f049d1358c3753fb",
+      "summary": {
+        "attempted": 385,
+        "blocker": null,
+        "completed": 385,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "failed": 48,
+        "investigation_passed": 347,
+        "passed": 337,
+        "planned": 385,
+        "status": "complete",
+        "task_success_rate": 0.8753246753246753,
+        "token_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      }
+    }
+  },
+  "rows_rescored": 721,
+  "standalone_html_verified": true,
+  "suite_id": "8ba26bf06255938934aa0dec",
+  "suite_progress_verified": true,
+  "suite_sha256": "0919e15e2c764af2c0beab659a56171d2c60bb1cf34361f46cfaf99d89014625",
+  "summary": {
+    "attempted": 1155,
+    "completed": 721,
+    "errors": 434,
+    "estimated_cost_usd": null,
+    "failed": 162,
+    "investigation_passed": 577,
+    "passed": 559,
+    "planned": 1155,
+    "task_success_rate": 0.48398268398268396,
+    "token_usage": {
+      "input_tokens": 2769484,
+      "output_tokens": 239200
+    },
+    "unattempted": 0,
+    "unique_cases": 385,
+    "usage_unknown_trials": 434
+  },
+  "unique_cases": 385,
+  "verified_at": "2026-12-01T15:14:59.879957+00:00"
+}
