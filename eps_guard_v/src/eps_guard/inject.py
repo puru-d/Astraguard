@@ -153,8 +153,9 @@ def panel_overheat(g: pd.DataFrame, rng, persist: bool = False) -> Truth | None:
                  {"panel": p, "peak_c": round(target, 1)})
 
 
-def overcurrent_pulses(g: pd.DataFrame, rng) -> Truth | None:
-    """A train of high-current discharge pulses in eclipse with battery voltage sag."""
+def overcurrent_pulses(g: pd.DataFrame, rng, persist: bool = False) -> Truth | None:
+    """A train of high-current discharge pulses in eclipse with battery voltage sag
+    (``persist``: the pulse train keeps repeating until the end of the recording)."""
     seg = _pick_segment(g, "eclipse", 12 * 60, rng)
     if seg is None:
         return None
@@ -163,9 +164,12 @@ def overcurrent_pulses(g: pd.DataFrame, rng) -> Truth | None:
     t = g["t_rel_s"].to_numpy()
     t0 = t[seg[0]] + rng.uniform(60, 180)
     hit = np.zeros(len(g), bool)
+    if persist:     # a misbehaving load keeps firing until an operator sheds it
+        n_pulses = int(np.ceil((t[-1] - t0) / period)) + 1
     for k in range(n_pulses):
         hit |= (t >= t0 + k * period) & (t < t0 + k * period + width)
-    hit &= np.arange(len(g)) <= seg[1]
+    if not persist:
+        hit &= np.arange(len(g)) <= seg[1]
     if hit.sum() < 2:
         return None
     g.loc[hit, "battery_current_ma"] = amp + rng.normal(0, 15, hit.sum())
@@ -185,25 +189,33 @@ def charge_path_fault(g: pd.DataFrame, rng, persist: bool = False) -> Truth | No
         return None
     a = seg[0] + _n(rng.uniform(3, 6) * 60, g)
     b = min(seg[1], a + _n(rng.uniform(10, 20) * 60, g))
-    if persist:
-        b = seg[1]
-    n = b - a + 1
     load = rng.uniform(150, 300)
-    g.loc[a:b, "battery_current_ma"] = load + rng.normal(0, 10, n)
-    g.loc[a:b, "battery_voltage_v"] = np.round(g.loc[a:b, "battery_voltage_v"] - np.linspace(0, 0.1, n), 2)
+    # persist: the broken charge path shows in this and every later sunlit period.
+    spans = [(a, seg[1])] + [(s, e) for s, e in _segments(g["illumination"].astype(str).to_numpy(), "sunlit")
+                             if s > seg[1]] if persist else [(a, b)]
+    for s, e in spans:
+        n = e - s + 1
+        g.loc[s:e, "battery_current_ma"] = load + rng.normal(0, 10, n)
+        g.loc[s:e, "battery_voltage_v"] = np.round(g.loc[s:e, "battery_voltage_v"] - np.linspace(0, 0.1, n), 2)
+    b = spans[-1][1]
     return Truth("charge_path_fault", "charge_path_fault", ["charge_path_fault", "battery_undervoltage"],
                  ["battery_current_ma"], a, b, {"load_ma": round(load)})
 
 
-def deep_discharge(g: pd.DataFrame, rng) -> Truth | None:
-    """Battery voltage sinks through an eclipse (capacity fade / excess load)."""
+def deep_discharge(g: pd.DataFrame, rng, persist: bool = False) -> Truth | None:
+    """Battery voltage sinks through an eclipse (capacity fade / excess load).
+    ``persist``: capacity fade does not heal, so every later eclipse sinks the same way."""
     seg = _pick_segment(g, "eclipse", 15 * 60, rng)
     if seg is None:
         return None
     a, b = seg
     drop = rng.uniform(0.25, 0.4)
-    ramp = np.linspace(0, drop, b - a + 1)
-    g.loc[a:b, "battery_voltage_v"] = np.round(g.loc[a:b, "battery_voltage_v"] - ramp, 2)
+    spans = [(s, e) for s, e in _segments(g["illumination"].astype(str).to_numpy(), "eclipse")
+             if s >= a] if persist else [(a, b)]
+    for s, e in spans:
+        ramp = np.linspace(0, drop, e - s + 1)
+        g.loc[s:e, "battery_voltage_v"] = np.round(g.loc[s:e, "battery_voltage_v"] - ramp, 2)
+    b = spans[-1][1]
     return Truth("deep_discharge", "battery_undervoltage", ["battery_undervoltage", "out_of_family"],
                  ["battery_voltage_v"], a, b, {"drop_v": round(drop, 2)})
 
@@ -230,8 +242,9 @@ def current_gain_error(g: pd.DataFrame, rng) -> Truth | None:
                  {"panel": p, "gain": round(gain, 2)})
 
 
-def extended_eclipse(g: pd.DataFrame, rng) -> Truth | None:
-    """Panels stay dark well past the end of a real eclipse (darkness that is not an eclipse)."""
+def extended_eclipse(g: pd.DataFrame, rng, persist: bool = False) -> Truth | None:
+    """Panels stay dark well past the end of a real eclipse (darkness that is not an eclipse).
+    ``persist``: the panels stay dark until the end of the recording."""
     ill = g["illumination"].astype(str).to_numpy()
     segs = [(a, b) for a, b in _segments(ill, "eclipse") if a > 0 and b < len(g) - 1]
     if not segs:
@@ -241,7 +254,9 @@ def extended_eclipse(g: pd.DataFrame, rng) -> Truth | None:
     base_min = (t[b] - t[a]) / 60
     extra = max(8.0, 40 - base_min) + rng.uniform(1, 8)
     end = min(len(g) - 1, b + _n(extra * 60, g))
-    if (t[end] - t[a]) / 60 < 39:
+    if persist:
+        end = len(g)    # exclusive bound below: dark through the final sample
+    if (t[min(end, len(g) - 1)] - t[a]) / 60 < 39:
         return None
     k = end - b - 1
     eclipse_load = float(np.nanmedian(g["battery_current_ma"].to_numpy()[a:b]))
@@ -322,7 +337,10 @@ def _base(tel: pd.DataFrame, orbit_id: str) -> pd.DataFrame:
     return g[META + CHANNELS + ["illumination"]].reset_index(drop=True).copy()
 
 
-PERSISTABLE = {"stuck_sensor", "panel_overheat", "charge_path_fault"}
+# Live replays pass ``persist=True``: a real fault lasts until an operator acts on it. The batch
+# benchmark keeps the transient versions, so its scores are unchanged.
+PERSISTABLE = {"stuck_sensor", "panel_overheat", "charge_path_fault", "overcurrent_pulses",
+               "deep_discharge", "extended_eclipse"}
 
 
 def make_run(tel: pd.DataFrame, orbit_id: str, scenario: str, rng, cfg: Config, run_id: str, *,

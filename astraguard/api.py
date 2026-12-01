@@ -63,7 +63,17 @@ def results():
 
 @app.get('/api/incidents')
 def list_incidents():
-    return [{'id':r['id'],'status':r['status'],'created_utc':r['created_utc']} for r in service.store.list()]
+    """Incident log rows: what Astraguard found and what the operator decided, newest first."""
+    def row(r):
+        config=r.get('config') or {}; plan=((r.get('investigation') or {}).get('plan') or {})
+        approval=r.get('approval') or {}; phases=r.get('phases') or []
+        return {'id':r['id'],'status':r['status'],'created_utc':r['created_utc'],
+                'scenario':config.get('scenario'),'source_id':config.get('source_id'),
+                'time_s':r.get('time_s'),'alarm_time_s':(r.get('alarm') or {}).get('time_s'),
+                'diagnosis':plan.get('diagnosis'),'actions':plan.get('actions') or [],
+                'decision':approval.get('decision'),'operator':approval.get('operator'),
+                'decision_time_s':approval.get('time_s'),'phase':phases[-1][1] if phases else None}
+    return sorted((row(r) for r in service.store.list()),key=lambda x:x['created_utc'],reverse=True)
 
 @app.post('/api/incidents')
 def create(config:EPSCreate): return service.create(config.model_dump())
@@ -84,7 +94,7 @@ def investigate(incident_id:str,request:InvestigateRequest):
         raise HTTPException(502,f'Investigation failed ({type(error).__name__}); no action executed.') from error
 
 @app.post('/api/incidents/{incident_id}/decision')
-def decide(incident_id:str,request:DecisionRequest): return service.decide(incident_id,request.model_dump())
+def decide(incident_id:str,request:DecisionRequest): return service.decide(incident_id,request.model_dump(),live=True)
 
 @app.get('/')
 def home(): return FileResponse(ROOT/'web/index.html')

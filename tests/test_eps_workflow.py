@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from astraguard.eps_backend import EPSReplay, resources, detector
 from astraguard.eps_investigation import Tools, investigate
 from astraguard.eps_safety import validate_plan
-from astraguard.eps_service import EPSIncidentService, Conflict
+from astraguard.eps_service import EPSIncidentService, Conflict, channel_group
 from astraguard.eps_knowledge import search
 from astraguard.store import Store
 from eps_guard.ml import build_features
@@ -94,11 +94,50 @@ def test_stale_state_and_rejection(service):
     end=service.decide(record['id'],{'plan_id':new['investigation']['plan_id'],'state_version':1,'decision':'reject','operator':'reviewer'})
     assert end['status']=='rejected' and not end['executions']
 
-def test_advancing_invalidates_old_plan(service):
+def test_streaming_keeps_plan_and_verifies_response_live(service):
     record=service.create(config()); result=service.investigate(record['id'],'rules')
+    assert result['status']=='awaiting_approval' and result['investigation']['basis']['time_s']==record['time_s']
     newer=service.advance(record['id'],300,1)
-    assert newer['state_version']==2 and newer['investigation'] is None
+    assert newer['state_version']==2 and newer['status']=='awaiting_approval'
+    assert newer['investigation']['plan_id']==result['investigation']['plan_id']
     with pytest.raises(Conflict): service.advance(record['id'],300,1)
+    decision={'plan_id':result['investigation']['plan_id'],'state_version':1,'decision':'approve','operator':'reviewer'}
+    live=service.decide(record['id'],decision,live=True)
+    assert live['status']=='verifying' and live['executions'][0]['at_s']==newer['time_s']
+    with pytest.raises(Conflict): service.investigate(record['id'],'rules')
+    while live['status']=='verifying': live=service.advance(record['id'],300,live['state_version'])
+    assert live['status']=='mitigated' and live['outcome']['fault_repair_claimed'] is False
+    assert live['time_s']>=live['verification']['until_s']
+    kinds=[t['type'] for t in live['timeline']]
+    assert kinds[0]=='detected' and kinds[-3:]==['investigated','approved','verified']
+    assert live['phases'][-1][1]=='mitigated' and any(p=='verifying' for _,p in live['phases'])
+    # Telemetry keeps streaming after closure; the outcome stays fixed and no new decision is possible.
+    after=service.advance(record['id'],300,live['state_version'])
+    assert after['status']=='mitigated' and after['time_s']>live['time_s'] and after['phases'][-1][1] in ('mitigated','degraded')
+    assert after['outcome']==live['outcome']
+    # Once the verification window has passed, the derated panel is an acknowledged fault: normal, degraded.
+    later=service.advance(record['id'],600,after['state_version'])
+    assert later['phases'][-1][1]=='degraded' and later['event']['status']=='nominal'
+    assert later['known_faults'][0]['group']==channel_group(later['known_faults'][0]['target_channel'])
+    with pytest.raises(Conflict): service.investigate(record['id'],'rules')
+    with pytest.raises(Conflict): service.decide(record['id'],decision,live=True)
+
+def test_outdated_plan_cannot_be_approved(service):
+    record=service.create(config()); result=service.investigate(record['id'],'rules')
+    for version in range(1,5): latest=service.advance(record['id'],300,version)
+    assert latest['status']=='needs_review' and latest['investigation']['stale_reason']
+    with pytest.raises(Conflict):
+        service.decide(record['id'],{'plan_id':result['investigation']['plan_id'],'state_version':5,'decision':'approve','operator':'reviewer'},live=True)
+    fresh=service.investigate(record['id'],'rules')
+    assert fresh['status']=='awaiting_approval' and fresh['investigation']['basis']['time_s']==latest['time_s']
+
+def test_alarm_latches_once_and_fault_persists_until_response(service):
+    record=service.create({**config('overcurrent_pulses'),'initial_time_s':60})
+    while not record['alarm']: record=service.advance(record['id'],300,record['state_version'])
+    first=record['alarm']['time_s']
+    for _ in range(3): record=service.advance(record['id'],300,record['state_version'])
+    assert record['alarm']['time_s']==first and record['event']['status']=='anomaly'
+    assert [t['type'] for t in record['timeline']].count('detected')==1
 
 def test_policy_blocks_forged_sources_wrong_targets_and_real_execution():
     replay=EPSReplay(config()); event=replay.detect(); result=investigate(replay,event)
@@ -156,7 +195,9 @@ def test_new_api_contract(service,monkeypatch):
     advanced=client.post('/api/incidents/'+record['id']+'/advance',json={'seconds':10,'state_version':1})
     assert advanced.status_code==200
     assert advanced.json()['time_s']==record['time_s']+10
-    assert advanced.json()['state_version']==2 and advanced.json()['investigation'] is None
+    # Telemetry keeps streaming: the pending plan survives new data until it is outdated.
+    assert advanced.json()['state_version']==2 and advanced.json()['status']=='awaiting_approval'
+    assert advanced.json()['investigation']['plan_id']==result.json()['investigation']['plan_id']
     assert client.post('/api/incidents/'+record['id']+'/advance',json={'seconds':0,'state_version':2}).status_code==422
     assert client.get('/api/knowledge/search',params={'q':'solar panel fault'}).status_code==200
     assert client.get('/api/references/NASA-FM-DRAFT2').headers['content-type']=='application/pdf'
