@@ -8,7 +8,8 @@ from .config import ROOT
 from .eps_schemas import EPSCreate, AdvanceRequest, InvestigateRequest, DecisionRequest
 from .eps_service import EPSIncidentService, Conflict
 from .eps_backend import catalog, MODEL_DIR
-from .eps_knowledge import corpus, search, DIRECTORY, retrieval_status
+from .eps_knowledge import corpus, DIRECTORY, retrieval_status
+from . import eps_library
 from .observability import tracing_status
 
 app=FastAPI(title='AstraGuard EPS',version='2.0.0',description='BIRDS recorded telemetry, causal hybrid detection and operator-reviewed investigation')
@@ -37,10 +38,16 @@ def health():
 def recordings(): return catalog()
 
 @app.get('/api/procedures')
-def procedures(): return corpus()
+def procedures(): return eps_library.documents()
 
 @app.get('/api/knowledge/search')
-def knowledge_search(q:str,method:str | None=None): return search(q,method=method)
+def knowledge_search(q:str,method:str | None=None): return eps_library.library_search(q,method)
+
+@app.get('/api/project-procedures/{procedure_id}')
+def project_procedure(procedure_id:str):
+    if procedure_id not in eps_library.project_procedures():
+        raise HTTPException(404, 'Procedure not found')
+    return FileResponse(eps_library.DIRECTORY / f'{procedure_id}.md', media_type='text/plain')
 
 @app.get('/api/references/{document_id}')
 def reference(document_id:str):
