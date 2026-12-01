@@ -2,3 +2,6 @@
 *.mov filter=lfs diff=lfs merge=lfs -text
 *.MOV filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+reports/eps_golden_resolution_8ba26bf06255938934aa0dec_retry1.json filter=lfs diff=lfs merge=lfs -text
+reports/eps_golden_resolution_8ba26bf06255938934aa0dec_retry1.html filter=lfs diff=lfs merge=lfs -text
+reports/eps_golden_submission_v2.zip filter=lfs diff=lfs merge=lfs -text

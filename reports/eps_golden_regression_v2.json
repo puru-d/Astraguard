@@ -1,0 +1,2322 @@
+{
+  "commands": [
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -B -m pytest tests -q --tb=short -o faulthandler_timeout=45",
+    "cd eps_guard_v && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ../.venv/bin/python -B -m pytest tests --ignore=tests/test_app.py --ignore=tests/test_demo.py -q --tb=short",
+    "node tests/golden_controls.test.cjs",
+    "node tests/report_dashboard.test.cjs",
+    "node tests/replay_controls.test.cjs"
+  ],
+  "detector_core": {
+    "cases": [
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.019,
+        "name": "test_request_and_parsed_answer",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.008,
+        "name": "test_retries_without_schema_field_when_rejected",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_errors_are_clear[response0-Google rejected the API key-Create a new key]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_errors_are_clear[response1-no access to the Gemini API-Enable the Gemini API]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_errors_are_clear[response2-was not found-gemini_model]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.008,
+        "name": "test_errors_are_clear[response3-quota or rate limit-Wait a minute]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_errors_are_clear[response4-your location-advisor.writer]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.008,
+        "name": "test_errors_are_clear[response5-temporarily unavailable-few minutes]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_errors_are_clear[response6-cut off-Generate again]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_errors_are_clear[response7-missing parts-Generate again]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_errors_are_clear[response8-declined-Generate again]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.008,
+        "name": "test_network_errors_are_clear[exc0-Can't reach Google]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.008,
+        "name": "test_network_errors_are_clear[exc1-too long]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_key_is_never_shown_in_messages",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.0,
+        "name": "test_missing_key_message_says_how_to_set_it",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.07,
+        "name": "test_auto_picks_gemini_without_claude_and_falls_back_offline",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.0,
+        "name": "test_no_key_means_offline",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.0,
+        "name": "test_quotes_and_spaces_around_the_key_are_removed[\\u201ctest-key\\u201d]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.0,
+        "name": "test_quotes_and_spaces_around_the_key_are_removed[\"test-key\"]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.0,
+        "name": "test_quotes_and_spaces_around_the_key_are_removed[  test-key\\n]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.0,
+        "name": "test_quotes_and_spaces_around_the_key_are_removed['test-key']",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.0,
+        "name": "test_invalid_key_is_reported_and_auto_falls_back",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.029,
+        "name": "test_any_writer_crash_falls_back_offline_in_auto_mode",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.027,
+        "name": "test_explicit_mode_raises_a_friendly_error",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.008,
+        "name": "test_temporary_errors_are_retried",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_timeouts_are_retried_then_reported",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_gemini",
+        "duration_s": 0.007,
+        "name": "test_permanent_errors_are_not_retried",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_incidents",
+        "duration_s": 0.002,
+        "name": "test_grouping_links_causes_and_symptoms",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_incidents",
+        "duration_s": 0.193,
+        "name": "test_dead_panel_incident_has_evidence_and_cause",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_incidents",
+        "duration_s": 0.166,
+        "name": "test_regular_pulse_train_points_to_scheduled_load",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_incidents",
+        "duration_s": 0.164,
+        "name": "test_to_frame_and_jsonable",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_incidents",
+        "duration_s": 0.179,
+        "name": "test_diagnosis_accuracy_scoring",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.189,
+        "name": "test_scenario_produces_consistent_truth[open_circuit]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.058,
+        "name": "test_scenario_produces_consistent_truth[degradation]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.057,
+        "name": "test_scenario_produces_consistent_truth[stuck_sensor]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.057,
+        "name": "test_scenario_produces_consistent_truth[panel_overheat]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.135,
+        "name": "test_scenario_produces_consistent_truth[overcurrent_pulses]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.058,
+        "name": "test_scenario_produces_consistent_truth[charge_path_fault]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.057,
+        "name": "test_scenario_produces_consistent_truth[deep_discharge]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.057,
+        "name": "test_scenario_produces_consistent_truth[battery_temp_drift]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.056,
+        "name": "test_scenario_produces_consistent_truth[current_gain_error]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.059,
+        "name": "test_scenario_produces_consistent_truth[extended_eclipse]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.059,
+        "name": "test_scenario_produces_consistent_truth[partial_solar_eclipse]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.056,
+        "name": "test_scenario_produces_consistent_truth[control]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.065,
+        "name": "test_partial_eclipse_dims_all_panels_together",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 1.163,
+        "name": "test_rules_catch_injected_faults_without_false_alarms",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.005,
+        "name": "test_score_counts_false_alarms_and_symptoms",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_inject",
+        "duration_s": 0.0,
+        "name": "test_split_is_disjoint_and_deterministic",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_live",
+        "duration_s": 0.157,
+        "name": "test_prefix_never_uses_future_readings",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_live",
+        "duration_s": 8.906,
+        "name": "test_single_glitch_never_alarms",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_live",
+        "duration_s": 13.696,
+        "name": "test_confirmed_spike_alarms_quickly_and_after_it_starts",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_live",
+        "duration_s": 30.074,
+        "name": "test_dead_panel_is_watched_before_alarm",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.001,
+        "name": "test_parse_sheet_date[9 Nov 2020-None-expected0]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.001,
+        "name": "test_parse_sheet_date[10 April 2021-None-expected1]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.0,
+        "name": "test_parse_sheet_date[23 October 2020-None-expected2]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.001,
+        "name": "test_parse_sheet_date[March 28-2021-expected3]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.0,
+        "name": "test_parse_sheet_date[September 07-2021-expected4]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.0,
+        "name": "test_parse_sheet_date[January 02 2022-2021-expected5]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.0,
+        "name": "test_parse_sheet_date[Test1 w batt-2021-None]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.0,
+        "name": "test_normalize_raw_keeps_hex_digits",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.0,
+        "name": "test_header_variants_map_to_canonical",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.0,
+        "name": "test_channel_label",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.018,
+        "name": "test_load_sheet_blanks_values_without_raw_and_rebuilds_time",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_loader",
+        "duration_s": 0.02,
+        "name": "test_load_sheet_drops_fully_empty_rows",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_ml",
+        "duration_s": 0.247,
+        "name": "test_features_are_aligned_and_mapped",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_ml",
+        "duration_s": 0.06,
+        "name": "test_virtual_sensor_inputs_never_contain_the_target",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_ml",
+        "duration_s": 19.099,
+        "name": "test_virtual_sensor_flags_gain_error_on_the_right_panel",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_ml",
+        "duration_s": 0.148,
+        "name": "test_pca_detector_runs",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_ml",
+        "duration_s": 0.005,
+        "name": "test_events_from_scores_debounce_and_attribution",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_ml",
+        "duration_s": 0.002,
+        "name": "test_combine_keeps_rules_and_only_unexplained_ml",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 11.389,
+        "name": "test_all_captures_loaded",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 0.003,
+        "name": "test_known_data_errors_are_flagged",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 0.003,
+        "name": "test_eps_faults_are_not_masked",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 0.001,
+        "name": "test_on_orbit_captures_show_eclipse",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 0.0,
+        "name": "test_thresholds_cover_both_regimes",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 3.327,
+        "name": "test_rules_detect_known_panel_faults",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 0.005,
+        "name": "test_rules_quiet_on_healthy_channels",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_pipeline_real_data",
+        "duration_s": 0.001,
+        "name": "test_rules_find_reviewed_candidates",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_quality_features",
+        "duration_s": 0.045,
+        "name": "test_quality_sentinel_range_and_spike",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_quality_features",
+        "duration_s": 0.0,
+        "name": "test_smooth_runs_removes_flicker",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_quality_features",
+        "duration_s": 0.041,
+        "name": "test_features_eclipse_context_and_battery",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_quality_features",
+        "duration_s": 0.04,
+        "name": "test_dead_panel_does_not_hide_sunlight",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.026,
+        "name": "test_every_fault_type_has_a_catalogue_passage",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.0,
+        "name": "test_authored_sections_are_tagged",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.0,
+        "name": "test_search_puts_catalogue_first_and_finds_handbook",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.0,
+        "name": "test_split_long_text_with_overlap",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.001,
+        "name": "test_orbit_context_flags_solar_eclipse_not_lunar",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.002,
+        "name": "test_offline_solution_matches_schema_and_cites_sources",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.0,
+        "name": "test_offline_commanding_actions_are_not_low_risk",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.0,
+        "name": "test_validate_citations_removes_unknown_ids",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 1.495,
+        "name": "test_llm_request_shape_and_citation_check",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rag",
+        "duration_s": 0.009,
+        "name": "test_llm_refusal_raises",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 0.002,
+        "name": "test_immediate_fix_restores_original_after_fix_time_only",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 0.002,
+        "name": "test_gradual_fix_decays_towards_original",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 0.001,
+        "name": "test_missing_original_values_keep_faulty_data",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 0.0,
+        "name": "test_response_table_is_consistent",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 0.001,
+        "name": "test_assumption_catalogue_is_complete",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 8.827,
+        "name": "test_onboard_fix_resolves_overcurrent",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 10.18,
+        "name": "test_dead_panel_is_mitigated_not_resolved",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 11.512,
+        "name": "test_failed_fix_is_never_called_resolved",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 8.595,
+        "name": "test_no_response_has_no_fix",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_response",
+        "duration_s": 16.103,
+        "name": "test_fix_after_the_problem_ended_gets_no_credit",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.139,
+        "name": "test_healthy_capture_raises_nothing",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.141,
+        "name": "test_dead_panel",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.139,
+        "name": "test_degraded_panel",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.138,
+        "name": "test_stuck_sensor_above_dark_level",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.129,
+        "name": "test_unlit_face_is_not_stuck",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.132,
+        "name": "test_overcurrent_pulse_train_is_one_critical_event",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.132,
+        "name": "test_undervoltage_and_over_temperature",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.132,
+        "name": "test_not_charging_in_sun",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.151,
+        "name": "test_extended_eclipse",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.0,
+        "name": "test_runs_merge_gaps",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_rules",
+        "duration_s": 0.002,
+        "name": "test_dedupe_keeps_specific_rule",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_verdict",
+        "duration_s": 0.075,
+        "name": "test_eclipse_and_normal_windows_without_events",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_verdict",
+        "duration_s": 0.02,
+        "name": "test_anomaly_window_and_latched_hardware_fault",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_verdict",
+        "duration_s": 0.067,
+        "name": "test_dimming_counts_as_eclipse_related",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_verdict",
+        "duration_s": 0.014,
+        "name": "test_truth_and_summary",
+        "status": "passed"
+      }
+    ],
+    "excluded_legacy_modules": [
+      "eps_guard_v/tests/test_app.py",
+      "eps_guard_v/tests/test_demo.py"
+    ],
+    "exclusion_reason": "Separate legacy Streamlit application/demo, not the Astraguard integration",
+    "failed": 0,
+    "junit_sha256": "e22903f3f876f32f17b5fb7198c859ce8a5860099e12eb962fc457ac2b9aa915",
+    "passed": 117,
+    "skipped": 0,
+    "warnings": {
+      "count": 3,
+      "details": [
+        "NumPy timedelta generic-unit deprecation (1)",
+        "pandas incompatible dtype FutureWarning in verdict.py (2)"
+      ]
+    }
+  },
+  "javascript": {
+    "failed": 0,
+    "passed": 30,
+    "suites": [
+      {
+        "cases": [
+          {
+            "name": "page loads catalogs only and keeps unmatched paid results pending",
+            "status": "passed"
+          },
+          {
+            "name": "empty catalogs cannot submit evaluations",
+            "status": "passed"
+          },
+          {
+            "name": "untrusted catalog labels are escaped",
+            "status": "passed"
+          },
+          {
+            "name": "paid mode cannot submit until explicitly confirmed",
+            "status": "passed"
+          },
+          {
+            "name": "semantic Rules retrieval also requires paid confirmation",
+            "status": "passed"
+          },
+          {
+            "name": "inspect chooses the latest exact profile/mode/case across scopes (full)",
+            "status": "passed"
+          },
+          {
+            "name": "inspect chooses the latest exact profile/mode/case across scopes (single)",
+            "status": "passed"
+          },
+          {
+            "name": "inspect does not fall back to a saved result from another retrieval profile",
+            "status": "passed"
+          },
+          {
+            "name": "an unattempted newer full run does not hide an applicable single-case result",
+            "status": "passed"
+          },
+          {
+            "name": "golden-mode changes clear the obsolete selected result",
+            "status": "passed"
+          },
+          {
+            "name": "golden-mode changes prevent an in-flight old inspection from rendering",
+            "status": "passed"
+          },
+          {
+            "name": "golden-retrieval changes clear the obsolete selected result",
+            "status": "passed"
+          },
+          {
+            "name": "golden-retrieval changes prevent an in-flight old inspection from rendering",
+            "status": "passed"
+          },
+          {
+            "name": "artifact exclusion reason is visible in the shipped report view",
+            "status": "passed"
+          },
+          {
+            "name": "Evaluation opens the exact saved case in View Test",
+            "status": "passed"
+          },
+          {
+            "name": "Evaluation can open the selected test reference with no saved result",
+            "status": "passed"
+          }
+        ],
+        "failed": 0,
+        "file": "tests/golden_controls.test.cjs",
+        "passed": 16
+      },
+      {
+        "cases": [
+          {
+            "name": "dashboard and View Test navigation work and only read saved data",
+            "status": "passed"
+          },
+          {
+            "name": "row selection opens that exact test and keeps report downloads available",
+            "status": "passed"
+          },
+          {
+            "name": "status and search filters select rows and escape catalog labels",
+            "status": "passed"
+          },
+          {
+            "name": "historical single and blocked reports remain visible and clearly labeled",
+            "status": "passed"
+          },
+          {
+            "name": "empty saved-run state still allows viewing a test reference",
+            "status": "passed"
+          },
+          {
+            "name": "default dashboard loads the active paired suite, not archived v1 results",
+            "status": "passed"
+          },
+          {
+            "name": "late case response cannot replace the newly selected test",
+            "status": "passed"
+          },
+          {
+            "name": "late run response cannot change subsequent case requests or downloads",
+            "status": "passed"
+          }
+        ],
+        "failed": 0,
+        "file": "tests/report_dashboard.test.cjs",
+        "passed": 8
+      },
+      {
+        "cases": [
+          {
+            "name": "start plays automatically; updates use the source sample interval and latest state version",
+            "status": "passed"
+          },
+          {
+            "name": "pause during an in-flight update prevents another update and overlapping requests",
+            "status": "passed"
+          },
+          {
+            "name": "investigation freezes playback and an approval-pending plan cannot resume",
+            "status": "passed"
+          },
+          {
+            "name": "end of recording stops playback",
+            "status": "passed"
+          },
+          {
+            "name": "failed update pauses and displays the error instead of repeatedly retrying",
+            "status": "passed"
+          },
+          {
+            "name": "hiding the tab pauses without an automatic catch-up on return",
+            "status": "passed"
+          }
+        ],
+        "failed": 0,
+        "file": "tests/replay_controls.test.cjs",
+        "passed": 6
+      }
+    ]
+  },
+  "python": {
+    "cases": [
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.001,
+        "name": "test_valid_panel_mitigation_is_not_recovery",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.001,
+        "name": "test_wrong_plan_cannot_pass[diagnosis-normal-diagnosis_correct]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_wrong_plan_cannot_pass[target_channel-battery_voltage_v-target_correct]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_wrong_plan_cannot_pass[actions-value2-actions_correct]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_wrong_plan_cannot_pass[procedure_ids-value3-procedures_correct]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_wrong_plan_cannot_pass[evidence_ids-value4-citations_correct]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_wrong_plan_cannot_pass[escalation_required-True-escalation_correct]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_detection_failure_does_not_change_correct_investigation",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_escalation_does_not_satisfy_required_action",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.001,
+        "name": "test_monitoring_and_abstention_have_explicit_references[normal-nominal-monitoring-False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_monitoring_and_abstention_have_explicit_references[unknown-insufficient_data-escalated-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.002,
+        "name": "test_declared_evidence_handles_missing_values_and_trailing_window",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.001,
+        "name": "test_manifest_rejects_duplicate_inputs_and_cross_pipeline",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.0,
+        "name": "test_errors_stay_in_denominators_and_unknown_usage_is_not_zero",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.002,
+        "name": "test_checksum_mismatch_is_rejected_before_evaluation",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 1.525,
+        "name": "test_builder_is_deterministic_and_never_asks_detector",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.181,
+        "name": "test_builder_accounts_for_shortfall",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.094,
+        "name": "test_same_received_prefix_across_seeds_is_not_distinct",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden",
+        "duration_s": 0.179,
+        "name": "test_validation_rejects_truncated_evidence_and_changed_truth",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.029,
+        "name": "test_manifest_and_report_paths_are_allowlisted",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.025,
+        "name": "test_single_case_report_never_becomes_full_set",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.07,
+        "name": "test_exact_coverage_and_current_fingerprint_are_required",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.002,
+        "name": "test_invalid_report_does_not_hide_other_sections",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.052,
+        "name": "test_reconciliation_does_not_promote_older_evaluation_results[full]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.047,
+        "name": "test_reconciliation_does_not_promote_older_evaluation_results[single]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.001,
+        "name": "test_paid_job_requires_confirmation_before_spawning",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.001,
+        "name": "test_job_conflicts_with_cli_process_lock",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.001,
+        "name": "test_abandoned_worker_becomes_interrupted_without_resubmit",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.075,
+        "name": "test_routes_preserve_eps_health_and_apply_paid_gate",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.002,
+        "name": "test_failed_spawn_is_recorded_and_releases_lock",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 2.288,
+        "name": "test_api_import_and_report_browsing_without_fcntl",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.065,
+        "name": "test_discovery_reconciles_abandoned_claims_even_in_historical_reports[running-False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.06,
+        "name": "test_discovery_reconciles_abandoned_claims_even_in_historical_reports[running-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.059,
+        "name": "test_discovery_reconciles_abandoned_claims_even_in_historical_reports[interrupted-False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.057,
+        "name": "test_discovery_reconciles_abandoned_claims_even_in_historical_reports[interrupted-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.044,
+        "name": "test_discovery_recovers_durable_result_missing_from_snapshot",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.057,
+        "name": "test_reconciliation_repairs_progress_after_snapshot_was_saved",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.035,
+        "name": "test_discovery_never_reconciles_an_active_workers_claims",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.024,
+        "name": "test_discovery_excludes_reports_when_current_artifact_bytes_change[modified-models/eps_v2/models.pkl]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.024,
+        "name": "test_discovery_excludes_reports_when_current_artifact_bytes_change[modified-eps_guard_v/data/processed/raw.parquet]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.024,
+        "name": "test_discovery_excludes_reports_when_current_artifact_bytes_change[modified-knowledge/eps/chunks.jsonl]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.024,
+        "name": "test_discovery_excludes_reports_when_current_artifact_bytes_change[missing-models/eps_v2/models.pkl]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.024,
+        "name": "test_discovery_excludes_reports_when_current_artifact_bytes_change[missing-eps_guard_v/data/processed/raw.parquet]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.024,
+        "name": "test_discovery_excludes_reports_when_current_artifact_bytes_change[missing-knowledge/eps/chunks.jsonl]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.034,
+        "name": "test_child_exit_before_handoff_is_terminal_even_with_live_parent[False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.034,
+        "name": "test_child_exit_before_handoff_is_terminal_even_with_live_parent[True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.001,
+        "name": "test_discovery_reconciles_starting_job_after_restart",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.033,
+        "name": "test_parent_preserves_completion_written_before_spawn_returns",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_dashboard",
+        "duration_s": 0.026,
+        "name": "test_initial_handoff_keeps_inherited_lock_and_private_environment",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.002,
+        "name": "test_interrupted_claim_is_not_resubmitted",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.002,
+        "name": "test_completed_claim_is_resumed_and_new_identity_runs",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.002,
+        "name": "test_failed_attempt_is_sanitized_and_not_repeated",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.0,
+        "name": "test_report_full_set_requires_exact_ids_and_no_duplicates",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.001,
+        "name": "test_shared_lock_rejects_overlap",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.001,
+        "name": "test_unsupported_execution_fails_clearly_before_work[fcntl]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.001,
+        "name": "test_unsupported_execution_fails_clearly_before_work[platform]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.0,
+        "name": "test_paid_gate_prevents_model_or_embedding_calls",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.0,
+        "name": "test_operator_approves_actual_plan_without_reference",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 2.955,
+        "name": "test_real_rules_trial_has_no_live_store_or_network",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.0,
+        "name": "test_run_identity_changes_with_inputs_profile_and_code",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.748,
+        "name": "test_preflight_supports_configured_reasoning_without_client_argument_error",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.022,
+        "name": "test_provider_path_changes_run_identity_without_exposing_it",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 0.0,
+        "name": "test_wrapped_embedding_quota_failure_stops_new_work",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 4.76,
+        "name": "test_resume_passes_historical_blocker_and_stops_on_new_failures[True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_evaluation",
+        "duration_s": 2.591,
+        "name": "test_resume_passes_historical_blocker_and_stops_on_new_failures[False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.206,
+        "name": "test_default_catalog_contains_only_385_known_reference_cases",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.027,
+        "name": "test_active_manifest_validation_rejects_unknown_reference",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.05,
+        "name": "test_active_build_needs_only_active_definitions_and_preserves_all_cases",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.003,
+        "name": "test_active_build_refuses_modified_canonical_definitions",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 1.121,
+        "name": "test_candidate_generation_no_longer_reintroduces_unknown_references",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.0,
+        "name": "test_unexpected_unknown_model_answer_remains_a_scored_failure",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.001,
+        "name": "test_removed_suite_cannot_start_a_new_evaluation",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.0,
+        "name": "test_missing_target_label_distinguishes_required_from_inapplicable[True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.0,
+        "name": "test_missing_target_label_distinguishes_required_from_inapplicable[False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.0,
+        "name": "test_missing_plan_and_unattempted_result_are_not_valid_no_target",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.0,
+        "name": "test_historical_unknown_diagnosis_is_not_confused_with_missing_fields",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.09,
+        "name": "test_new_catalog_and_view_test_do_not_reuse_archived_results",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.019,
+        "name": "test_removed_suite_reports_cannot_be_browsed_or_exported",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.167,
+        "name": "test_both_ui_selectors_only_offer_supported_active_suites",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_golden_v2",
+        "duration_s": 0.312,
+        "name": "test_new_report_exports_keep_unexpected_unknown_answers_as_failures",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_precedence_defaults_and_no_environment_mutation[settings0-options0-gpt-4.1-mini-False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_precedence_defaults_and_no_environment_mutation[settings1-options1-gpt-4.1-mini-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_precedence_defaults_and_no_environment_mutation[settings2-options2-global-model-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_precedence_defaults_and_no_environment_mutation[settings3-options3-gpt-4.1-mini-False]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_precedence_defaults_and_no_environment_mutation[settings4-options4-gateway-model-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_precedence_defaults_and_no_environment_mutation[settings5-options5-gpt-4.1-mini-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_precedence_defaults_and_no_environment_mutation[settings6-options6-global-model-True]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_metadata_has_only_public_provider_identity[url0-gateway.invalid]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.001,
+        "name": "test_chat_metadata_has_only_public_provider_identity[https://[invalid-private-path-None]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.0,
+        "name": "test_default_chat_metadata_omits_unset_reasoning_effort",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.456,
+        "name": "test_real_chat_requests_use_isolated_provider_and_strict_eps_schema[False-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 1.047,
+        "name": "test_real_chat_requests_use_isolated_provider_and_strict_eps_schema[False-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.392,
+        "name": "test_real_chat_requests_use_isolated_provider_and_strict_eps_schema[True-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.413,
+        "name": "test_real_chat_requests_use_isolated_provider_and_strict_eps_schema[True-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.387,
+        "name": "test_live_chat_accepts_eps_key_without_an_embedding_key",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.189,
+        "name": "test_missing_chat_key_fails_before_http",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.549,
+        "name": "test_policy_feedback_makes_at_most_one_strict_revision[False-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.573,
+        "name": "test_policy_feedback_makes_at_most_one_strict_revision[False-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.546,
+        "name": "test_policy_feedback_makes_at_most_one_strict_revision[True-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.562,
+        "name": "test_policy_feedback_makes_at_most_one_strict_revision[True-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.554,
+        "name": "test_any_paid_response_without_usage_makes_totals_unknown[first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.562,
+        "name": "test_any_paid_response_without_usage_makes_totals_unknown[first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.545,
+        "name": "test_any_paid_response_without_usage_makes_totals_unknown[revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.562,
+        "name": "test_any_paid_response_without_usage_makes_totals_unknown[revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.544,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[empty-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.566,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[empty-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.541,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[empty-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.564,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[empty-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.543,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-output-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.567,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-output-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.539,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-output-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.569,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-output-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.538,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-input-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.556,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-input-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.544,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-input-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.559,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[missing-input-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.537,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-input-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.56,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-input-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.545,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-input-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.574,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-input-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.543,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-output-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.563,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-output-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.539,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-output-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.562,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[null-output-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.537,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-input-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.745,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-input-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.538,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-input-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.566,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-input-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.544,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-output-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.563,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-output-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.545,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-output-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.564,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-output-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.543,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-total-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.562,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-total-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.549,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-total-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.564,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[negative-total-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.552,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[boolean-input-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.564,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[boolean-input-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.573,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[boolean-input-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.583,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[boolean-input-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.586,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[fractional-output-first-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.576,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[fractional-output-first-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.54,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[fractional-output-revision-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.573,
+        "name": "test_incomplete_or_invalid_paid_usage_is_unknown_before_adapter_normalization[fractional-output-revision-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.385,
+        "name": "test_valid_paid_usage_preserves_explicit_zero_and_known_counts[explicit-zero-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.41,
+        "name": "test_valid_paid_usage_preserves_explicit_zero_and_known_counts[explicit-zero-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.389,
+        "name": "test_valid_paid_usage_preserves_explicit_zero_and_known_counts[known-counts-without-total-rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.437,
+        "name": "test_valid_paid_usage_preserves_explicit_zero_and_known_counts[known-counts-without-total-agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.344,
+        "name": "test_rules_usage_remains_known_zero",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.382,
+        "name": "test_provider_errors_retry_once_only",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 1.077,
+        "name": "test_agent_tool_loop_stays_within_model_and_graph_budgets",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.75,
+        "name": "test_service_lexical_profile_overrides_global_semantic_without_mutation[rules]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.787,
+        "name": "test_service_lexical_profile_overrides_global_semantic_without_mutation[rag]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.809,
+        "name": "test_service_lexical_profile_overrides_global_semantic_without_mutation[agent]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.401,
+        "name": "test_service_retrieval_profile_controls_real_fallback[False-semantic]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.401,
+        "name": "test_service_retrieval_profile_controls_real_fallback[False-hybrid]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.751,
+        "name": "test_service_retrieval_profile_controls_real_fallback[True-semantic]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 0.76,
+        "name": "test_service_retrieval_profile_controls_real_fallback[True-hybrid]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_provider_configuration",
+        "duration_s": 1.149,
+        "name": "test_default_service_inherits_retrieval_settings_and_optional_fallback_flag",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.002,
+        "name": "test_split_and_model_are_real_and_separate",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.437,
+        "name": "test_future_readings_do_not_change_received_observations_or_scores",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.096,
+        "name": "test_causal_ml_load_does_not_use_future_eclipse",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.202,
+        "name": "test_model_actually_runs_in_live_prefix",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.214,
+        "name": "test_hidden_fault_and_clean_counterfactual_never_reach_agent",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 1.516,
+        "name": "test_operator_gate_and_mitigation_preserve_failed_panel",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 1.03,
+        "name": "test_real_recording_is_advisory_only",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 1.09,
+        "name": "test_ambiguous_abstains_and_control_monitors",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 1.682,
+        "name": "test_stale_state_and_rejection",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 1.077,
+        "name": "test_advancing_invalidates_old_plan",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.399,
+        "name": "test_policy_blocks_forged_sources_wrong_targets_and_real_execution",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.289,
+        "name": "test_retrieval_returns_real_pdf_pages_and_separate_sop_authority",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.051,
+        "name": "test_preview_is_readonly",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.391,
+        "name": "test_primary_pipeline_never_loads_aurora_detector",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.101,
+        "name": "test_real_raw_sensor_errors_are_cleaned_in_the_received_prefix",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 0.401,
+        "name": "test_nasa_reference_cannot_authorize_response",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_eps_workflow",
+        "duration_s": 1.307,
+        "name": "test_new_api_contract",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.016,
+        "name": "test_download_json_preserves_original_file_bytes",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.033,
+        "name": "test_html_is_standalone_readable_and_escapes_result_text",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.016,
+        "name": "test_overview_distinguishes_failed_checks_errors_and_unattempted",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.038,
+        "name": "test_historical_runs_are_browsable_without_promoting_them",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.027,
+        "name": "test_mismatched_manifest_never_supplies_current_expected_labels",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.017,
+        "name": "test_test_view_can_show_reference_before_any_run",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.018,
+        "name": "test_missing_case_and_report_fail_clearly",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.014,
+        "name": "test_symlink_report_is_not_downloadable",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.014,
+        "name": "test_duplicate_rows_are_rejected_instead_of_inflating_totals",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.028,
+        "name": "test_one_broken_report_does_not_hide_valid_runs",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_golden_reports",
+        "duration_s": 0.015,
+        "name": "test_duplicate_planned_ids_cannot_inflate_unattempted_count",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_observability",
+        "duration_s": 0.0,
+        "name": "test_tracing_requires_explicit_opt_in_and_key",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_observability",
+        "duration_s": 0.0,
+        "name": "test_conflicting_destinations_are_reported_without_exposing_key",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_observability",
+        "duration_s": 0.0,
+        "name": "test_disabled_tracing_creates_no_sdk_runs",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_observability",
+        "duration_s": 0.0,
+        "name": "test_explicit_outer_opt_out_is_respected_even_when_env_enables_tracing",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_observability",
+        "duration_s": 0.411,
+        "name": "test_investigation_spans_only_observed_data_and_have_parent_child_relationship",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_observability",
+        "duration_s": 0.001,
+        "name": "test_trace_setup_failure_does_not_prevent_application_work",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.003,
+        "name": "test_query_embedding_is_cached_and_new_queries_are_embedded_once",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.002,
+        "name": "test_cache_rejects_corrupt_dimensions",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.001,
+        "name": "test_index_rejects_changed_corpus_or_vector_file",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.144,
+        "name": "test_failed_semantic_retrieval_has_explicit_fallback_and_strict_benchmark_raises",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.001,
+        "name": "test_semantic_ranking_uses_similarity_and_keeps_real_chunk_provenance",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.0,
+        "name": "test_chunk_order_mismatch_is_rejected_before_scoring",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.0,
+        "name": "test_document_duplicates_do_not_inflate_recall_and_reference_requires_actual_passage",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_retrieval_embeddings",
+        "duration_s": 0.0,
+        "name": "test_invalid_method_and_empty_query_do_not_call_embedding_provider",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.158,
+        "name": "test_real_workflow_requires_approval_and_verifies_recovery[array_deployment]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.118,
+        "name": "test_real_workflow_requires_approval_and_verifies_recovery[attitude_misalignment]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.114,
+        "name": "test_real_workflow_requires_approval_and_verifies_recovery[payload_overload]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.089,
+        "name": "test_rejection_cannot_execute",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.073,
+        "name": "test_stale_plan_and_stale_state_blocked",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.13,
+        "name": "test_reinvestigation_supersedes_old_plan",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.055,
+        "name": "test_normal_and_ambiguous_do_not_execute[normal-monitoring]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.057,
+        "name": "test_normal_and_ambiguous_do_not_execute[eclipse-monitoring]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.054,
+        "name": "test_normal_and_ambiguous_do_not_execute[ambiguous-escalated]",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.016,
+        "name": "test_preview_does_not_mutate_state_or_rng",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.008,
+        "name": "test_agent_observation_contains_no_ground_truth",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.018,
+        "name": "test_safety_blocks_unretrieved_citation_and_inapplicable_command",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.018,
+        "name": "test_schema_rejects_unknown_commands",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.0,
+        "name": "test_operator_name_cannot_be_blank",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.09,
+        "name": "test_record_persists_and_replays_identically",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.007,
+        "name": "test_live_mode_without_key_fails_explicitly",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.127,
+        "name": "test_api_routes_and_validation",
+        "status": "passed"
+      },
+      {
+        "class": "tests.test_workflow",
+        "duration_s": 0.004,
+        "name": "test_corpus_action_coverage_and_actual_retrieval",
+        "status": "passed"
+      }
+    ],
+    "failed": 0,
+    "junit_sha256": "7a3cc5563e251b93bbc0236d27ef357ee4ec69e257771f69e0f8f148215caf21",
+    "passed": 219,
+    "skipped": 0
+  },
+  "repository": "/local/mnt/workspace/goldensetchanges/Astraguard",
+  "source_sha256": {
+    "astraguard/__init__.py": "780967eea4f3f27d0fad2a739b4adf29c616b778f84677d3bd2f54893276e396",
+    "astraguard/api.py": "1cd596a17a5af8693e91ebb1e88c22c989ae4bead351921c220e9d0ae1a31858",
+    "astraguard/config.py": "424f9fac63cc82501f3ea727ac0cd100f96f4068528396e81ed80c2587f5ae75",
+    "astraguard/detection.py": "49a549b6e75e7a3f89c8fda1625cc30f12a0e1053ad61fd2b99227c155836e44",
+    "astraguard/embeddings.py": "663d8461b5917bc1a453b9dbac76d720df26d3bb6f5e141be0c538f85e02e209",
+    "astraguard/eps_backend.py": "1e4fbca0236200a772e642b74cc0cdcc647cf28e063e0e08bbe37bede9181939",
+    "astraguard/eps_golden.py": "962a635eb7c6f57927104ccef5763c63e6767451a236603c443f4a5da9a5b9f5",
+    "astraguard/eps_golden_catalog.py": "b26a49bf224798c2ef31a73efc5b5814618d04d55ea536491381de9666066f94",
+    "astraguard/eps_golden_dashboard.py": "b7f1bf2119fd0940d3fa6550602a9edf14519b451bd1330aec339fa8dff3ea41",
+    "astraguard/eps_golden_evaluation.py": "df2d825fb3c651a123da518fb6a2dea052c6686cd53e684f02bcaf4bb4575bb3",
+    "astraguard/eps_investigation.py": "4e7646ee855ecc4f8496b97501aa29d5ce657cce7064e201eee68a6f8e64725d",
+    "astraguard/eps_knowledge.py": "6267e352e194a17fdc032087ee6f343d584ee84e307e7fc108b570148c2ebb19",
+    "astraguard/eps_knowledge_lexical.py": "469fb6e90acc492cdb6630624a22b96035fa7672619b0732d50be18a1857e57e",
+    "astraguard/eps_safety.py": "d4847d60f6dd9da10b17a20c1412b6597139152e34af0f03fbabce140cfcecfe",
+    "astraguard/eps_schemas.py": "a37924405ba56b4c0f1f4f0ecb70716f9dbd203fc4c3e816106ece0fb41d73c2",
+    "astraguard/eps_service.py": "60c1445cb7b5d933af2e0bdac57a58bb0f368bd200192b584320ffd690ddf217",
+    "astraguard/golden_reports.py": "e91ee23b30e37066253e270fcbe0ae29eec490cab1a6e65f82e276bc89307883",
+    "astraguard/investigation.py": "ce947daab032796bd58a062f4b8ee6fe3270a56bd50d6df5e7085b8cc7fdcf7c",
+    "astraguard/knowledge.py": "c021c5b4a4a040f83bd35a0c20088191c0e2eb3f6e01eec2a0c3834263bfff38",
+    "astraguard/legacy_api.py": "ee539ad84d4e69d047baaaaf7d2e5dcf71abc15a58283a2166b7afad18130377",
+    "astraguard/observability.py": "644b0906dbe646895b5fd8388180e577b48dc363e354a08dd8c7f620978d06d9",
+    "astraguard/safety.py": "39fc83105e4e5921a5ebf741c2332cfedc943e7ce2ee41eaa1c5741da8c3ff95",
+    "astraguard/schemas.py": "207498af9a0ccf748bfd52041eeef86c2ed795d80c64195d9baf403d9596bd74",
+    "astraguard/service.py": "33b89e59fed1906fa391c75351fab8ad18a20c2ebb6480808faf2f1b4297ddac",
+    "astraguard/simulator.py": "0c39d7a47a5366b1c23fb53fb12b37008ad9e34f14514c0bdce88f97af759006",
+    "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+    "eps_guard_v/src/eps_guard/__init__.py": "cf9b7f7d80367d40faf78a204d962c87d5117dd876740f829518206d3311d404",
+    "eps_guard_v/src/eps_guard/advisor.py": "e04e59495ae36010d31bb38cdf43af315fb46ace7113c08a224971fedc4d2a53",
+    "eps_guard_v/src/eps_guard/assumptions.py": "dd075b677e4f55ca8f92fc269371b26d16179113ff11ecfe4f542804c1eeecb9",
+    "eps_guard_v/src/eps_guard/benchmark.py": "e70077cbe0b5ab6cb656371aa8962762aff7ecf3517a7ed019adb5d42294a3fb",
+    "eps_guard_v/src/eps_guard/cli.py": "c1ffdfcc8bb5147f7a92f6734d4f2a6bb0e332e88ca94b4f72edc69b68100335",
+    "eps_guard_v/src/eps_guard/columns.py": "06224ad25f715b554c17ff7f1c7f2d2b536882bb561cc5b4b7634784dc747718",
+    "eps_guard_v/src/eps_guard/config.py": "614ddcef07b06528773b10527ca41ced8153218757fc9cb200123dc25cf61cf0",
+    "eps_guard_v/src/eps_guard/context.py": "816e19be31e21ec737ee4342fdb438b22b0a2c29fc2fcc930d59edc96be2c05f",
+    "eps_guard_v/src/eps_guard/demo.py": "a3aade4adfb6ae2a07c7d78e6815ce2699e394e0cd4914bdd95daced95badfe4",
+    "eps_guard_v/src/eps_guard/evaluate.py": "b9db8d74d068318b15689e9b99e583e30b69a588934f99f3d01f1103bed977e4",
+    "eps_guard_v/src/eps_guard/faults.py": "d9a9b055e7181d2ba2275a0bf09401ebe474dee5f9b9ee0b568b9ec09703ce61",
+    "eps_guard_v/src/eps_guard/features.py": "870bf8a8aa3844923d64656a7443640c4f74f9a76930493efccff3d4da69a94a",
+    "eps_guard_v/src/eps_guard/ground.py": "7c20680fd8430c9e56309d9a1a5fe6e2efcb52f027b9d97bb0a48dc372b52eba",
+    "eps_guard_v/src/eps_guard/incidents.py": "50a47a785985ad2be09d2572e6c392094aaf149d9888b63177f2a83f54b5eae2",
+    "eps_guard_v/src/eps_guard/inject.py": "22805c945ee9bc228199c8e593c306696ea1e33fd74527bafc82d0cde9c4c775",
+    "eps_guard_v/src/eps_guard/kb.py": "3bc2df6d91512dfc056b1ec9e7963908d9a65c59f2e860051097d244f09fe6a8",
+    "eps_guard_v/src/eps_guard/live.py": "d5127ef84947890099a003fa6fd33c13a57374fee2efb8ab12f4aed8e52cb98e",
+    "eps_guard_v/src/eps_guard/loader.py": "2bf0197ed36f791c1ce816be7af2061b2c9ce28a116ed0d32537cb41f16dfc44",
+    "eps_guard_v/src/eps_guard/ml.py": "8eaa83e4fc30baf82854dc1cc92bbf62603831d8c77ab90ad32ba18b9f480fbe",
+    "eps_guard_v/src/eps_guard/ml_benchmark.py": "f5a73f2d8a14969f2c7e0303c969c87161c65129f623204f69c571c8df2d8e64",
+    "eps_guard_v/src/eps_guard/pipeline.py": "13366b739d382c6292231473b850491b29facba2100f3e6e98e79d59ff5acbc9",
+    "eps_guard_v/src/eps_guard/quality.py": "2d102498578d4a2c73d6a36154a3788266834d3e2e7c8215afdba4f070bc204c",
+    "eps_guard_v/src/eps_guard/report.py": "fdef0c66248a75cabc507b3031766de9fc3d65bb22862aa25797cd4dd449aad3",
+    "eps_guard_v/src/eps_guard/response.py": "23a7e60d211ac8c7c4c9797171576e331049262ec20d950eb2d61aaf557ef340",
+    "eps_guard_v/src/eps_guard/rule_docs.py": "058e61ca97a97552f091b3962b0d1d95d1e2996f9643daf09131979365afae9b",
+    "eps_guard_v/src/eps_guard/rules.py": "04498bd2c20379d8dc09b850d2af1f5e38b37e77f76ad9f1088e4bfff8444022",
+    "eps_guard_v/src/eps_guard/schema.py": "9267b0cbdfd4098eedace0e6291f76ac76f02664bed868556c311605ed9b7e4f",
+    "eps_guard_v/src/eps_guard/stats.py": "622321683f4509b959acb1e3f3800677c8f75abdfd93a265b7a97d244d60fb38",
+    "eps_guard_v/src/eps_guard/summary.py": "e2db771b03c4ab5affaff3bd32ff87a1213f4d8c9976156539ab879c70f1ee55",
+    "eps_guard_v/src/eps_guard/thresholds.py": "6092183601f5ff5b86cd3b7be5d889443ce4a322f4aeb932ba18ae79e5fc3272",
+    "eps_guard_v/src/eps_guard/verdict.py": "6745b3ed69ca5bfadf588c771ebae91aa78d5fb70f05529411ea9b890233f109",
+    "eps_guard_v/src/eps_guard/viz.py": "83f51053d114fcb5e51bb86c358e500d3e12f29d80fa09ef999cc5051751e530",
+    "eps_guard_v/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "eps_guard_v/tests/test_app.py": "05023b0ddff25e6736daa8d7ae2d0587bff2d794652702e23df85a9b7f14eb21",
+    "eps_guard_v/tests/test_demo.py": "c728670c1efce36cca36df3972b1a48eb33502f405d1431eb441e8e0b0cd8fe9",
+    "eps_guard_v/tests/test_gemini.py": "fd65201f6eaacd0c81291053e27d71fa28ac5f9de300139c015ac6f72361aace",
+    "eps_guard_v/tests/test_incidents.py": "ba40b2ce091fde0e188d0e8a42ef23ad5b37dacf00f229eabda91d5bcbff6501",
+    "eps_guard_v/tests/test_inject.py": "5ae1e43f8e3a5cbb4789ecd66b2aa8c67481e8335904e651fa4e92c54439c503",
+    "eps_guard_v/tests/test_live.py": "2d497d6656d8e5ee1b3fb9c8df037641ea1eceaba98b199ab8c8fe6987e0d6eb",
+    "eps_guard_v/tests/test_loader.py": "021cc0242aaa0c976822f7593e253636ad5f363c56b00b10ddb173b356e15884",
+    "eps_guard_v/tests/test_ml.py": "66961949cd35e25f9da6582a9454783d9be5d5ac5c630c6d287f255bca15eca1",
+    "eps_guard_v/tests/test_pipeline_real_data.py": "173d1546e7c45cc27abce16c0fe509e1968f31f5104b1028378ec1b990750b30",
+    "eps_guard_v/tests/test_quality_features.py": "46e6692ffbcefe11ec02fbd21dc461e8e4f514bd24578dde35ae96a900f7c0f0",
+    "eps_guard_v/tests/test_rag.py": "ca284203bcd8d619b747c6158efaa956884969a4c3cdd7f47d6e672a82673e5e",
+    "eps_guard_v/tests/test_response.py": "207db3add0c13157ab867a9833f0e75ee33462e3fced2633d2e8409236cb86c8",
+    "eps_guard_v/tests/test_rules.py": "e69973edd7058d96fe55430133505e3552146cc5ebbd07153fb53472851ac3ad",
+    "eps_guard_v/tests/test_verdict.py": "f5ac028100702be00ced027a4d0621a6522c4962335e5390539367dda3cc3109",
+    "requirements.lock.txt": "407742a3fe9305d54c0fc06427a237d06f277e86c2dbf5fe43f78c5258066e8f",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/build_benchmark.py": "fd3137e9ca182d4d6930a9108b386c2adc3f5755b38d82d8a5d27cbb8279d899",
+    "scripts/build_corpus.py": "71812ce5723be3f05c8087d9385498bcba6c1a7d6eadb67a95730bc91c4c1cfd",
+    "scripts/build_embeddings.py": "d2dc781a5b594d74be79a502724f1d4780271ffd4509f147ce86fab608bd4bba",
+    "scripts/build_eps_corpus.py": "eff5114ea521a3eb76656b468e45ce7d98b6deaa80257f8cda1650eb7cfb7df4",
+    "scripts/build_eps_golden.py": "1659aefbe515bc73f1fb67dd5d28df83f0b046a727999c76c7e36fcd7edcc74c",
+    "scripts/compare_live.py": "1f8dfd2c6d25949ef00fc886647e47336111ee875646194608737e92f7d519c1",
+    "scripts/download_data.py": "02765b0fb7c77f97a223614fab2736898472566d73b872c18b26459ae89cf774",
+    "scripts/evaluate.py": "02346ba8078a6c9b70a2b378dc2b6c3ca59db016ec63bad39d75ec8a4c9eefd2",
+    "scripts/evaluate_eps.py": "1bcd1a3c83d53e5032b0771a49eca64ab58209853759d2df66c6792bc2ced7c2",
+    "scripts/evaluate_eps_golden.py": "748125f927284f1170c902f441d258dcaa70ef30eadb0c2718c342fad38c52d8",
+    "scripts/evaluate_eps_staged.py": "3f57c0e4d5852fbd976c26697455caf9b93a9f8766c6f9535dd61dc4894a0b1d",
+    "scripts/evaluate_retrieval.py": "7f030aa4a9b6606aa78886f4f2ee4fa9eec956766b8d7833601994a45c58f93e",
+    "scripts/export_explorer.py": "7887bd905ad8566a2a3b7a6ca2a84480b3afd827b7f449dd55018b919f93d9df",
+    "scripts/prepare_eps.py": "d3c873b1018a57b41b9b32fc329299164ff3938d836ed56abbe614b2084ced85",
+    "scripts/repeat_probe.py": "f2129661403d81664c5f5cb0902d69d0f512f430e04cf6bbc9f6ff0a36edef0b",
+    "scripts/run_live_smoke.py": "5dc08310e8ca7c0012c16224d37dec90cdc0bb479d07d7dca1a94fdb8572ee67",
+    "scripts/train_models.py": "4b513bc898086fcc08725185ee5d83befd66fee0a0b5c590ae6fb28e05c1a9f6",
+    "tests/conftest.py": "5065c529d3df445ff004efa359904cec4356698df30e8a6942342d9ca47586bb",
+    "tests/golden_controls.test.cjs": "9eb98992e21e36900e63e18228b92b7934832b262511882310e0f40bffaca082",
+    "tests/replay_controls.test.cjs": "6fbc35a761a38b9909b564847c3b5a0b284e264b97fd5b217d8750af6dddb4d5",
+    "tests/report_dashboard.test.cjs": "9f89b521114ed2fb86fb3e06fdce79e026d444b5036ae8034049bd7fe3477e5c",
+    "tests/test_eps_golden.py": "0c9b8afc124c13abfc49ab58edfd4ad28f5df43e9918539a9c04a95977ec93c0",
+    "tests/test_eps_golden_dashboard.py": "ea0116cb8fa51878da84e2fd66d47febc5d6455c5e61a11afc0ec79f5957ab95",
+    "tests/test_eps_golden_evaluation.py": "7f7707a23306ca34b0a5bff452befc5152d6a8f8a02c916e05ac7f921d90e814",
+    "tests/test_eps_golden_v2.py": "b25cc92c3a2c1d1ac9381f122bd24401b684a179fb0b91ce1dbd80a0b8836950",
+    "tests/test_eps_provider_configuration.py": "30f302342bd34fdb28c6c9d22accaffc2b9d1126a49ea15fc07568ab646794fe",
+    "tests/test_eps_workflow.py": "a141cc6c7a45ed002f7cc76bdc7e5ef0ced6bccb6e5e5ef06f149f5250246e93",
+    "tests/test_golden_reports.py": "571c84e5c39c96265427218560eefcf6b02d4de50985477765613617c97f91be",
+    "tests/test_observability.py": "4fd7f148dafd37a18bacaf7be242e34203674a7e525967937088c14b73b0c2b1",
+    "tests/test_retrieval_embeddings.py": "36d8b6e45a9bf9528e60efd62244c1594ea5839b593a3bf2a84bc382eb7ba975",
+    "tests/test_workflow.py": "280d3ab531aceb6890c69bdc14acd8f72bd27ccd82f691894453e608310b18f7",
+    "web/app.js": "e622e7fc7828e303a92a5b7efca42047ef7fd4a9da9d481a00462cb9dfcf6031",
+    "web/golden.js": "521481d311afdfe0d43182abf63c57b2780afcf2a83fa76364522ac8b447faa8",
+    "web/index.html": "c8e1acc07a564dfeea814ac254a1821947c1e5931301ba743c0f124097caae19",
+    "web/report-dashboard.css": "6f7093a61675daa02bd74b60e52259ada3fa36edf970d4dcc516e926519716ed",
+    "web/report-dashboard.js": "48af1a03b20a6289385b01597ee6c985814cdc633e53f229261c7cf489a0ea92",
+    "web/report.css": "7728d2ecd769d4bace2883b219e23d564bd13f0e103bd06ba6cfaa0141ca171b",
+    "web/style.css": "cb233faf89887a5ca9e81ae5006ccf0a5cd2989a74365967049adf9f3a0fb050"
+  },
+  "syntax": {
+    "javascript_files": 3,
+    "passed": true,
+    "python_files": 102
+  },
+  "verified_utc": "2026-12-01T12:12:49.556943+00:00"
+}

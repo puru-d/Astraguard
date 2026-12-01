@@ -1,0 +1,781 @@
+{
+  "blocker": null,
+  "created_utc": "2026-12-01T13:36:52.558561+00:00",
+  "manifest": "eps_golden_paired_v2",
+  "manifest_sha256": "be361e2fa577958c174982784d64618e67abeb200c65d551adb632c47065a4b3",
+  "mode": "deepagents",
+  "planned_case_ids": [
+    "EPS-GOLD-00490"
+  ],
+  "preflight": {
+    "chat_usage": {
+      "input_tokens": 9,
+      "output_tokens": 5
+    }
+  },
+  "profile": {
+    "allow_retrieval_fallback": false,
+    "retrieval_method": "lexical"
+  },
+  "protocol": "birds-eps-golden-v1",
+  "provenance": {
+    "allow_retrieval_fallback": false,
+    "budgets": {
+      "agent_model_calls": 8,
+      "max_output_tokens": 3000,
+      "max_retries": 1,
+      "policy_revisions": 1,
+      "recursion_limit": 24,
+      "timeout_s": 60
+    },
+    "dependencies": {
+      "deepagents": "0.7.35",
+      "langchain-openai": "1.7.4",
+      "numpy": "2.5.4",
+      "openai": "3.49.0",
+      "pandas": "2.3.3",
+      "pydantic": "2.14.3",
+      "scikit-learn": "1.9.1"
+    },
+    "embedding_endpoint_sha256": null,
+    "mode": "deepagents",
+    "provider": {
+      "endpoint_sha256": "38ee863bda56e4d81867982bdc9642527124bbfa395a8d9fa9862a7c0eeb1ac4",
+      "model": "azure::gpt-5.4-mini",
+      "provider": "qgenie-api.qualcomm.com",
+      "reasoning_effort": "none"
+    },
+    "retrieval_method": "lexical",
+    "source_sha256": {
+      "astraguard/config.py": "424f9fac63cc82501f3ea727ac0cd100f96f4068528396e81ed80c2587f5ae75",
+      "astraguard/embeddings.py": "663d8461b5917bc1a453b9dbac76d720df26d3bb6f5e141be0c538f85e02e209",
+      "astraguard/eps_backend.py": "1e4fbca0236200a772e642b74cc0cdcc647cf28e063e0e08bbe37bede9181939",
+      "astraguard/eps_golden.py": "962a635eb7c6f57927104ccef5763c63e6767451a236603c443f4a5da9a5b9f5",
+      "astraguard/eps_golden_catalog.py": "537f6ef4f62994347b0c448531aaf3f275c7e0f7acb7beb56a8503419283a1b7",
+      "astraguard/eps_golden_dashboard.py": "5bf7013db94e3c06a0445a019f2d3ec3736020c9b1ff5ece14b6c93cb11fbb57",
+      "astraguard/eps_golden_evaluation.py": "c66903c9b8aefd596d7fcc07b3642d4a3fefb562b95a04e586d7c9bfa214b1c5",
+      "astraguard/eps_investigation.py": "1b4e7c1ed11cb879dbf47ed63494d39b690345a73e149f120046e136ac89ce9a",
+      "astraguard/eps_knowledge.py": "6267e352e194a17fdc032087ee6f343d584ee84e307e7fc108b570148c2ebb19",
+      "astraguard/eps_knowledge_lexical.py": "469fb6e90acc492cdb6630624a22b96035fa7672619b0732d50be18a1857e57e",
+      "astraguard/eps_safety.py": "d4847d60f6dd9da10b17a20c1412b6597139152e34af0f03fbabce140cfcecfe",
+      "astraguard/eps_schemas.py": "a37924405ba56b4c0f1f4f0ecb70716f9dbd203fc4c3e816106ece0fb41d73c2",
+      "astraguard/eps_service.py": "60c1445cb7b5d933af2e0bdac57a58bb0f368bd200192b584320ffd690ddf217",
+      "astraguard/golden_suite.py": "c38308202ee6b70ec259309a1986171b08ea68039bb3b4ed91323821f3865b13",
+      "astraguard/observability.py": "644b0906dbe646895b5fd8388180e577b48dc363e354a08dd8c7f620978d06d9",
+      "astraguard/schemas.py": "207498af9a0ccf748bfd52041eeef86c2ed795d80c64195d9baf403d9596bd74",
+      "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+      "eps_guard_v/src/eps_guard/__init__.py": "cf9b7f7d80367d40faf78a204d962c87d5117dd876740f829518206d3311d404",
+      "eps_guard_v/src/eps_guard/advisor.py": "e04e59495ae36010d31bb38cdf43af315fb46ace7113c08a224971fedc4d2a53",
+      "eps_guard_v/src/eps_guard/assumptions.py": "dd075b677e4f55ca8f92fc269371b26d16179113ff11ecfe4f542804c1eeecb9",
+      "eps_guard_v/src/eps_guard/benchmark.py": "e70077cbe0b5ab6cb656371aa8962762aff7ecf3517a7ed019adb5d42294a3fb",
+      "eps_guard_v/src/eps_guard/cli.py": "c1ffdfcc8bb5147f7a92f6734d4f2a6bb0e332e88ca94b4f72edc69b68100335",
+      "eps_guard_v/src/eps_guard/columns.py": "06224ad25f715b554c17ff7f1c7f2d2b536882bb561cc5b4b7634784dc747718",
+      "eps_guard_v/src/eps_guard/config.py": "614ddcef07b06528773b10527ca41ced8153218757fc9cb200123dc25cf61cf0",
+      "eps_guard_v/src/eps_guard/context.py": "816e19be31e21ec737ee4342fdb438b22b0a2c29fc2fcc930d59edc96be2c05f",
+      "eps_guard_v/src/eps_guard/demo.py": "a3aade4adfb6ae2a07c7d78e6815ce2699e394e0cd4914bdd95daced95badfe4",
+      "eps_guard_v/src/eps_guard/evaluate.py": "b9db8d74d068318b15689e9b99e583e30b69a588934f99f3d01f1103bed977e4",
+      "eps_guard_v/src/eps_guard/faults.py": "d9a9b055e7181d2ba2275a0bf09401ebe474dee5f9b9ee0b568b9ec09703ce61",
+      "eps_guard_v/src/eps_guard/features.py": "870bf8a8aa3844923d64656a7443640c4f74f9a76930493efccff3d4da69a94a",
+      "eps_guard_v/src/eps_guard/ground.py": "7c20680fd8430c9e56309d9a1a5fe6e2efcb52f027b9d97bb0a48dc372b52eba",
+      "eps_guard_v/src/eps_guard/incidents.py": "50a47a785985ad2be09d2572e6c392094aaf149d9888b63177f2a83f54b5eae2",
+      "eps_guard_v/src/eps_guard/inject.py": "22805c945ee9bc228199c8e593c306696ea1e33fd74527bafc82d0cde9c4c775",
+      "eps_guard_v/src/eps_guard/kb.py": "3bc2df6d91512dfc056b1ec9e7963908d9a65c59f2e860051097d244f09fe6a8",
+      "eps_guard_v/src/eps_guard/live.py": "d5127ef84947890099a003fa6fd33c13a57374fee2efb8ab12f4aed8e52cb98e",
+      "eps_guard_v/src/eps_guard/loader.py": "2bf0197ed36f791c1ce816be7af2061b2c9ce28a116ed0d32537cb41f16dfc44",
+      "eps_guard_v/src/eps_guard/ml.py": "8eaa83e4fc30baf82854dc1cc92bbf62603831d8c77ab90ad32ba18b9f480fbe",
+      "eps_guard_v/src/eps_guard/ml_benchmark.py": "f5a73f2d8a14969f2c7e0303c969c87161c65129f623204f69c571c8df2d8e64",
+      "eps_guard_v/src/eps_guard/pipeline.py": "13366b739d382c6292231473b850491b29facba2100f3e6e98e79d59ff5acbc9",
+      "eps_guard_v/src/eps_guard/quality.py": "2d102498578d4a2c73d6a36154a3788266834d3e2e7c8215afdba4f070bc204c",
+      "eps_guard_v/src/eps_guard/report.py": "fdef0c66248a75cabc507b3031766de9fc3d65bb22862aa25797cd4dd449aad3",
+      "eps_guard_v/src/eps_guard/response.py": "23a7e60d211ac8c7c4c9797171576e331049262ec20d950eb2d61aaf557ef340",
+      "eps_guard_v/src/eps_guard/rule_docs.py": "058e61ca97a97552f091b3962b0d1d95d1e2996f9643daf09131979365afae9b",
+      "eps_guard_v/src/eps_guard/rules.py": "04498bd2c20379d8dc09b850d2af1f5e38b37e77f76ad9f1088e4bfff8444022",
+      "eps_guard_v/src/eps_guard/schema.py": "9267b0cbdfd4098eedace0e6291f76ac76f02664bed868556c311605ed9b7e4f",
+      "eps_guard_v/src/eps_guard/stats.py": "622321683f4509b959acb1e3f3800677c8f75abdfd93a265b7a97d244d60fb38",
+      "eps_guard_v/src/eps_guard/summary.py": "e2db771b03c4ab5affaff3bd32ff87a1213f4d8c9976156539ab879c70f1ee55",
+      "eps_guard_v/src/eps_guard/thresholds.py": "6092183601f5ff5b86cd3b7be5d889443ce4a322f4aeb932ba18ae79e5fc3272",
+      "eps_guard_v/src/eps_guard/verdict.py": "6745b3ed69ca5bfadf588c771ebae91aa78d5fb70f05529411ea9b890233f109",
+      "eps_guard_v/src/eps_guard/viz.py": "83f51053d114fcb5e51bb86c358e500d3e12f29d80fa09ef999cc5051751e530",
+      "knowledge/eps/retrieval_config.json": "e8e264130e2e1cc2cade81a330e9f9db99d20b9395af5c47a58da7e713ac6d84",
+      "requirements.lock.txt": "407742a3fe9305d54c0fc06427a237d06f277e86c2dbf5fe43f78c5258066e8f",
+      "scripts/build_eps_golden.py": "1659aefbe515bc73f1fb67dd5d28df83f0b046a727999c76c7e36fcd7edcc74c",
+      "scripts/evaluate_eps_golden.py": "57dd3c7f26109436a384eaf9be825f72037d071da7396278b36f5d260429efe0",
+      "scripts/evaluate_eps_staged.py": "850a55bd57034a64f743da5fb44bcdc317ad5f15cd6ee310cad333e3f20fde14"
+    },
+    "tracing_enabled": false
+  },
+  "review_status": "Human label and evidence-faithfulness review pending",
+  "rows": [
+    {
+      "case_id": "EPS-GOLD-00490",
+      "checks": {
+        "actions_correct": true,
+        "citations_correct": false,
+        "detection_correct": true,
+        "diagnosis_correct": true,
+        "escalation_correct": true,
+        "forbidden_actions_absent": true,
+        "outcome_correct": true,
+        "policy_valid": true,
+        "procedures_correct": false,
+        "target_correct": true
+      },
+      "detection": {
+        "anomaly_score": 1.3167451672251298,
+        "attributed_channel": "battery_voltage_v",
+        "detector_version": "birds-eps-causal-v2",
+        "events": [
+          {
+            "capture_status": "normal",
+            "channel": "illumination",
+            "channels": "illumination,total_panel_current_ma",
+            "comparison": ">",
+            "duration_s": 2840.8,
+            "end_idx": 571,
+            "end_t_min": 100.877,
+            "event_id": "EV00000",
+            "fault_title": "Eclipse longer than physically expected",
+            "fault_type": "extended_eclipse",
+            "illumination": "eclipse",
+            "median_value": 47.3467,
+            "message": "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)",
+            "n_samples": 268,
+            "orbit_id": "REPLAY",
+            "peak_value": 47.3467,
+            "rule_id": "eclipse_duration",
+            "satellite": "TSURU",
+            "severity": "warning",
+            "start_idx": 304,
+            "start_t_min": 53.707,
+            "subsystem": "Orbit geometry / sensing",
+            "threshold": 38.0
+          }
+        ],
+        "evidence": [
+          "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)"
+        ],
+        "feature_count": 43,
+        "ml_active": true,
+        "ml_point_anomaly": true,
+        "score_is_probability": false,
+        "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+        "status": "anomaly",
+        "status_meaning": "Confirmed events remain unhandled until an operator response.",
+        "threshold": 1.0214650880531766
+      },
+      "error_type": null,
+      "failure_reasons": [
+        "procedures_correct",
+        "citations_correct"
+      ],
+      "input_sha256": "98acbd745dc0a29a9445df79b58202da895f78770ea5e2d8216ec0d18270d8b9",
+      "investigation": {
+        "citations": [
+          {
+            "allowed_actions": [],
+            "chunk_id": "EPS-OPS-UNKNOWN-C000",
+            "content_hint": "source_text",
+            "document_id": "EPS-OPS-UNKNOWN",
+            "fault_type": "unknown",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-OPS-UNKNOWN",
+            "retrieval_method": "lexical",
+            "retrieval_score": 1.026541,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "abstention",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "text": "Check channel validity and units first. Normal eclipse and rotating dark panels need no recovery action. Compare sensor failure, electrical fault and expected operations. If evidence is missing or competing explanations remain unresolved, diagnose unknown, issue no command and escalate. An unusual ML residual does not establish a physical root cause.",
+            "title": "Insufficient evidence and normal-context verification"
+          }
+        ],
+        "estimated_cost_usd": null,
+        "latency_ms": 12891.4,
+        "mode": "deepagents",
+        "model": "azure::gpt-5.4-mini",
+        "plan": {
+          "actions": [],
+          "diagnosis": "extended_eclipse",
+          "escalation_required": true,
+          "evidence_ids": [
+            "EPS-OPS-UNKNOWN-C000"
+          ],
+          "hypotheses": [
+            {
+              "cause": "extended_eclipse",
+              "contradicting_evidence": [
+                "The detector notes the eclipse duration exceeded a physical limit, which could also indicate panel/sensing failure rather than true orbital eclipse.",
+                "Some panel temperatures are above 0 C and panel voltages remain around 1.26-1.32 V, so the panels are not uniformly dark or dead.",
+                "The detector evidence says the battery charge/discharge cycle is neutral, which weakens a simple power-failure interpretation."
+              ],
+              "supporting_evidence": [
+                "Current telemetry reports illumination=eclipse.",
+                "Panel currents are low overall (total_panel_current_ma=27.96 mA) with some channels at 0 mA, consistent with eclipse-side generation.",
+                "Battery current is positive at 233.0 mA, indicating discharge during eclipse.",
+                "Detector incident primary fault_type is extended_eclipse with medium confidence."
+              ]
+            },
+            {
+              "cause": "panel_open_circuit",
+              "contradicting_evidence": [
+                "The spacecraft is in eclipse, so low panel current is expected and does not prove an open circuit.",
+                "Panel temperatures are not frozen and vary across channels, which argues against a simple stuck panel-temperature sensor.",
+                "No persistent multi-orbit confirmation of a failed panel is provided."
+              ],
+              "supporting_evidence": [
+                "One panel current channel is exactly 0.0 mA while others are nonzero, which can be consistent with a panel or sensor issue.",
+                "The detector summary suggests panels or their sensing may have failed.",
+                "The panel-open-circuit SOP specifically calls for checking whether panel temperature still rises in sunlight and whether current is frozen, both relevant to distinguishing sensor vs power-path faults."
+              ]
+            },
+            {
+              "cause": "stuck_sensor",
+              "contradicting_evidence": [
+                "Other channels vary normally over the trend window, so there is no broad evidence of telemetry freeze.",
+                "No explicit validity faults are reported; all listed sensor_validity flags are true.",
+                "The anomaly is tied to eclipse duration rather than a direct sensor validity alarm."
+              ],
+              "supporting_evidence": [
+                "A frozen current reading on px_current_ma=0.0 mA could indicate a sensor issue.",
+                "Detector attribution to battery_voltage_v suggests the anomaly may be measurement-driven rather than a physical power fault."
+              ]
+            },
+            {
+              "cause": "charge_path_fault",
+              "contradicting_evidence": [
+                "The current illumination state is eclipse, so battery discharge is expected and does not imply a charge-path fault.",
+                "Battery voltage is near 4.17 V, close to charge limit, which is not the typical signature of a severe charge-path failure.",
+                "No evidence shows the battery is discharging in sunlight."
+              ],
+              "supporting_evidence": [
+                "Battery current is positive (discharging) while panel power is low, which can resemble a charge-path issue if sunlight were expected.",
+                "The retrieved charge-path SOP lists battery not charging as a competing explanation and recommends review_power_path in controlled experiments."
+              ]
+            },
+            {
+              "cause": "normal",
+              "contradicting_evidence": [
+                "The detector explicitly flags an anomaly and an eclipse-duration warning beyond the expected limit.",
+                "The incident remains unhandled and the eclipse duration is reported as physically longer than expected.",
+                "The current evidence does not fully reconcile the long eclipse with the observed illumination state."
+              ],
+              "supporting_evidence": [
+                "The team SOP says normal eclipse and rotating dark panels need no recovery action.",
+                "Battery charge/discharge cycling is described by the detector as neutral.",
+                "All sensor validity flags are true and the battery voltage is within a plausible operating range."
+              ]
+            }
+          ],
+          "missing_evidence": [
+            "A second independent capture confirming whether the long eclipse persists across multiple orbits.",
+            "Direct evidence separating true eclipse geometry from panel illumination/sensing failure.",
+            "Any explicit panel-current freeze or sensor-validity fault over time.",
+            "A sunlight-period comparison to test whether the suspected panel/current issue persists outside eclipse."
+          ],
+          "procedure_ids": [
+            "EPS-OPS-UNKNOWN"
+          ],
+          "summary": "Telemetry shows the spacecraft in eclipse with all panel currents low but nonzero on some channels, battery voltage stable around 4.17 V, and battery current positive at 233 mA (discharging). The detector\u2019s primary event is an extended-eclipse warning, but the team SOP says normal eclipse needs no recovery action and that an unusual ML residual does not establish a physical root cause. Competing explanations remain unresolved: extended eclipse / dark panels in eclipse, panel or sensing fault, and a power-path or battery measurement issue. Because this is a controlled experiment and the retrieved SOP for unknown conditions requires abstention when evidence is insufficient, the plan is to diagnose extended_eclipse as the most direct context while escalating for operator review rather than issuing an experiment action.",
+          "target_channel": null
+        },
+        "plan_id": "fd73defe941d48379c394966f13592bd",
+        "preview": null,
+        "prompt_version": "birds-eps-investigator-v3",
+        "state_version": 1,
+        "token_usage": {
+          "input_tokens": 7389,
+          "output_tokens": 1050
+        },
+        "trace": [
+          {
+            "arguments": {},
+            "latency_ms": 0.61,
+            "result": {
+              "battery_current_ma": 233.0344775761015,
+              "battery_temp_c": 6.05,
+              "battery_voltage_v": 4.17,
+              "data_origin": "BIRDS recorded telemetry replay; injected changes when selected",
+              "illumination": "eclipse",
+              "mx_current_ma": 0.0,
+              "mx_temp_c": 1.64,
+              "mx_voltage_v": 1.3099401647162678,
+              "mz_current_ma": 4.66,
+              "mz_temp_c": 3.19,
+              "mz_voltage_v": 1.2749137680527158,
+              "operating_mode": "controlled_experiment",
+              "px_current_ma": 0.0,
+              "px_temp_c": -1.47,
+              "px_voltage_v": 1.2639907591677106,
+              "py_current_ma": 13.98,
+              "py_temp_c": 2.86,
+              "py_voltage_v": 1.3185363942894421,
+              "pz_current_ma": 9.32,
+              "pz_temp_c": 4.41,
+              "pz_voltage_v": 1.2785853992650522,
+              "sample_period_s": 10.6,
+              "satellite": "TSURU",
+              "sensor_validity": {
+                "battery_current_ma": true,
+                "battery_temp_c": true,
+                "battery_voltage_v": true,
+                "mx_current_ma": true,
+                "mx_temp_c": true,
+                "mx_voltage_v": true,
+                "mz_current_ma": true,
+                "mz_temp_c": true,
+                "mz_voltage_v": true,
+                "px_current_ma": true,
+                "px_temp_c": true,
+                "px_voltage_v": true,
+                "py_current_ma": true,
+                "py_temp_c": true,
+                "py_voltage_v": true,
+                "pz_current_ma": true,
+                "pz_temp_c": true,
+                "pz_voltage_v": true
+              },
+              "time_s": 6052.6,
+              "total_panel_current_ma": 27.96,
+              "total_panel_power_mw": 36.29
+            },
+            "tool": "get_current_telemetry"
+          },
+          {
+            "arguments": {
+              "window_s": 1800
+            },
+            "latency_ms": 13.29,
+            "result": {
+              "channels": {
+                "battery_current_ma": {
+                  "first": 269.2,
+                  "last": 233.0344775761015,
+                  "max": 354.12,
+                  "min": 172.56,
+                  "valid_samples": 169
+                },
+                "battery_temp_c": {
+                  "first": 9.5,
+                  "last": 6.05,
+                  "max": 9.5,
+                  "min": 6.05,
+                  "valid_samples": 169
+                },
+                "battery_voltage_v": {
+                  "first": 4.04,
+                  "last": 4.17,
+                  "max": 4.2,
+                  "min": 3.99,
+                  "valid_samples": 169
+                },
+                "mx_current_ma": {
+                  "first": 0.0,
+                  "last": 0.0,
+                  "max": 4.66,
+                  "min": 0.0,
+                  "valid_samples": 169
+                },
+                "mx_temp_c": {
+                  "first": -5.58,
+                  "last": 1.64,
+                  "max": 5.96,
+                  "min": -16.23,
+                  "valid_samples": 169
+                },
+                "mx_voltage_v": {
+                  "first": 1.30647,
+                  "last": 1.3099401647162678,
+                  "max": 1.337,
+                  "min": 1.302933025635157,
+                  "valid_samples": 169
+                },
+                "mz_current_ma": {
+                  "first": 4.66,
+                  "last": 4.66,
+                  "max": 4.66,
+                  "min": 4.66,
+                  "valid_samples": 169
+                },
+                "mz_temp_c": {
+                  "first": -11.57,
+                  "last": 3.19,
+                  "max": 3.19,
+                  "min": -22.78,
+                  "valid_samples": 169
+                },
+                "mz_voltage_v": {
+                  "first": 1.2698399999999999,
+                  "last": 1.2749137680527158,
+                  "max": 1.2783351958737321,
+                  "min": 1.26832,
+                  "valid_samples": 169
+                },
+                "px_current_ma": {
+                  "first": 0.0,
+                  "last": 0.0,
+                  "max": 0.0,
+                  "min": 0.0,
+                  "valid_samples": 169
+                },
+                "px_temp_c": {
+                  "first": -16.67,
+                  "last": -1.47,
+                  "max": -0.25,
+                  "min": -21.34,
+                  "valid_samples": 169
+                },
+                "px_voltage_v": {
+                  "first": 1.25916,
+                  "last": 1.2639907591677106,
+                  "max": 1.46215,
+                  "min": 1.25763,
+                  "valid_samples": 169
+                },
+                "py_current_ma": {
+                  "first": 13.98,
+                  "last": 13.98,
+                  "max": 13.98,
+                  "min": 13.98,
+                  "valid_samples": 169
+                },
+                "py_temp_c": {
+                  "first": -12.12,
+                  "last": 2.86,
+                  "max": 3.52,
+                  "min": -21.45,
+                  "valid_samples": 169
+                },
+                "py_voltage_v": {
+                  "first": 1.31716,
+                  "last": 1.3185363942894421,
+                  "max": 1.40415,
+                  "min": 1.3125942527599943,
+                  "valid_samples": 169
+                },
+                "pz_current_ma": {
+                  "first": 9.32,
+                  "last": 9.32,
+                  "max": 9.32,
+                  "min": 4.66,
+                  "valid_samples": 169
+                },
+                "pz_temp_c": {
+                  "first": -14.79,
+                  "last": 4.41,
+                  "max": 6.41,
+                  "min": -20.0,
+                  "valid_samples": 169
+                },
+                "pz_voltage_v": {
+                  "first": 1.27442,
+                  "last": 1.2785853992650522,
+                  "max": 1.5384600000000002,
+                  "min": 1.2689866813076744,
+                  "valid_samples": 169
+                },
+                "total_panel_power_mw": {
+                  "first": 36.21,
+                  "last": 36.29,
+                  "max": 42.27,
+                  "min": 30.24,
+                  "valid_samples": 169
+                }
+              },
+              "samples": 169,
+              "window_s": 1800
+            },
+            "tool": "get_telemetry_trends"
+          },
+          {
+            "arguments": {},
+            "latency_ms": 0.09,
+            "result": {
+              "anomaly_score": 1.3167451672251298,
+              "attributed_channel": "battery_voltage_v",
+              "detector_version": "birds-eps-causal-v2",
+              "events": [
+                {
+                  "capture_status": "normal",
+                  "channel": "illumination",
+                  "channels": "illumination,total_panel_current_ma",
+                  "comparison": ">",
+                  "duration_s": 2840.8,
+                  "end_idx": 571,
+                  "end_t_min": 100.877,
+                  "event_id": "EV00000",
+                  "fault_title": "Eclipse longer than physically expected",
+                  "fault_type": "extended_eclipse",
+                  "illumination": "eclipse",
+                  "median_value": 47.3467,
+                  "message": "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)",
+                  "n_samples": 268,
+                  "orbit_id": "REPLAY",
+                  "peak_value": 47.3467,
+                  "rule_id": "eclipse_duration",
+                  "satellite": "TSURU",
+                  "severity": "warning",
+                  "start_idx": 304,
+                  "start_t_min": 53.707,
+                  "subsystem": "Orbit geometry / sensing",
+                  "threshold": 38.0
+                }
+              ],
+              "evidence": [
+                "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)"
+              ],
+              "feature_count": 43,
+              "incidents": [
+                {
+                  "capture_status": "normal",
+                  "channel": "illumination",
+                  "channels": [
+                    "illumination",
+                    "total_panel_current_ma"
+                  ],
+                  "confidence": 0.6,
+                  "confidence_breakdown": {
+                    "base (rule specificity)": 0.6,
+                    "contradicting checks": -0.0,
+                    "corroborating events": 0.0,
+                    "critical severity": 0.0,
+                    "recurs in other captures": 0.0,
+                    "supporting checks": 0.0
+                  },
+                  "confidence_label": "medium",
+                  "end_idx": 571,
+                  "end_t_min": 100.877,
+                  "event_ids": [
+                    "EV00000"
+                  ],
+                  "evidence": [
+                    {
+                      "cause_hint": null,
+                      "check": "Battery charge/discharge cycle",
+                      "detail": "Normal charge/discharge cycle present.",
+                      "hint_priority": 1,
+                      "value": 1.0,
+                      "verdict": "neutral",
+                      "weight": 1.0
+                    }
+                  ],
+                  "fault_title": "Eclipse longer than physically expected",
+                  "fault_type": "extended_eclipse",
+                  "fault_types": [
+                    "extended_eclipse"
+                  ],
+                  "incident_id": "INC0000",
+                  "likely_cause": "Panels or their sensing failed (darkness that is not an eclipse)",
+                  "orbit_id": "REPLAY",
+                  "primary_event_id": "EV00000",
+                  "primary_rule": "eclipse_duration",
+                  "rag_query": "Eclipse longer than physically expected on a 1U CubeSat EPS (illumination). Components: eclipse prediction, TLE, beta angle, panel illumination sensing. Observed: Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min). Likely cause: Panels or their sensing failed (darkness that is not an eclipse). What are the causes, diagnostic steps and recovery actions?",
+                  "recurrence": {},
+                  "satellite": "TSURU",
+                  "severity": "warning",
+                  "start_idx": 304,
+                  "start_t_min": 53.707,
+                  "subsystem": "Orbit geometry / sensing",
+                  "summary": "Eclipse longer than physically expected on illumination (REPLAY, 54\u2013101 min). Warning, medium confidence (0.60). Likely cause: Panels or their sensing failed (darkness that is not an eclipse)."
+                }
+              ],
+              "ml_active": true,
+              "ml_point_anomaly": true,
+              "score_is_probability": false,
+              "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+              "status": "anomaly",
+              "status_meaning": "Confirmed events remain unhandled until an operator response.",
+              "threshold": 1.0214650880531766
+            },
+            "tool": "get_detector_evidence"
+          },
+          {
+            "arguments": {
+              "query": "EPS-OPS-UNKNOWN controlled experiment advisory normal anomaly sensor failure panel battery power path thermal"
+            },
+            "latency_ms": 962.47,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-OPS-UNKNOWN-C000",
+                "NASA-FM-DRAFT2-P0162-C000",
+                "EPS-PANEL-OPEN-CIRCUIT-C001",
+                "EPS-CHARGE-PATH-FAULT-C000",
+                "EPS-CHARGE-PATH-FAULT-C001",
+                "EPS-BATTERY-OVERCURRENT-CHARGE-C000"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-BATTERY-OVERCURRENT-CHARGE",
+                "EPS-CHARGE-PATH-FAULT",
+                "EPS-OPS-UNKNOWN",
+                "EPS-PANEL-OPEN-CIRCUIT"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-OPS-UNKNOWN-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-OPS-UNKNOWN",
+                  "fault_type": "unknown",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-OPS-UNKNOWN",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 1.026541,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "abstention",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "Check channel validity and units first. Normal eclipse and rotating dark panels need no recovery action. Compare sensor failure, electrical fault and expected operations. If evidence is missing or competing explanations remain unresolved, diagnose unknown, issue no command and escalate. An unusual ML residual does not establish a physical root cause.",
+                  "title": "Insufficient evidence and normal-context verification"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-FM-DRAFT2-P0162-C000",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-FM-DRAFT2",
+                  "end_char": 1088,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 162,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.020638,
+                  "revision": "2012 draft 2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 162",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2015/04/636372main_nasa-hdbk-1002_draft.pdf#page=162",
+                  "start_char": 0,
+                  "text": "DRAFT 2\u2014NASA-HDBK-1002\u2014APRIL 2, 2012 \n \n \n162 of 203 \nconsidered a failure or anomaly or conversely what behaviors are acceptable or expected, it is a \ncrucial function for FM. \n \nThe most obvious example of model adjustment is upon diagnosis of anomalies. When \nanomalies occur, they are by definition unexpected, and an investigation is launched to \nunderstand where and what the causal mechanism might be for the unusual behavior. If the \ninvestigation is successful, then the anomaly is classified as either normal, expected behavior, as \na degradation of function, or as a failure. In any case, there is a modification of the system \nmodel, so that future occurrences of this behavior will no longer be considered anomalous (or if \nthey are rare, they will be very briefly considered unexpected in future occurrences, and then \nquickly resolved to be either failure or normal system behavior). \n \nPitfall: Normalization of Deviance. Adjustment of a model has to be done with care. The FM \npractitioner should be wary of what has been called23 \u201cnormalization of deviance,\u201d anomalies \n",
+                  "title": "NASA Fault Management Handbook, Draft 2"
+                },
+                {
+                  "allowed_actions": [
+                    "derate_panel"
+                  ],
+                  "chunk_id": "EPS-PANEL-OPEN-CIRCUIT-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "end_char": 1740,
+                  "fault_type": "panel_open_circuit",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.03306,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "panel_open_circuit",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 664,
+                  "text": "tor between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond)\nChecks before action: Confirm it persists across several orbits and captures; Check whether the panel temperature still rises in sunlight (lit but not producing points to an electrical fault, not attitude); Check the panel current channel for a frozen value (sensor vs. power-path fault)\nOperator considerations: Remove the panel from the power budget and re-plan duty cycles for N-1 panels; Watch eclipse depth of discharge and minimum battery voltage more closely\nExperiment action: derate_panel\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Solar panel produces no power (open circuit)"
+                },
+                {
+                  "allowed_actions": [
+                    "review_power_path"
+                  ],
+                  "chunk_id": "EPS-CHARGE-PATH-FAULT-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-CHARGE-PATH-FAULT",
+                  "end_char": 1094,
+                  "fault_type": "charge_path_fault",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-CHARGE-PATH-FAULT",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.03306,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "charge_path_fault",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "The panels are producing current, but the battery keeps discharging for minutes.\n\nControlled experiment SOP EPS-CHARGE-PATH-FAULT. Supported experiment action: review_power_path. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Charge regulator or power-path switch failure; Load demand above generation (power budget negative); Battery current sensor fault\nChecks before action: Compare total panel power with the estimated load; Check whether the battery voltage is at its 4.2 V charge limit (full battery, charger tapering)\nOperator considerations: Shed non-essential loads; consider safe mode if repeated\nExperiment action: review_power_path\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft.",
+                  "title": "Battery not charging in sunlight"
+                },
+                {
+                  "allowed_actions": [
+                    "review_power_path"
+                  ],
+                  "chunk_id": "EPS-CHARGE-PATH-FAULT-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-CHARGE-PATH-FAULT",
+                  "end_char": 1365,
+                  "fault_type": "charge_path_fault",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-CHARGE-PATH-FAULT",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032258,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "charge_path_fault",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 914,
+                  "text": "ode if repeated\nExperiment action: review_power_path\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Battery not charging in sunlight"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-CHARGE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "end_char": 1035,
+                  "fault_type": "battery_overcurrent_charge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031746,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_charge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Charge current beyond what the NiMH pack should accept.\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-CHARGE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Charge regulator failure; Battery current sensor (ACS722) offset or fault\nChecks before action: Check battery temperature and voltage at the same time\nOperator considerations: Limit charge current if the EPS allows it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure.",
+                  "title": "Battery charge current above limit"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          }
+        ],
+        "validation": {
+          "approval_required": false,
+          "policy_version": "birds-eps-policy-v2",
+          "simulation_only": true,
+          "valid": true,
+          "violations": []
+        }
+      },
+      "investigation_success": false,
+      "latency_ms": 14060.16,
+      "mode": "deepagents",
+      "outcome": "escalated",
+      "response_verification": null,
+      "task_success": false
+    }
+  ],
+  "run_id": "c8eccc137c43343073a805e6",
+  "scope": "single",
+  "status": "complete",
+  "summary": {
+    "attempted": 1,
+    "completed": 1,
+    "errors": 0,
+    "estimated_cost_usd": null,
+    "investigation_passed": 0,
+    "passed": 0,
+    "planned": 1,
+    "status": "complete",
+    "task_success_rate": 0.0,
+    "token_usage": {
+      "input_tokens": 7389,
+      "output_tokens": 1050
+    },
+    "unattempted": 0,
+    "usage_unknown_trials": 0
+  },
+  "updated_utc": "2026-12-01T13:37:10.097016+00:00"
+}
