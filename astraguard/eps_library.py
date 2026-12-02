@@ -50,12 +50,16 @@ def documents():
     return [*corpus(), *project_procedures().values()]
 
 
-def search_with_project_procedures(query, method=None):
-    existing = search(query, method=method)
+def search_with_project_procedures(query, method=None, *, allow_fallback=True):
+    existing = search(query, method=method, allow_fallback=allow_fallback)
     if not query.strip() or not project_procedures():
         return existing
+    metadata = {"retrieval_method": "lexical", "score_type": "reciprocal_rank_fusion"}
+    if existing and existing[0].get("retrieval_method") == "lexical_fallback":
+        metadata.update({key: existing[0][key] for key in
+                         ("retrieval_method", "requested_retrieval_method", "fallback_reason")})
     added = [
-        {**match, "retrieval_method": "lexical", "score_type": "reciprocal_rank_fusion"}
+        {**match, **metadata}
         for match in search_index(query, 3, project_index())
     ]
     # Alternate independently ranked results without comparing their scores.

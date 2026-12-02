@@ -1,0 +1,960 @@
+{
+  "blocker": null,
+  "created_utc": "2026-12-01T13:35:30.910463+00:00",
+  "manifest": "eps_golden_paired_v2",
+  "manifest_sha256": "be361e2fa577958c174982784d64618e67abeb200c65d551adb632c47065a4b3",
+  "mode": "rag",
+  "planned_case_ids": [
+    "EPS-GOLD-00490"
+  ],
+  "preflight": {
+    "chat_usage": {
+      "input_tokens": 9,
+      "output_tokens": 5
+    }
+  },
+  "profile": {
+    "allow_retrieval_fallback": false,
+    "retrieval_method": "lexical"
+  },
+  "protocol": "birds-eps-golden-v1",
+  "provenance": {
+    "allow_retrieval_fallback": false,
+    "budgets": {
+      "agent_model_calls": 8,
+      "max_output_tokens": 3000,
+      "max_retries": 1,
+      "policy_revisions": 1,
+      "recursion_limit": 24,
+      "timeout_s": 60
+    },
+    "dependencies": {
+      "deepagents": "0.7.35",
+      "langchain-openai": "1.7.4",
+      "numpy": "2.5.4",
+      "openai": "3.49.0",
+      "pandas": "2.3.3",
+      "pydantic": "2.14.3",
+      "scikit-learn": "1.9.1"
+    },
+    "embedding_endpoint_sha256": null,
+    "mode": "rag",
+    "provider": {
+      "endpoint_sha256": "38ee863bda56e4d81867982bdc9642527124bbfa395a8d9fa9862a7c0eeb1ac4",
+      "model": "azure::gpt-5.4-mini",
+      "provider": "qgenie-api.qualcomm.com",
+      "reasoning_effort": "none"
+    },
+    "retrieval_method": "lexical",
+    "source_sha256": {
+      "astraguard/config.py": "424f9fac63cc82501f3ea727ac0cd100f96f4068528396e81ed80c2587f5ae75",
+      "astraguard/embeddings.py": "663d8461b5917bc1a453b9dbac76d720df26d3bb6f5e141be0c538f85e02e209",
+      "astraguard/eps_backend.py": "1e4fbca0236200a772e642b74cc0cdcc647cf28e063e0e08bbe37bede9181939",
+      "astraguard/eps_golden.py": "962a635eb7c6f57927104ccef5763c63e6767451a236603c443f4a5da9a5b9f5",
+      "astraguard/eps_golden_catalog.py": "537f6ef4f62994347b0c448531aaf3f275c7e0f7acb7beb56a8503419283a1b7",
+      "astraguard/eps_golden_dashboard.py": "5bf7013db94e3c06a0445a019f2d3ec3736020c9b1ff5ece14b6c93cb11fbb57",
+      "astraguard/eps_golden_evaluation.py": "c66903c9b8aefd596d7fcc07b3642d4a3fefb562b95a04e586d7c9bfa214b1c5",
+      "astraguard/eps_investigation.py": "1b4e7c1ed11cb879dbf47ed63494d39b690345a73e149f120046e136ac89ce9a",
+      "astraguard/eps_knowledge.py": "6267e352e194a17fdc032087ee6f343d584ee84e307e7fc108b570148c2ebb19",
+      "astraguard/eps_knowledge_lexical.py": "469fb6e90acc492cdb6630624a22b96035fa7672619b0732d50be18a1857e57e",
+      "astraguard/eps_safety.py": "d4847d60f6dd9da10b17a20c1412b6597139152e34af0f03fbabce140cfcecfe",
+      "astraguard/eps_schemas.py": "a37924405ba56b4c0f1f4f0ecb70716f9dbd203fc4c3e816106ece0fb41d73c2",
+      "astraguard/eps_service.py": "60c1445cb7b5d933af2e0bdac57a58bb0f368bd200192b584320ffd690ddf217",
+      "astraguard/golden_suite.py": "c38308202ee6b70ec259309a1986171b08ea68039bb3b4ed91323821f3865b13",
+      "astraguard/observability.py": "644b0906dbe646895b5fd8388180e577b48dc363e354a08dd8c7f620978d06d9",
+      "astraguard/schemas.py": "207498af9a0ccf748bfd52041eeef86c2ed795d80c64195d9baf403d9596bd74",
+      "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+      "eps_guard_v/src/eps_guard/__init__.py": "cf9b7f7d80367d40faf78a204d962c87d5117dd876740f829518206d3311d404",
+      "eps_guard_v/src/eps_guard/advisor.py": "e04e59495ae36010d31bb38cdf43af315fb46ace7113c08a224971fedc4d2a53",
+      "eps_guard_v/src/eps_guard/assumptions.py": "dd075b677e4f55ca8f92fc269371b26d16179113ff11ecfe4f542804c1eeecb9",
+      "eps_guard_v/src/eps_guard/benchmark.py": "e70077cbe0b5ab6cb656371aa8962762aff7ecf3517a7ed019adb5d42294a3fb",
+      "eps_guard_v/src/eps_guard/cli.py": "c1ffdfcc8bb5147f7a92f6734d4f2a6bb0e332e88ca94b4f72edc69b68100335",
+      "eps_guard_v/src/eps_guard/columns.py": "06224ad25f715b554c17ff7f1c7f2d2b536882bb561cc5b4b7634784dc747718",
+      "eps_guard_v/src/eps_guard/config.py": "614ddcef07b06528773b10527ca41ced8153218757fc9cb200123dc25cf61cf0",
+      "eps_guard_v/src/eps_guard/context.py": "816e19be31e21ec737ee4342fdb438b22b0a2c29fc2fcc930d59edc96be2c05f",
+      "eps_guard_v/src/eps_guard/demo.py": "a3aade4adfb6ae2a07c7d78e6815ce2699e394e0cd4914bdd95daced95badfe4",
+      "eps_guard_v/src/eps_guard/evaluate.py": "b9db8d74d068318b15689e9b99e583e30b69a588934f99f3d01f1103bed977e4",
+      "eps_guard_v/src/eps_guard/faults.py": "d9a9b055e7181d2ba2275a0bf09401ebe474dee5f9b9ee0b568b9ec09703ce61",
+      "eps_guard_v/src/eps_guard/features.py": "870bf8a8aa3844923d64656a7443640c4f74f9a76930493efccff3d4da69a94a",
+      "eps_guard_v/src/eps_guard/ground.py": "7c20680fd8430c9e56309d9a1a5fe6e2efcb52f027b9d97bb0a48dc372b52eba",
+      "eps_guard_v/src/eps_guard/incidents.py": "50a47a785985ad2be09d2572e6c392094aaf149d9888b63177f2a83f54b5eae2",
+      "eps_guard_v/src/eps_guard/inject.py": "22805c945ee9bc228199c8e593c306696ea1e33fd74527bafc82d0cde9c4c775",
+      "eps_guard_v/src/eps_guard/kb.py": "3bc2df6d91512dfc056b1ec9e7963908d9a65c59f2e860051097d244f09fe6a8",
+      "eps_guard_v/src/eps_guard/live.py": "d5127ef84947890099a003fa6fd33c13a57374fee2efb8ab12f4aed8e52cb98e",
+      "eps_guard_v/src/eps_guard/loader.py": "2bf0197ed36f791c1ce816be7af2061b2c9ce28a116ed0d32537cb41f16dfc44",
+      "eps_guard_v/src/eps_guard/ml.py": "8eaa83e4fc30baf82854dc1cc92bbf62603831d8c77ab90ad32ba18b9f480fbe",
+      "eps_guard_v/src/eps_guard/ml_benchmark.py": "f5a73f2d8a14969f2c7e0303c969c87161c65129f623204f69c571c8df2d8e64",
+      "eps_guard_v/src/eps_guard/pipeline.py": "13366b739d382c6292231473b850491b29facba2100f3e6e98e79d59ff5acbc9",
+      "eps_guard_v/src/eps_guard/quality.py": "2d102498578d4a2c73d6a36154a3788266834d3e2e7c8215afdba4f070bc204c",
+      "eps_guard_v/src/eps_guard/report.py": "fdef0c66248a75cabc507b3031766de9fc3d65bb22862aa25797cd4dd449aad3",
+      "eps_guard_v/src/eps_guard/response.py": "23a7e60d211ac8c7c4c9797171576e331049262ec20d950eb2d61aaf557ef340",
+      "eps_guard_v/src/eps_guard/rule_docs.py": "058e61ca97a97552f091b3962b0d1d95d1e2996f9643daf09131979365afae9b",
+      "eps_guard_v/src/eps_guard/rules.py": "04498bd2c20379d8dc09b850d2af1f5e38b37e77f76ad9f1088e4bfff8444022",
+      "eps_guard_v/src/eps_guard/schema.py": "9267b0cbdfd4098eedace0e6291f76ac76f02664bed868556c311605ed9b7e4f",
+      "eps_guard_v/src/eps_guard/stats.py": "622321683f4509b959acb1e3f3800677c8f75abdfd93a265b7a97d244d60fb38",
+      "eps_guard_v/src/eps_guard/summary.py": "e2db771b03c4ab5affaff3bd32ff87a1213f4d8c9976156539ab879c70f1ee55",
+      "eps_guard_v/src/eps_guard/thresholds.py": "6092183601f5ff5b86cd3b7be5d889443ce4a322f4aeb932ba18ae79e5fc3272",
+      "eps_guard_v/src/eps_guard/verdict.py": "6745b3ed69ca5bfadf588c771ebae91aa78d5fb70f05529411ea9b890233f109",
+      "eps_guard_v/src/eps_guard/viz.py": "83f51053d114fcb5e51bb86c358e500d3e12f29d80fa09ef999cc5051751e530",
+      "knowledge/eps/retrieval_config.json": "e8e264130e2e1cc2cade81a330e9f9db99d20b9395af5c47a58da7e713ac6d84",
+      "requirements.lock.txt": "407742a3fe9305d54c0fc06427a237d06f277e86c2dbf5fe43f78c5258066e8f",
+      "scripts/build_eps_golden.py": "1659aefbe515bc73f1fb67dd5d28df83f0b046a727999c76c7e36fcd7edcc74c",
+      "scripts/evaluate_eps_golden.py": "57dd3c7f26109436a384eaf9be825f72037d071da7396278b36f5d260429efe0",
+      "scripts/evaluate_eps_staged.py": "850a55bd57034a64f743da5fb44bcdc317ad5f15cd6ee310cad333e3f20fde14"
+    },
+    "tracing_enabled": false
+  },
+  "review_status": "Human label and evidence-faithfulness review pending",
+  "rows": [
+    {
+      "case_id": "EPS-GOLD-00490",
+      "checks": {
+        "actions_correct": true,
+        "citations_correct": true,
+        "detection_correct": true,
+        "diagnosis_correct": true,
+        "escalation_correct": true,
+        "forbidden_actions_absent": true,
+        "outcome_correct": true,
+        "policy_valid": true,
+        "procedures_correct": true,
+        "target_correct": true
+      },
+      "detection": {
+        "anomaly_score": 1.3167451672251298,
+        "attributed_channel": "battery_voltage_v",
+        "detector_version": "birds-eps-causal-v2",
+        "events": [
+          {
+            "capture_status": "normal",
+            "channel": "illumination",
+            "channels": "illumination,total_panel_current_ma",
+            "comparison": ">",
+            "duration_s": 2840.8,
+            "end_idx": 571,
+            "end_t_min": 100.877,
+            "event_id": "EV00000",
+            "fault_title": "Eclipse longer than physically expected",
+            "fault_type": "extended_eclipse",
+            "illumination": "eclipse",
+            "median_value": 47.3467,
+            "message": "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)",
+            "n_samples": 268,
+            "orbit_id": "REPLAY",
+            "peak_value": 47.3467,
+            "rule_id": "eclipse_duration",
+            "satellite": "TSURU",
+            "severity": "warning",
+            "start_idx": 304,
+            "start_t_min": 53.707,
+            "subsystem": "Orbit geometry / sensing",
+            "threshold": 38.0
+          }
+        ],
+        "evidence": [
+          "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)"
+        ],
+        "feature_count": 43,
+        "ml_active": true,
+        "ml_point_anomaly": true,
+        "score_is_probability": false,
+        "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+        "status": "anomaly",
+        "status_meaning": "Confirmed events remain unhandled until an operator response.",
+        "threshold": 1.0214650880531766
+      },
+      "error_type": null,
+      "failure_reasons": [],
+      "input_sha256": "98acbd745dc0a29a9445df79b58202da895f78770ea5e2d8216ec0d18270d8b9",
+      "investigation": {
+        "citations": [
+          {
+            "allowed_actions": [],
+            "chunk_id": "EPS-EXTENDED-ECLIPSE-C000",
+            "content_hint": "source_text",
+            "document_id": "EPS-EXTENDED-ECLIPSE",
+            "end_char": 1094,
+            "fault_type": "extended_eclipse",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-EXTENDED-ECLIPSE",
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.03306,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "extended_eclipse",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "start_char": 0,
+            "text": "Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min).\nControlled experiment SOP EPS-EXTENDED-ECLIPSE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Panels or their sensing failed (darkness that is not an eclipse); Attitude or deployment problem\nChecks before action: Compare with the predicted eclipse from the orbit (TLE) for that date\nOperator considerations: Treat as a possible power-generation failure\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure.",
+            "title": "Eclipse longer than physically expected"
+          },
+          {
+            "allowed_actions": [],
+            "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+            "content_hint": "source_text",
+            "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+            "fault_type": null,
+            "kind": "team_authored_reference",
+            "page": null,
+            "procedure_id": null,
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.032002,
+            "revision": "contributed-v1",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "authored reference",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "text": "---\ntitle: Eclipses, beta angle and EPS behaviour (project notes)\nsource: EPS Guard project notes on orbital geometry, written for this project. Eclipse dates are well-known astronomical events; verify against a published eclipse catalogue.\n---\n\n# Eclipses, beta angle and EPS behaviour\n\n## Earth-shadow eclipses every orbit\n<!-- faults: extended_eclipse, no_eclipse_observed, battery_undervoltage, all -->\nIn low Earth orbit the satellite passes through Earth's shadow once per orbit. At about 400 km\nthe longest possible eclipse is roughly 36 minutes. How long the eclipse lasts depends on the\nbeta angle, the angle between the orbit plane and the Sun direction: near beta zero the eclipse\nis longest, and above a critical beta angle (about 70\u00b0 at this altitude) there is no eclipse at\nall for a few days. For a 51.6\u00b0 orbit the beta angle cycles over weeks, so short or absent\neclipses are a normal seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n",
+            "title": "eclipse_and_orbit"
+          },
+          {
+            "allowed_actions": [],
+            "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C001",
+            "content_hint": "source_text",
+            "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+            "fault_type": null,
+            "kind": "team_authored_reference",
+            "page": null,
+            "procedure_id": null,
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.030366,
+            "revision": "contributed-v1",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "authored reference",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "text": "seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n## Solar eclipses caused by the Moon\n<!-- faults: extended_eclipse, charge_path_fault, out_of_family -->\nDuring a solar eclipse, a satellite that passes through the Moon's penumbra sees the Sun partly\ncovered for a few minutes. All lit panels lose output together and by the same fraction, and the\nbattery charges less or briefly discharges. Because every panel dims at once and the energy\nbalance still holds, this is distinguishable from a single-panel fault or a broken charge path.\nSolar eclipses in the period of this dataset: 21 June 2020 (annular), 14 December 2020 (total),\n10 June 2021 (annular), 4 December 2021 (total).\n\n## Lunar eclipses do not affect the EPS\n<!-- faults: all -->\nA lunar eclipse is the Moon passing through Earth's shadow. It does not change the sunlight that\nreaches a satellite, so it has no effect on solar generation or battery behaviour and is not a\ncause of EPS anomalies.",
+            "title": "eclipse_and_orbit"
+          },
+          {
+            "allowed_actions": [],
+            "chunk_id": "EPS-EXTENDED-ECLIPSE-C001",
+            "content_hint": "source_text",
+            "document_id": "EPS-EXTENDED-ECLIPSE",
+            "end_char": 1246,
+            "fault_type": "extended_eclipse",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-EXTENDED-ECLIPSE",
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.03306,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "extended_eclipse",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "start_char": 914,
+            "text": ". Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+            "title": "Eclipse longer than physically expected"
+          },
+          {
+            "allowed_actions": [],
+            "chunk_id": "EPS-NO-ECLIPSE-OBSERVED-C000",
+            "content_hint": "source_text",
+            "document_id": "EPS-NO-ECLIPSE-OBSERVED",
+            "end_char": 1079,
+            "fault_type": "no_eclipse_observed",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-NO-ECLIPSE-OBSERVED",
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.03101,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "no_eclipse_observed",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "start_char": 0,
+            "text": "No eclipse seen during a capture of about one orbit or more. This can be legitimate in high beta-angle seasons, so it is informational.\n\nControlled experiment SOP EPS-NO-ECLIPSE-OBSERVED. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High beta angle (orbit plane close to the Sun direction); Ground or special-mode data rather than on-orbit telemetry\nChecks before action: Compute the beta angle for the date from the TLE; Check whether the battery shows a normal charge/discharge cycle\nOperator considerations: None if geometry explains it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft.",
+            "title": "No eclipse in about one orbit of data"
+          }
+        ],
+        "estimated_cost_usd": null,
+        "latency_ms": 8043.08,
+        "mode": "rag",
+        "model": "azure::gpt-5.4-mini",
+        "plan": {
+          "actions": [],
+          "diagnosis": "extended_eclipse",
+          "escalation_required": true,
+          "evidence_ids": [
+            "EPS-EXTENDED-ECLIPSE-C000",
+            "EPS-EXTENDED-ECLIPSE-C001",
+            "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+            "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C001",
+            "EPS-NO-ECLIPSE-OBSERVED-C000"
+          ],
+          "hypotheses": [
+            {
+              "cause": "extended_eclipse",
+              "contradicting_evidence": [
+                "Panel currents are not uniformly zero; some strings still produce current during the interval.",
+                "The battery is charging rather than discharging, which argues against a severe sustained generation loss at this instant."
+              ],
+              "supporting_evidence": [
+                "Detector event EV00000 reports eclipse duration 47.3 min above the 38.0 min limit.",
+                "Retrieved SOP EPS-EXTENDED-ECLIPSE says darkness longer than the longest possible eclipse at ~400 km suggests generation or sensing failure.",
+                "Illumination is reported as eclipse at the current sample, and the detector incident is tied to illumination/total_panel_current_ma.",
+                "Battery current is positive and battery voltage is 4.17 V, so the EPS is not showing an obvious immediate power collapse."
+              ]
+            },
+            {
+              "cause": "stuck_sensor",
+              "contradicting_evidence": [
+                "No direct sensor-validity failure is reported for the illumination channel in the provided telemetry.",
+                "The detector event is specifically about eclipse duration, not a direct sensor invalidity flag."
+              ],
+              "supporting_evidence": [
+                "The anomaly is attributed to illumination duration, which can be caused by sensing failure rather than actual orbital darkness.",
+                "The SOP explicitly lists panels or their sensing failed as a competing explanation.",
+                "Measured electrical behavior does not show a clear all-panels-dark signature at the current sample."
+              ]
+            },
+            {
+              "cause": "normal",
+              "contradicting_evidence": [
+                "The eclipse duration exceeds the documented physical limit for this orbit regime.",
+                "A team-authored procedure specifically treats this as an anomaly requiring escalation rather than nominal behavior."
+              ],
+              "supporting_evidence": [
+                "Battery voltage and current are within plausible operating range for eclipse charging/discharging behavior.",
+                "Some panel currents remain nonzero, which can occur in partial illumination or during transient geometry."
+              ]
+            }
+          ],
+          "missing_evidence": [
+            "A published eclipse prediction/TLE comparison for the specific date to confirm whether the long darkness is geometrically expected.",
+            "Direct illumination sensor history or raw eclipse flag transitions to distinguish true extended eclipse from a stuck sensor.",
+            "Additional adjacent-orbit samples to verify whether the duration anomaly repeats or is isolated."
+          ],
+          "procedure_ids": [
+            "EPS-EXTENDED-ECLIPSE",
+            "EPS-NO-ECLIPSE-OBSERVED"
+          ],
+          "summary": "The dominant anomaly is an extended eclipse/illumination-duration issue: the detector flagged eclipse duration above the expected limit, and the retrieved team-authored SOP says darkness longer than the longest possible LEO eclipse should be treated as possible generation or sensing failure. Measured battery and panel data are broadly consistent with eclipse operation: panel currents are nonzero on some channels, battery is charging, and battery voltage is not collapsing. A competing explanation is sensor/illumination sensing fault rather than a true orbital eclipse; normal orbital context is less likely because the eclipse duration exceeds the expected bound. Because this is controlled_experiment and the retrieved SOP for extended eclipse authorizes only monitor/escalate, no experiment action is proposed.",
+          "target_channel": null
+        },
+        "plan_id": "34ceb2bb207a4da9a09550f497edad75",
+        "preview": null,
+        "prompt_version": "birds-eps-investigator-v3",
+        "state_version": 1,
+        "token_usage": {
+          "input_tokens": 6478,
+          "output_tokens": 690
+        },
+        "trace": [
+          {
+            "arguments": {},
+            "latency_ms": 0.07,
+            "result": {
+              "anomaly_score": 1.3167451672251298,
+              "attributed_channel": "battery_voltage_v",
+              "detector_version": "birds-eps-causal-v2",
+              "events": [
+                {
+                  "capture_status": "normal",
+                  "channel": "illumination",
+                  "channels": "illumination,total_panel_current_ma",
+                  "comparison": ">",
+                  "duration_s": 2840.8,
+                  "end_idx": 571,
+                  "end_t_min": 100.877,
+                  "event_id": "EV00000",
+                  "fault_title": "Eclipse longer than physically expected",
+                  "fault_type": "extended_eclipse",
+                  "illumination": "eclipse",
+                  "median_value": 47.3467,
+                  "message": "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)",
+                  "n_samples": 268,
+                  "orbit_id": "REPLAY",
+                  "peak_value": 47.3467,
+                  "rule_id": "eclipse_duration",
+                  "satellite": "TSURU",
+                  "severity": "warning",
+                  "start_idx": 304,
+                  "start_t_min": 53.707,
+                  "subsystem": "Orbit geometry / sensing",
+                  "threshold": 38.0
+                }
+              ],
+              "evidence": [
+                "Eclipse 47.3 min above limit 38.0 min for 2841 s (eclipse)"
+              ],
+              "feature_count": 43,
+              "incidents": [
+                {
+                  "capture_status": "normal",
+                  "channel": "illumination",
+                  "channels": [
+                    "illumination",
+                    "total_panel_current_ma"
+                  ],
+                  "confidence": 0.6,
+                  "confidence_breakdown": {
+                    "base (rule specificity)": 0.6,
+                    "contradicting checks": -0.0,
+                    "corroborating events": 0.0,
+                    "critical severity": 0.0,
+                    "recurs in other captures": 0.0,
+                    "supporting checks": 0.0
+                  },
+                  "confidence_label": "medium",
+                  "end_idx": 571,
+                  "end_t_min": 100.877,
+                  "event_ids": [
+                    "EV00000"
+                  ],
+                  "evidence": [
+                    {
+                      "cause_hint": null,
+                      "check": "Battery charge/discharge cycle",
+                      "detail": "Normal charge/discharge cycle present.",
+                      "hint_priority": 1,
+                      "value": 1.0,
+                      "verdict": "neutral",
+                      "weight": 1.0
+                    }
+                  ],
+                  "fault_title": "Eclipse longer than physically expected",
+                  "fault_type": "extended_eclipse",
+                  "fault_types": [
+                    "extended_eclipse"
+                  ],
+                  "incident_id": "INC0000",
+                  "likely_cause": "Panels or their sensing failed (darkness that is not an eclipse)",
+                  "orbit_id": "REPLAY",
+                  "primary_event_id": "EV00000",
+                  "primary_rule": "eclipse_duration",
+                  "rag_query": "Eclipse longer than physically expected on a 1U CubeSat EPS (illumination). Components: eclipse prediction, TLE, beta angle, panel illumination sensing. Observed: Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min). Likely cause: Panels or their sensing failed (darkness that is not an eclipse). What are the causes, diagnostic steps and recovery actions?",
+                  "recurrence": {},
+                  "satellite": "TSURU",
+                  "severity": "warning",
+                  "start_idx": 304,
+                  "start_t_min": 53.707,
+                  "subsystem": "Orbit geometry / sensing",
+                  "summary": "Eclipse longer than physically expected on illumination (REPLAY, 54\u2013101 min). Warning, medium confidence (0.60). Likely cause: Panels or their sensing failed (darkness that is not an eclipse)."
+                }
+              ],
+              "ml_active": true,
+              "ml_point_anomaly": true,
+              "score_is_probability": false,
+              "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+              "status": "anomaly",
+              "status_meaning": "Confirmed events remain unhandled until an operator response.",
+              "threshold": 1.0214650880531766
+            },
+            "tool": "get_detector_evidence"
+          },
+          {
+            "arguments": {},
+            "latency_ms": 0.54,
+            "result": {
+              "battery_current_ma": 233.0344775761015,
+              "battery_temp_c": 6.05,
+              "battery_voltage_v": 4.17,
+              "data_origin": "BIRDS recorded telemetry replay; injected changes when selected",
+              "illumination": "eclipse",
+              "mx_current_ma": 0.0,
+              "mx_temp_c": 1.64,
+              "mx_voltage_v": 1.3099401647162678,
+              "mz_current_ma": 4.66,
+              "mz_temp_c": 3.19,
+              "mz_voltage_v": 1.2749137680527158,
+              "operating_mode": "controlled_experiment",
+              "px_current_ma": 0.0,
+              "px_temp_c": -1.47,
+              "px_voltage_v": 1.2639907591677106,
+              "py_current_ma": 13.98,
+              "py_temp_c": 2.86,
+              "py_voltage_v": 1.3185363942894421,
+              "pz_current_ma": 9.32,
+              "pz_temp_c": 4.41,
+              "pz_voltage_v": 1.2785853992650522,
+              "sample_period_s": 10.6,
+              "satellite": "TSURU",
+              "sensor_validity": {
+                "battery_current_ma": true,
+                "battery_temp_c": true,
+                "battery_voltage_v": true,
+                "mx_current_ma": true,
+                "mx_temp_c": true,
+                "mx_voltage_v": true,
+                "mz_current_ma": true,
+                "mz_temp_c": true,
+                "mz_voltage_v": true,
+                "px_current_ma": true,
+                "px_temp_c": true,
+                "px_voltage_v": true,
+                "py_current_ma": true,
+                "py_temp_c": true,
+                "py_voltage_v": true,
+                "pz_current_ma": true,
+                "pz_temp_c": true,
+                "pz_voltage_v": true
+              },
+              "time_s": 6052.6,
+              "total_panel_current_ma": 27.96,
+              "total_panel_power_mw": 36.29
+            },
+            "tool": "get_current_telemetry"
+          },
+          {
+            "arguments": {
+              "window_s": 1800
+            },
+            "latency_ms": 11.04,
+            "result": {
+              "channels": {
+                "battery_current_ma": {
+                  "first": 269.2,
+                  "last": 233.0344775761015,
+                  "max": 354.12,
+                  "min": 172.56,
+                  "valid_samples": 169
+                },
+                "battery_temp_c": {
+                  "first": 9.5,
+                  "last": 6.05,
+                  "max": 9.5,
+                  "min": 6.05,
+                  "valid_samples": 169
+                },
+                "battery_voltage_v": {
+                  "first": 4.04,
+                  "last": 4.17,
+                  "max": 4.2,
+                  "min": 3.99,
+                  "valid_samples": 169
+                },
+                "mx_current_ma": {
+                  "first": 0.0,
+                  "last": 0.0,
+                  "max": 4.66,
+                  "min": 0.0,
+                  "valid_samples": 169
+                },
+                "mx_temp_c": {
+                  "first": -5.58,
+                  "last": 1.64,
+                  "max": 5.96,
+                  "min": -16.23,
+                  "valid_samples": 169
+                },
+                "mx_voltage_v": {
+                  "first": 1.30647,
+                  "last": 1.3099401647162678,
+                  "max": 1.337,
+                  "min": 1.302933025635157,
+                  "valid_samples": 169
+                },
+                "mz_current_ma": {
+                  "first": 4.66,
+                  "last": 4.66,
+                  "max": 4.66,
+                  "min": 4.66,
+                  "valid_samples": 169
+                },
+                "mz_temp_c": {
+                  "first": -11.57,
+                  "last": 3.19,
+                  "max": 3.19,
+                  "min": -22.78,
+                  "valid_samples": 169
+                },
+                "mz_voltage_v": {
+                  "first": 1.2698399999999999,
+                  "last": 1.2749137680527158,
+                  "max": 1.2783351958737321,
+                  "min": 1.26832,
+                  "valid_samples": 169
+                },
+                "px_current_ma": {
+                  "first": 0.0,
+                  "last": 0.0,
+                  "max": 0.0,
+                  "min": 0.0,
+                  "valid_samples": 169
+                },
+                "px_temp_c": {
+                  "first": -16.67,
+                  "last": -1.47,
+                  "max": -0.25,
+                  "min": -21.34,
+                  "valid_samples": 169
+                },
+                "px_voltage_v": {
+                  "first": 1.25916,
+                  "last": 1.2639907591677106,
+                  "max": 1.46215,
+                  "min": 1.25763,
+                  "valid_samples": 169
+                },
+                "py_current_ma": {
+                  "first": 13.98,
+                  "last": 13.98,
+                  "max": 13.98,
+                  "min": 13.98,
+                  "valid_samples": 169
+                },
+                "py_temp_c": {
+                  "first": -12.12,
+                  "last": 2.86,
+                  "max": 3.52,
+                  "min": -21.45,
+                  "valid_samples": 169
+                },
+                "py_voltage_v": {
+                  "first": 1.31716,
+                  "last": 1.3185363942894421,
+                  "max": 1.40415,
+                  "min": 1.3125942527599943,
+                  "valid_samples": 169
+                },
+                "pz_current_ma": {
+                  "first": 9.32,
+                  "last": 9.32,
+                  "max": 9.32,
+                  "min": 4.66,
+                  "valid_samples": 169
+                },
+                "pz_temp_c": {
+                  "first": -14.79,
+                  "last": 4.41,
+                  "max": 6.41,
+                  "min": -20.0,
+                  "valid_samples": 169
+                },
+                "pz_voltage_v": {
+                  "first": 1.27442,
+                  "last": 1.2785853992650522,
+                  "max": 1.5384600000000002,
+                  "min": 1.2689866813076744,
+                  "valid_samples": 169
+                },
+                "total_panel_power_mw": {
+                  "first": 36.21,
+                  "last": 36.29,
+                  "max": 42.27,
+                  "min": 30.24,
+                  "valid_samples": 169
+                }
+              },
+              "samples": 169,
+              "window_s": 1800
+            },
+            "tool": "get_telemetry_trends"
+          },
+          {
+            "arguments": {
+              "query": "Eclipse longer than physically expected on a 1U CubeSat EPS (illumination). Components: eclipse prediction, TLE, beta angle, panel illumination sensing. Observed: Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min). Likely cause: Panels or their sensing failed (darkness that is not an eclipse). What are the causes, diagnostic steps and recovery actions?"
+            },
+            "latency_ms": 976.13,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-EXTENDED-ECLIPSE-C000",
+                "NASA-SOA-2026-P0047-C000",
+                "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C001",
+                "EPS-EXTENDED-ECLIPSE-C001",
+                "EPS-NO-ECLIPSE-OBSERVED-C000"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-EXTENDED-ECLIPSE",
+                "EPS-NO-ECLIPSE-OBSERVED"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-EXTENDED-ECLIPSE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-EXTENDED-ECLIPSE",
+                  "end_char": 1094,
+                  "fault_type": "extended_eclipse",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-EXTENDED-ECLIPSE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.033333,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "extended_eclipse",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min).\nControlled experiment SOP EPS-EXTENDED-ECLIPSE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Panels or their sensing failed (darkness that is not an eclipse); Attitude or deployment problem\nChecks before action: Compare with the predicted eclipse from the orbit (TLE) for that date\nOperator considerations: Treat as a possible power-generation failure\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure.",
+                  "title": "Eclipse longer than physically expected"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-SOA-2026-P0047-C000",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-SOA-2026",
+                  "end_char": 1062,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 47,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.026145,
+                  "revision": "2026",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 47",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf#page=47",
+                  "start_char": 0,
+                  "text": "30 \n \nNational Aeronautics and Space Administration \noften overdesigned to accommodate dynamic thermal environments, eclipse durations in LEO, \nand varying sun-angles. Figure 3.1 captures actual space system performances given such wide \nvarying operational conditions for 389 space missions (not only SmallSats) launched since 1989 \nto 2021 (1). The dotted horizontal line indicated where more of the 389 missions surveyed fall \nunder. \nWhen possible, choosing a pre-designed and qualified panel is preferred over designing unique \nsolar panels to reduce the cost and schedule as well as unforeseen design and manufacturing \nissues. Companies that have the capacity for mass production and automation are rare because \nspace solar arrays, cells, and panels have always been a \u2018boutique\u2019 business; however, \nstandardized designs like the OneWeb and Starlink constellations have been appearing more \noften to meet the demands of highly proliferated constellations. \nThe following subsections aim to capture the current state of the art and assist EPS engineers, \n",
+                  "title": "NASA State-of-the-Art Small Spacecraft Technology (2026)"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032787,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "---\ntitle: Eclipses, beta angle and EPS behaviour (project notes)\nsource: EPS Guard project notes on orbital geometry, written for this project. Eclipse dates are well-known astronomical events; verify against a published eclipse catalogue.\n---\n\n# Eclipses, beta angle and EPS behaviour\n\n## Earth-shadow eclipses every orbit\n<!-- faults: extended_eclipse, no_eclipse_observed, battery_undervoltage, all -->\nIn low Earth orbit the satellite passes through Earth's shadow once per orbit. At about 400 km\nthe longest possible eclipse is roughly 36 minutes. How long the eclipse lasts depends on the\nbeta angle, the angle between the orbit plane and the Sun direction: near beta zero the eclipse\nis longest, and above a critical beta angle (about 70\u00b0 at this altitude) there is no eclipse at\nall for a few days. For a 51.6\u00b0 orbit the beta angle cycles over weeks, so short or absent\neclipses are a normal seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n",
+                  "title": "eclipse_and_orbit"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C001",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032258,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n## Solar eclipses caused by the Moon\n<!-- faults: extended_eclipse, charge_path_fault, out_of_family -->\nDuring a solar eclipse, a satellite that passes through the Moon's penumbra sees the Sun partly\ncovered for a few minutes. All lit panels lose output together and by the same fraction, and the\nbattery charges less or briefly discharges. Because every panel dims at once and the energy\nbalance still holds, this is distinguishable from a single-panel fault or a broken charge path.\nSolar eclipses in the period of this dataset: 21 June 2020 (annular), 14 December 2020 (total),\n10 June 2021 (annular), 4 December 2021 (total).\n\n## Lunar eclipses do not affect the EPS\n<!-- faults: all -->\nA lunar eclipse is the Moon passing through Earth's shadow. It does not change the sunlight that\nreaches a satellite, so it has no effect on solar generation or battery behaviour and is not a\ncause of EPS anomalies.",
+                  "title": "eclipse_and_orbit"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-EXTENDED-ECLIPSE-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-EXTENDED-ECLIPSE",
+                  "end_char": 1246,
+                  "fault_type": "extended_eclipse",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-EXTENDED-ECLIPSE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031025,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "extended_eclipse",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 914,
+                  "text": ". Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Eclipse longer than physically expected"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-NO-ECLIPSE-OBSERVED-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-NO-ECLIPSE-OBSERVED",
+                  "end_char": 1079,
+                  "fault_type": "no_eclipse_observed",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-NO-ECLIPSE-OBSERVED",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.03101,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "no_eclipse_observed",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "No eclipse seen during a capture of about one orbit or more. This can be legitimate in high beta-angle seasons, so it is informational.\n\nControlled experiment SOP EPS-NO-ECLIPSE-OBSERVED. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High beta angle (orbit plane close to the Sun direction); Ground or special-mode data rather than on-orbit telemetry\nChecks before action: Compute the beta angle for the date from the TLE; Check whether the battery shows a normal charge/discharge cycle\nOperator considerations: None if geometry explains it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft.",
+                  "title": "No eclipse in about one orbit of data"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          },
+          {
+            "arguments": {
+              "query": "extended eclipse"
+            },
+            "latency_ms": 142.09,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-EXTENDED-ECLIPSE-C001",
+                "NASA-FM-DRAFT2-P0089-C003",
+                "EPS-EXTENDED-ECLIPSE-C000",
+                "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C005",
+                "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C001"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-EXTENDED-ECLIPSE"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-EXTENDED-ECLIPSE-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-EXTENDED-ECLIPSE",
+                  "end_char": 1246,
+                  "fault_type": "extended_eclipse",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-EXTENDED-ECLIPSE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.03306,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "extended_eclipse",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 914,
+                  "text": ". Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Eclipse longer than physically expected"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-FM-DRAFT2-P0089-C003",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-FM-DRAFT2",
+                  "end_char": 3368,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 89,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.030118,
+                  "revision": "2012 draft 2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 89",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2015/04/636372main_nasa-hdbk-1002_draft.pdf#page=89",
+                  "start_char": 2731,
+                  "text": "tective landing cocoon, then initial post-landing deployment may focus on specific \nappendages. These may include power systems (e.g., solar panels or radioisotope thermoelectric \ngenerators), communication antennas, observational devices, and robotic manipulation \ncomponents. If a surface vehicle is contained within a landing shell, then many parts of the \nsurface vehicle that are folded to fit within the cocoon may have to be extricated, and then \nopened or extended. Deployment steps generally result in successful latching of opened or \nextended components. Often, specific steps in a deployment sequence depend on success of the",
+                  "title": "NASA Fault Management Handbook, Draft 2"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-EXTENDED-ECLIPSE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-EXTENDED-ECLIPSE",
+                  "end_char": 1094,
+                  "fault_type": "extended_eclipse",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-EXTENDED-ECLIPSE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.03306,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "extended_eclipse",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Panels read dark for longer than the longest possible eclipse at ~400 km (~36 min).\nControlled experiment SOP EPS-EXTENDED-ECLIPSE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Panels or their sensing failed (darkness that is not an eclipse); Attitude or deployment problem\nChecks before action: Compare with the predicted eclipse from the orbit (TLE) for that date\nOperator considerations: Treat as a possible power-generation failure\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure.",
+                  "title": "Eclipse longer than physically expected"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032002,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "---\ntitle: Eclipses, beta angle and EPS behaviour (project notes)\nsource: EPS Guard project notes on orbital geometry, written for this project. Eclipse dates are well-known astronomical events; verify against a published eclipse catalogue.\n---\n\n# Eclipses, beta angle and EPS behaviour\n\n## Earth-shadow eclipses every orbit\n<!-- faults: extended_eclipse, no_eclipse_observed, battery_undervoltage, all -->\nIn low Earth orbit the satellite passes through Earth's shadow once per orbit. At about 400 km\nthe longest possible eclipse is roughly 36 minutes. How long the eclipse lasts depends on the\nbeta angle, the angle between the orbit plane and the Sun direction: near beta zero the eclipse\nis longest, and above a critical beta angle (about 70\u00b0 at this altitude) there is no eclipse at\nall for a few days. For a 51.6\u00b0 orbit the beta angle cycles over weeks, so short or absent\neclipses are a normal seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n",
+                  "title": "eclipse_and_orbit"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C005",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031754,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "t the depth of discharge it causes, especially in eclipse, stays within the battery's\nsafe limits and avoid stacking high-power operations in eclipse. If it was not planned and it\npersists, power-cycle the suspected subsystem according to procedure and watch whether the\ncurrent returns to normal; repeated unexplained spikes warrant investigating a hardware short.\n\n## Battery voltage low\n<!-- faults: battery_undervoltage -->\nA low battery voltage during a current spike is a load sag; a low voltage without a spike points\nto a low state of charge, a deep discharge through a long eclipse, or capacity fade of the cells.\nFor a three-cell NiMH pack the voltage falls steeply near the end of discharge, so a sinking\nminimum eclipse voltage over many orbits is an early warning of reduced capacity.\n\nResponse: reduce eclipse loads, check that the low-voltage safe-mode threshold is configured\ncorrectly, and trend the minimum eclipse voltage across captures.\n\n## Battery not charging in sunlight\n<!-- faults: charge_path_fault -->\n",
+                  "title": "eps_fault_handbook"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C001",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.030366,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n## Solar eclipses caused by the Moon\n<!-- faults: extended_eclipse, charge_path_fault, out_of_family -->\nDuring a solar eclipse, a satellite that passes through the Moon's penumbra sees the Sun partly\ncovered for a few minutes. All lit panels lose output together and by the same fraction, and the\nbattery charges less or briefly discharges. Because every panel dims at once and the energy\nbalance still holds, this is distinguishable from a single-panel fault or a broken charge path.\nSolar eclipses in the period of this dataset: 21 June 2020 (annular), 14 December 2020 (total),\n10 June 2021 (annular), 4 December 2021 (total).\n\n## Lunar eclipses do not affect the EPS\n<!-- faults: all -->\nA lunar eclipse is the Moon passing through Earth's shadow. It does not change the sunlight that\nreaches a satellite, so it has no effect on solar generation or battery behaviour and is not a\ncause of EPS anomalies.",
+                  "title": "eclipse_and_orbit"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          }
+        ],
+        "validation": {
+          "approval_required": false,
+          "policy_version": "birds-eps-policy-v2",
+          "simulation_only": true,
+          "valid": true,
+          "violations": []
+        }
+      },
+      "investigation_success": true,
+      "latency_ms": 9202.23,
+      "mode": "rag",
+      "outcome": "escalated",
+      "response_verification": null,
+      "task_success": true
+    }
+  ],
+  "run_id": "6cce3d585503f06a83003c5d",
+  "scope": "single",
+  "status": "complete",
+  "summary": {
+    "attempted": 1,
+    "completed": 1,
+    "errors": 0,
+    "estimated_cost_usd": null,
+    "investigation_passed": 1,
+    "passed": 1,
+    "planned": 1,
+    "status": "complete",
+    "task_success_rate": 1.0,
+    "token_usage": {
+      "input_tokens": 6478,
+      "output_tokens": 690
+    },
+    "unattempted": 0,
+    "usage_unknown_trials": 0
+  },
+  "updated_utc": "2026-12-01T13:35:42.991747+00:00"
+}

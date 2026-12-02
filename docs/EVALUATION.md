@@ -79,10 +79,55 @@ The latest semantic integration smoke in `reports/retrieval_integration_v3.json`
 
 A correct diagnosis plus escalation is not a completed actionable recovery. These traces establish integration and source/policy checks; they do not establish that semantic retrieval improves end-to-end action selection or that an agent beats rules.
 
-## 5. Software and operational verification
+## 5. EPS golden development protocol
+
+The scoring protocol remains `birds-eps-golden-v1`; the active manifest revision
+is v2: **385 unique cases**, originally split into 308 Rules-only and 77 paired
+cases, now exposed as one suite. All 115
+expected-unknown references were excluded on December 1, 2026. Retained IDs,
+references and stage assignments are unchanged. Unexpected unknown model answers
+still fail; v2 no longer measures abstention on the excluded references. Only
+active manifests are available; no old scores are promoted into new denominators.
+
+It is separate from the chronological 26-case EPS probe set and
+does not inherit Aurora cases or results. Received evidence, explicit references,
+production approval and actual final response state determine end-to-end success.
+Human label review remains pending. See [EPS_GOLDEN.md](EPS_GOLDEN.md) for the
+frozen dataset, current reports, resume semantics and paid-service gates.
+
+The combined workflow schedules **1,155 mode trials**: Rules, RAG and Deep Agents
+on all 385 cases each. Per-mode and combined reports are saved after every case
+and can be viewed/exported as HTML or original JSON from Evaluation and Test
+Dashboard. Full-suite and selected-mode controls resume compatible journaled
+results; each case view retains its mode. Archived suite
+support and its old execution reports are removed. Active stage manifests can
+be rebuilt without any removed files. Human review, including 78 panel
+target-evidence questions, remains pending regardless of automated pass counts.
+
+In the earlier December 1, 2026 staged run, all 539 trials completed: Rules-only passed 269/308;
+paired Rules 68/77, RAG 13/77 and Deep Agents 2/77. There were zero execution
+errors and 187 failed reference-check trials. Every saved result was matched to
+its durable journal row and rescored without changing labels. Full details and
+HTML/JSON downloads are linked from [the results overview](../reports/eps_golden_results_v2.html).
+
+## 6. Software and operational verification
+
+The combined December 1 run contains 1,155 first-pass attempts and 434 separately
+identified error-only retries. Latest selected results passed 337/385 Rules,
+263/385 RAG and 127/385 Deep Agents cases, with zero unresolved execution errors
+and 428 failed reference checks. Original nano rate-limit errors are preserved;
+the selected results mix nano and mini attempts and are not a fresh same-model
+benchmark. The 721 already completed cases were skipped during retry. Every
+one of the 1,589 journal rows and all 434 retry scores were verified; original
+reports, model provenance and unknown-usage accounting remain intact. See the
+[submission overview](../reports/eps_golden_submission_overview_v2.html) and
+[retry audit](../reports/eps_golden_retry_acceptance_v2.json).
+
+The latest framework verification passed 255 Python tests and 33 JavaScript
+tests. This is separate from the earlier detector-core verification below.
 
 `tests/` checks causal input boundaries, actual ML invocation, source/target applicability, hidden-label exclusion, citation validation, stale/replayed approval, persistence, API behavior, tracing payloads and embedding/cache integrity. Offline fixtures prevent tests from exporting traces or requiring service keys.
 
-The six JavaScript replay tests use the shipped UI with a fake API/clock to check request serialization, pause during an in-flight update, investigation/approval freezing, end-of-recording, request errors and tab visibility. They do not replace interactive browser visual QA. HTTP checks and JavaScript syntax/DOM checks passed; the supported browser connection and Docker daemon were unavailable for the corresponding visual/image-build checks.
+The December 1, 2026 verification passed 219 Astraguard Python tests, 117 detector-core tests and 30 JavaScript tests (16 golden controls, 8 report-dashboard controls and 6 replay controls). The separate legacy Streamlit app/demo was excluded; the detector core emitted three deprecation warnings. API, source-fingerprint, exact-coverage, journal, score and HTML/JSON export checks passed. These checks do not replace interactive browser visual QA or a Docker image build. Per-test results and commands are saved in [the regression report](../reports/eps_golden_regression_v2.json).
 
 For exact commands and verification history, see [EPS_VALIDATION.md](EPS_VALIDATION.md). For the timed presentation and claims to defend, see [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md).

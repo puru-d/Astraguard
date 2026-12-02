@@ -4,7 +4,9 @@ import os
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from .config import ROOT
+from .config import ROOT, chat_configured, chat_model
+from .eps_golden_dashboard import router as golden_router
+from .golden_reports import router as report_router
 from .eps_schemas import EPSCreate, AdvanceRequest, InvestigateRequest, DecisionRequest
 from .eps_service import EPSIncidentService, Conflict
 from .eps_backend import catalog, MODEL_DIR
@@ -14,6 +16,8 @@ from .observability import tracing_status
 
 app=FastAPI(title='AstraGuard EPS',version='2.0.0',description='BIRDS recorded telemetry, causal hybrid detection and operator-reviewed investigation')
 service=EPSIncidentService()
+app.include_router(golden_router)
+app.include_router(report_router)
 
 @app.exception_handler(KeyError)
 async def missing(request,error):
@@ -30,7 +34,7 @@ async def invalid(request,error):
 @app.get('/api/health')
 def health():
     return {'status':'ok','pipeline':'birds-eps-v2','simulation_only':True,
-        'llm_configured':bool(os.getenv('OPENAI_API_KEY')),'model':os.getenv('OPENAI_MODEL','gpt-4.1-mini'),
+        'llm_configured':chat_configured(),'model':chat_model(),
         'detector_available':(MODEL_DIR/'manifest.json').exists(),'corpus_available':(DIRECTORY/'manifest.json').exists(),
         'langsmith':tracing_status(),'retrieval':retrieval_status()}
 

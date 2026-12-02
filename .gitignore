@@ -19,3 +19,6 @@ data/runtime/
 *.egg-info/
 .claude/
 knowledge/eps/embeddings/.build/
+# Local golden worker coordination; immutable evaluation reports remain versionable.
+reports/.eps_golden.lock
+reports/eps_golden_job_*.json

@@ -1,0 +1,235 @@
+{
+  "all_attempts_summary": {
+    "attempted": 1589,
+    "errors": 434,
+    "estimated_cost_usd": null,
+    "failed": 428,
+    "investigation_passed": 751,
+    "passed": 727,
+    "task_success_rate": 0.45752045311516676,
+    "token_usage": {
+      "input_tokens": 8612557,
+      "output_tokens": 623833
+    },
+    "usage_unknown_trials": 434
+  },
+  "base_suite_file": "eps_golden_suite_8ba26bf06255938934aa0dec.json",
+  "base_suite_id": "8ba26bf06255938934aa0dec",
+  "base_suite_sha256": "0919e15e2c764af2c0beab659a56171d2c60bb1cf34361f46cfaf99d89014625",
+  "credential_scan": {
+    "configured_api_key_bytes_absent": true,
+    "json_html_files_scanned": 75,
+    "scan_method": "Streaming exact UTF-8 byte comparison",
+    "scan_roots": [
+      "/local/mnt/workspace/goldensetchanges/Astraguard/reports",
+      "/local/mnt/workspace/goldensetchanges/Astraguard/benchmarks"
+    ]
+  },
+  "filename": "eps_golden_resolution_8ba26bf06255938934aa0dec_retry1.json",
+  "first_pass_acceptance_sha256": "b0d0bebb0ea495148490cb3d0d3c4c0cdaa08a17135b9febcea4aa03f1635ceb",
+  "first_pass_artifacts_unchanged": true,
+  "full_derivative_html_sha256": "3e4ffda2b37ca4c652ed1a8af342f1a42618890ba3be0544c2985f6453e1aba2",
+  "html": {
+    "actions_and_target": true,
+    "case_details": 1155,
+    "external_resources": false,
+    "filename": "eps_golden_submission_overview_v2.html",
+    "sha256": "7b7799b09b0090ef35d76a9192758593a2c8b7cc410bb0b305044913205e7e3f",
+    "standalone": true
+  },
+  "human_label_review": "pending",
+  "javascript_tests_passed": 33,
+  "journal_row_comparison": "Byte-equivalent canonical UTF-8 JSON after decoding stored JSON",
+  "journal_rows_verified": 1589,
+  "latest_errors": 0,
+  "latest_errors_zero": true,
+  "matched": {
+    "deepagents": {
+      "attempted": 385,
+      "passed": 127
+    },
+    "rag": {
+      "attempted": 385,
+      "passed": 263
+    },
+    "rules": {
+      "attempted": 385,
+      "passed": 337
+    }
+  },
+  "model_specific_provenance_verified": true,
+  "modes": {
+    "deepagents": {
+      "attempted": 385,
+      "completed": 385,
+      "errors": 0,
+      "estimated_cost_usd": null,
+      "failed": 258,
+      "investigation_passed": 131,
+      "passed": 127,
+      "planned": 385,
+      "status": "complete",
+      "task_success_rate": 0.32987012987012987,
+      "token_usage": {
+        "input_tokens": 5924319,
+        "output_tokens": 358222
+      },
+      "unattempted": 0,
+      "usage_unknown_trials": 0
+    },
+    "rag": {
+      "attempted": 385,
+      "completed": 385,
+      "errors": 0,
+      "estimated_cost_usd": null,
+      "failed": 122,
+      "investigation_passed": 273,
+      "passed": 263,
+      "planned": 385,
+      "status": "complete",
+      "task_success_rate": 0.6831168831168831,
+      "token_usage": {
+        "input_tokens": 2688238,
+        "output_tokens": 265611
+      },
+      "unattempted": 0,
+      "usage_unknown_trials": 0
+    },
+    "rules": {
+      "attempted": 385,
+      "completed": 385,
+      "errors": 0,
+      "estimated_cost_usd": null,
+      "failed": 48,
+      "investigation_passed": 347,
+      "passed": 337,
+      "planned": 385,
+      "status": "complete",
+      "task_success_rate": 0.8753246753246753,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "unattempted": 0,
+      "usage_unknown_trials": 0
+    }
+  },
+  "original_reports": {
+    "deepagents": {
+      "html_sha256": "e40ee6007faa51e8960d7e12e63ed00d822e4e6cadc04eb6c21c52194b6568d1",
+      "json_sha256": "3fadf37936a25c634d8d2c9387039610dc98028aaadb1d69ac8a8df839731929"
+    },
+    "rag": {
+      "html_sha256": "c419d6be281b2ca943525f6c510b325fcd0b659c94a15846d2060cf4850af4c9",
+      "json_sha256": "c169af1ca9b07038947954540d33beae7bf9094a19141693478ef6de6981bdc6"
+    },
+    "rules": {
+      "html_sha256": "de5a03017fc6b62567133b249c9002ba5bd7820b2afaddcd354fdd0fcf42e81b",
+      "json_sha256": "ee8a60495cb0d59b2560731fb512b4d7b0e55f5bee57a1c8f049d1358c3753fb"
+    }
+  },
+  "original_reports_preserved": [
+    "e303d1417bae71157193d8ed",
+    "80493009ce00546a1c6cf40f",
+    "6f66ea0a857c1430a887bc57",
+    "ce57bd1db736936e6c9beb3f"
+  ],
+  "original_selected_rows": 721,
+  "passed_and_completed_reference_failures_not_retried": true,
+  "provider_calls": 0,
+  "python_regression_tests_passed": 255,
+  "regression_test_evidence": "Actual counts supplied by main agent; not rerun by this verifier",
+  "resolution_sha256": "eaf99494b3e593ec1e04233e9044e4cbcc5c0053af402c39fe6b5693719d73b2",
+  "retry_reports": {
+    "deepagents": {
+      "filename": "eps_golden_run_b916f1305ad6ec49370dd551.json",
+      "html": {
+        "actions_and_target": true,
+        "case_details": 360,
+        "external_resources": false,
+        "filename": "eps_golden_run_b916f1305ad6ec49370dd551.html",
+        "sha256": "be1f3418c35109831cd80a1714ad2cff31dfed81e3a6fcef94352883e9370a29",
+        "standalone": true
+      },
+      "model": "azure::gpt-5.4-mini",
+      "run_id": "b916f1305ad6ec49370dd551",
+      "scope": "retry",
+      "sha256": "5d9e44db2e797c537a3c6714b3663f99305ee1b64d410bc584e519574f8fa6e4",
+      "summary": {
+        "attempted": 360,
+        "completed": 360,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "investigation_passed": 116,
+        "passed": 112,
+        "planned": 360,
+        "status": "complete",
+        "task_success_rate": 0.3111111111111111,
+        "token_usage": {
+          "input_tokens": 5305157,
+          "output_tokens": 335103
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      }
+    },
+    "rag": {
+      "filename": "eps_golden_run_40182f6285da647a1e61ea50.json",
+      "html": {
+        "actions_and_target": true,
+        "case_details": 74,
+        "external_resources": false,
+        "filename": "eps_golden_run_40182f6285da647a1e61ea50.html",
+        "sha256": "3d3f215c8355118f83c4ad3620eea4bc1b3c115dbd20a910fce268fc665437b0",
+        "standalone": true
+      },
+      "model": "azure::gpt-5.4-mini",
+      "run_id": "40182f6285da647a1e61ea50",
+      "scope": "retry",
+      "sha256": "81457344735172375c4fedf4a507011944090b4dfb3cf8737060a3c66bedc808",
+      "summary": {
+        "attempted": 74,
+        "completed": 74,
+        "errors": 0,
+        "estimated_cost_usd": null,
+        "investigation_passed": 58,
+        "passed": 56,
+        "planned": 74,
+        "status": "complete",
+        "task_success_rate": 0.7567567567567568,
+        "token_usage": {
+          "input_tokens": 537916,
+          "output_tokens": 49530
+        },
+        "unattempted": 0,
+        "usage_unknown_trials": 0
+      }
+    }
+  },
+  "retry_rows_rescored": 434,
+  "retry_selected_rows": 434,
+  "same_model_benchmark": false,
+  "selected_rows_verified": 1155,
+  "selected_source_models": {
+    "azure::gpt-5.4-mini": 434,
+    "azure::gpt-5.4-nano": 336,
+    "deterministic": 385
+  },
+  "status": "complete",
+  "summary": {
+    "attempted": 1155,
+    "errors": 0,
+    "estimated_cost_usd": null,
+    "failed": 428,
+    "investigation_passed": 751,
+    "passed": 727,
+    "task_success_rate": 0.6294372294372295,
+    "token_usage": {
+      "input_tokens": 8612557,
+      "output_tokens": 623833
+    },
+    "usage_unknown_trials": 0
+  },
+  "unique_cases": 385,
+  "verified_at": "2026-12-01T15:33:37.107584+00:00"
+}

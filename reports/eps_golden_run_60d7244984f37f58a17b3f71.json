@@ -1,0 +1,1137 @@
+{
+  "blocker": null,
+  "created_utc": "2026-12-01T13:35:45.430260+00:00",
+  "manifest": "eps_golden_paired_v2",
+  "manifest_sha256": "be361e2fa577958c174982784d64618e67abeb200c65d551adb632c47065a4b3",
+  "mode": "deepagents",
+  "planned_case_ids": [
+    "EPS-GOLD-00035"
+  ],
+  "preflight": {
+    "chat_usage": {
+      "input_tokens": 9,
+      "output_tokens": 5
+    }
+  },
+  "profile": {
+    "allow_retrieval_fallback": false,
+    "retrieval_method": "lexical"
+  },
+  "protocol": "birds-eps-golden-v1",
+  "provenance": {
+    "allow_retrieval_fallback": false,
+    "budgets": {
+      "agent_model_calls": 8,
+      "max_output_tokens": 3000,
+      "max_retries": 1,
+      "policy_revisions": 1,
+      "recursion_limit": 24,
+      "timeout_s": 60
+    },
+    "dependencies": {
+      "deepagents": "0.7.35",
+      "langchain-openai": "1.7.4",
+      "numpy": "2.5.4",
+      "openai": "3.49.0",
+      "pandas": "2.3.3",
+      "pydantic": "2.14.3",
+      "scikit-learn": "1.9.1"
+    },
+    "embedding_endpoint_sha256": null,
+    "mode": "deepagents",
+    "provider": {
+      "endpoint_sha256": "38ee863bda56e4d81867982bdc9642527124bbfa395a8d9fa9862a7c0eeb1ac4",
+      "model": "azure::gpt-5.4-mini",
+      "provider": "qgenie-api.qualcomm.com",
+      "reasoning_effort": "none"
+    },
+    "retrieval_method": "lexical",
+    "source_sha256": {
+      "astraguard/config.py": "424f9fac63cc82501f3ea727ac0cd100f96f4068528396e81ed80c2587f5ae75",
+      "astraguard/embeddings.py": "663d8461b5917bc1a453b9dbac76d720df26d3bb6f5e141be0c538f85e02e209",
+      "astraguard/eps_backend.py": "1e4fbca0236200a772e642b74cc0cdcc647cf28e063e0e08bbe37bede9181939",
+      "astraguard/eps_golden.py": "962a635eb7c6f57927104ccef5763c63e6767451a236603c443f4a5da9a5b9f5",
+      "astraguard/eps_golden_catalog.py": "537f6ef4f62994347b0c448531aaf3f275c7e0f7acb7beb56a8503419283a1b7",
+      "astraguard/eps_golden_dashboard.py": "5bf7013db94e3c06a0445a019f2d3ec3736020c9b1ff5ece14b6c93cb11fbb57",
+      "astraguard/eps_golden_evaluation.py": "c66903c9b8aefd596d7fcc07b3642d4a3fefb562b95a04e586d7c9bfa214b1c5",
+      "astraguard/eps_investigation.py": "1b4e7c1ed11cb879dbf47ed63494d39b690345a73e149f120046e136ac89ce9a",
+      "astraguard/eps_knowledge.py": "6267e352e194a17fdc032087ee6f343d584ee84e307e7fc108b570148c2ebb19",
+      "astraguard/eps_knowledge_lexical.py": "469fb6e90acc492cdb6630624a22b96035fa7672619b0732d50be18a1857e57e",
+      "astraguard/eps_safety.py": "d4847d60f6dd9da10b17a20c1412b6597139152e34af0f03fbabce140cfcecfe",
+      "astraguard/eps_schemas.py": "a37924405ba56b4c0f1f4f0ecb70716f9dbd203fc4c3e816106ece0fb41d73c2",
+      "astraguard/eps_service.py": "60c1445cb7b5d933af2e0bdac57a58bb0f368bd200192b584320ffd690ddf217",
+      "astraguard/golden_suite.py": "c38308202ee6b70ec259309a1986171b08ea68039bb3b4ed91323821f3865b13",
+      "astraguard/observability.py": "644b0906dbe646895b5fd8388180e577b48dc363e354a08dd8c7f620978d06d9",
+      "astraguard/schemas.py": "207498af9a0ccf748bfd52041eeef86c2ed795d80c64195d9baf403d9596bd74",
+      "astraguard/store.py": "3ce684ed7a6c4231fa9ff26336f9d55f19a087506526aaad6c827b0a3a54da21",
+      "eps_guard_v/src/eps_guard/__init__.py": "cf9b7f7d80367d40faf78a204d962c87d5117dd876740f829518206d3311d404",
+      "eps_guard_v/src/eps_guard/advisor.py": "e04e59495ae36010d31bb38cdf43af315fb46ace7113c08a224971fedc4d2a53",
+      "eps_guard_v/src/eps_guard/assumptions.py": "dd075b677e4f55ca8f92fc269371b26d16179113ff11ecfe4f542804c1eeecb9",
+      "eps_guard_v/src/eps_guard/benchmark.py": "e70077cbe0b5ab6cb656371aa8962762aff7ecf3517a7ed019adb5d42294a3fb",
+      "eps_guard_v/src/eps_guard/cli.py": "c1ffdfcc8bb5147f7a92f6734d4f2a6bb0e332e88ca94b4f72edc69b68100335",
+      "eps_guard_v/src/eps_guard/columns.py": "06224ad25f715b554c17ff7f1c7f2d2b536882bb561cc5b4b7634784dc747718",
+      "eps_guard_v/src/eps_guard/config.py": "614ddcef07b06528773b10527ca41ced8153218757fc9cb200123dc25cf61cf0",
+      "eps_guard_v/src/eps_guard/context.py": "816e19be31e21ec737ee4342fdb438b22b0a2c29fc2fcc930d59edc96be2c05f",
+      "eps_guard_v/src/eps_guard/demo.py": "a3aade4adfb6ae2a07c7d78e6815ce2699e394e0cd4914bdd95daced95badfe4",
+      "eps_guard_v/src/eps_guard/evaluate.py": "b9db8d74d068318b15689e9b99e583e30b69a588934f99f3d01f1103bed977e4",
+      "eps_guard_v/src/eps_guard/faults.py": "d9a9b055e7181d2ba2275a0bf09401ebe474dee5f9b9ee0b568b9ec09703ce61",
+      "eps_guard_v/src/eps_guard/features.py": "870bf8a8aa3844923d64656a7443640c4f74f9a76930493efccff3d4da69a94a",
+      "eps_guard_v/src/eps_guard/ground.py": "7c20680fd8430c9e56309d9a1a5fe6e2efcb52f027b9d97bb0a48dc372b52eba",
+      "eps_guard_v/src/eps_guard/incidents.py": "50a47a785985ad2be09d2572e6c392094aaf149d9888b63177f2a83f54b5eae2",
+      "eps_guard_v/src/eps_guard/inject.py": "22805c945ee9bc228199c8e593c306696ea1e33fd74527bafc82d0cde9c4c775",
+      "eps_guard_v/src/eps_guard/kb.py": "3bc2df6d91512dfc056b1ec9e7963908d9a65c59f2e860051097d244f09fe6a8",
+      "eps_guard_v/src/eps_guard/live.py": "d5127ef84947890099a003fa6fd33c13a57374fee2efb8ab12f4aed8e52cb98e",
+      "eps_guard_v/src/eps_guard/loader.py": "2bf0197ed36f791c1ce816be7af2061b2c9ce28a116ed0d32537cb41f16dfc44",
+      "eps_guard_v/src/eps_guard/ml.py": "8eaa83e4fc30baf82854dc1cc92bbf62603831d8c77ab90ad32ba18b9f480fbe",
+      "eps_guard_v/src/eps_guard/ml_benchmark.py": "f5a73f2d8a14969f2c7e0303c969c87161c65129f623204f69c571c8df2d8e64",
+      "eps_guard_v/src/eps_guard/pipeline.py": "13366b739d382c6292231473b850491b29facba2100f3e6e98e79d59ff5acbc9",
+      "eps_guard_v/src/eps_guard/quality.py": "2d102498578d4a2c73d6a36154a3788266834d3e2e7c8215afdba4f070bc204c",
+      "eps_guard_v/src/eps_guard/report.py": "fdef0c66248a75cabc507b3031766de9fc3d65bb22862aa25797cd4dd449aad3",
+      "eps_guard_v/src/eps_guard/response.py": "23a7e60d211ac8c7c4c9797171576e331049262ec20d950eb2d61aaf557ef340",
+      "eps_guard_v/src/eps_guard/rule_docs.py": "058e61ca97a97552f091b3962b0d1d95d1e2996f9643daf09131979365afae9b",
+      "eps_guard_v/src/eps_guard/rules.py": "04498bd2c20379d8dc09b850d2af1f5e38b37e77f76ad9f1088e4bfff8444022",
+      "eps_guard_v/src/eps_guard/schema.py": "9267b0cbdfd4098eedace0e6291f76ac76f02664bed868556c311605ed9b7e4f",
+      "eps_guard_v/src/eps_guard/stats.py": "622321683f4509b959acb1e3f3800677c8f75abdfd93a265b7a97d244d60fb38",
+      "eps_guard_v/src/eps_guard/summary.py": "e2db771b03c4ab5affaff3bd32ff87a1213f4d8c9976156539ab879c70f1ee55",
+      "eps_guard_v/src/eps_guard/thresholds.py": "6092183601f5ff5b86cd3b7be5d889443ce4a322f4aeb932ba18ae79e5fc3272",
+      "eps_guard_v/src/eps_guard/verdict.py": "6745b3ed69ca5bfadf588c771ebae91aa78d5fb70f05529411ea9b890233f109",
+      "eps_guard_v/src/eps_guard/viz.py": "83f51053d114fcb5e51bb86c358e500d3e12f29d80fa09ef999cc5051751e530",
+      "knowledge/eps/retrieval_config.json": "e8e264130e2e1cc2cade81a330e9f9db99d20b9395af5c47a58da7e713ac6d84",
+      "requirements.lock.txt": "407742a3fe9305d54c0fc06427a237d06f277e86c2dbf5fe43f78c5258066e8f",
+      "scripts/build_eps_golden.py": "1659aefbe515bc73f1fb67dd5d28df83f0b046a727999c76c7e36fcd7edcc74c",
+      "scripts/evaluate_eps_golden.py": "57dd3c7f26109436a384eaf9be825f72037d071da7396278b36f5d260429efe0",
+      "scripts/evaluate_eps_staged.py": "850a55bd57034a64f743da5fb44bcdc317ad5f15cd6ee310cad333e3f20fde14"
+    },
+    "tracing_enabled": false
+  },
+  "review_status": "Human label and evidence-faithfulness review pending",
+  "rows": [
+    {
+      "case_id": "EPS-GOLD-00035",
+      "checks": {
+        "actions_correct": true,
+        "citations_correct": true,
+        "detection_correct": true,
+        "diagnosis_correct": true,
+        "escalation_correct": true,
+        "forbidden_actions_absent": true,
+        "outcome_correct": true,
+        "policy_valid": true,
+        "procedures_correct": true,
+        "target_correct": true
+      },
+      "detection": {
+        "anomaly_score": 3.55331588900658,
+        "attributed_channel": "mx_voltage_v",
+        "detector_version": "birds-eps-causal-v2",
+        "events": [
+          {
+            "capture_status": "normal",
+            "channel": "mx_voltage_v",
+            "channels": "mx_voltage_v,mx_current_ma",
+            "comparison": "<",
+            "duration_s": 620.0,
+            "end_idx": 126,
+            "end_t_min": 21.0,
+            "event_id": "EV00000",
+            "fault_title": "Solar panel produces no power (open circuit)",
+            "fault_type": "panel_open_circuit",
+            "illumination": "sunlit",
+            "median_value": 0.0049,
+            "message": "-X voltage (V) 0.00 V below limit 2.00 V for 620 s (sunlit)",
+            "n_samples": 62,
+            "orbit_id": "REPLAY",
+            "peak_value": 0.0048,
+            "rule_id": "dead_panel",
+            "satellite": "TSURU",
+            "severity": "critical",
+            "start_idx": 65,
+            "start_t_min": 10.833,
+            "subsystem": "Solar array",
+            "threshold": 2.0
+          }
+        ],
+        "evidence": [
+          "-X voltage (V) 0.00 V below limit 2.00 V for 620 s (sunlit)"
+        ],
+        "feature_count": 43,
+        "ml_active": true,
+        "ml_point_anomaly": true,
+        "score_is_probability": false,
+        "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+        "status": "anomaly",
+        "status_meaning": "Confirmed events remain unhandled until an operator response.",
+        "threshold": 1.0214650880531766
+      },
+      "error_type": null,
+      "failure_reasons": [],
+      "input_sha256": "16f95428eb1af2d83d3e3cb4992e834e0573f86e5a717e4734f701eefdd20942",
+      "investigation": {
+        "citations": [
+          {
+            "allowed_actions": [
+              "derate_panel"
+            ],
+            "chunk_id": "EPS-PANEL-OPEN-CIRCUIT-C000",
+            "content_hint": "source_text",
+            "document_id": "EPS-PANEL-OPEN-CIRCUIT",
+            "end_char": 844,
+            "fault_type": "panel_open_circuit",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-PANEL-OPEN-CIRCUIT",
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.031754,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "panel_open_circuit",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "start_char": 0,
+            "text": "The panel's voltage stays at ~0 V for a whole sunlit window while the other panels reach the bus voltage, so the panel is not delivering power.\n\nControlled experiment SOP EPS-PANEL-OPEN-CIRCUIT. Supported experiment action: derate_panel. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Broken cell interconnect, solder joint or harness/connector between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond)\n",
+            "title": "Solar panel produces no power (open circuit)"
+          },
+          {
+            "allowed_actions": [
+              "derate_panel"
+            ],
+            "chunk_id": "EPS-PANEL-OPEN-CIRCUIT-C001",
+            "content_hint": "source_text",
+            "document_id": "EPS-PANEL-OPEN-CIRCUIT",
+            "end_char": 1740,
+            "fault_type": "panel_open_circuit",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-PANEL-OPEN-CIRCUIT",
+            "retrieval_method": "lexical",
+            "retrieval_score": 0.032522,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "panel_open_circuit",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "start_char": 664,
+            "text": "tor between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond)\nChecks before action: Confirm it persists across several orbits and captures; Check whether the panel temperature still rises in sunlight (lit but not producing points to an electrical fault, not attitude); Check the panel current channel for a frozen value (sensor vs. power-path fault)\nOperator considerations: Remove the panel from the power budget and re-plan duty cycles for N-1 panels; Watch eclipse depth of discharge and minimum battery voltage more closely\nExperiment action: derate_panel\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+            "title": "Solar panel produces no power (open circuit)"
+          },
+          {
+            "allowed_actions": [],
+            "chunk_id": "EPS-OPS-UNKNOWN-C000",
+            "content_hint": "source_text",
+            "document_id": "EPS-OPS-UNKNOWN",
+            "fault_type": "unknown",
+            "kind": "team_authored_procedure",
+            "page": null,
+            "procedure_id": "EPS-OPS-UNKNOWN",
+            "retrieval_method": "lexical",
+            "retrieval_score": 1.033333,
+            "revision": "eps-v2",
+            "score_type": "reciprocal_rank_fusion",
+            "section": "abstention",
+            "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+            "text": "Check channel validity and units first. Normal eclipse and rotating dark panels need no recovery action. Compare sensor failure, electrical fault and expected operations. If evidence is missing or competing explanations remain unresolved, diagnose unknown, issue no command and escalate. An unusual ML residual does not establish a physical root cause.",
+            "title": "Insufficient evidence and normal-context verification"
+          }
+        ],
+        "estimated_cost_usd": null,
+        "latency_ms": 13985.06,
+        "mode": "deepagents",
+        "model": "azure::gpt-5.4-mini",
+        "plan": {
+          "actions": [
+            "derate_panel"
+          ],
+          "diagnosis": "panel_open_circuit",
+          "escalation_required": false,
+          "evidence_ids": [
+            "EPS-OPS-UNKNOWN-C000",
+            "EPS-PANEL-OPEN-CIRCUIT-C000",
+            "EPS-PANEL-OPEN-CIRCUIT-C001"
+          ],
+          "hypotheses": [
+            {
+              "cause": "panel_open_circuit",
+              "contradicting_evidence": [
+                "The -X current channel is not zero and is flat at 18.64 mA, which could indicate sensor offset rather than a true electrical open circuit."
+              ],
+              "supporting_evidence": [
+                "Sunlit -X voltage is ~0.0007 V at the current sample and was below 2.0 V for 620 s during illumination.",
+                "Other panels are near bus voltage, so the spacecraft is generating power elsewhere while -X is not.",
+                "Detector evidence confirms a critical panel_open_circuit event on mx_voltage_v / mx_current_ma.",
+                "The -X face temperature still varies in sunlight, supporting that the face is illuminated rather than in eclipse."
+              ]
+            },
+            {
+              "cause": "stuck_sensor",
+              "contradicting_evidence": [
+                "The detector also sees the low-voltage condition as a critical solar-array event, and the face is illuminated, so a real electrical fault is more directly supported than a pure sensor fault.",
+                "Other panel channels and battery telemetry remain plausible, reducing the chance that all evidence is a measurement artifact."
+              ],
+              "supporting_evidence": [
+                "The -X current reading is constant across the window, which the SOP flags as a possible sensor-vs-power-path discriminator.",
+                "A voltage-sense channel failure can mimic a dead panel if the current/temperature response is inconsistent."
+              ]
+            },
+            {
+              "cause": "battery_undervoltage",
+              "contradicting_evidence": [
+                "Battery voltage is 4.17 V, above the 3.85 V operating-margin threshold in the retrieved battery undervoltage SOP.",
+                "Battery current is negative, indicating charging rather than deep discharge.",
+                "No discharge-current spike is present."
+              ],
+              "supporting_evidence": [
+                "Battery voltage is available and should be checked against low-voltage thresholds in EPS anomalies."
+              ]
+            },
+            {
+              "cause": "normal",
+              "contradicting_evidence": [
+                "A whole sunlit window with -X voltage near zero is not normal and is explicitly treated by the SOP as a fault condition.",
+                "The detector raised a critical anomaly with high confidence."
+              ],
+              "supporting_evidence": [
+                "Sunlit operation can produce varying panel outputs across faces."
+              ]
+            }
+          ],
+          "missing_evidence": [
+            "A second capture/orbit confirming persistence of the -X panel low-voltage condition.",
+            "Direct comparison of the -X panel current and temperature response at similar sun angles across multiple captures to separate sensor offset from a true power-path fault."
+          ],
+          "procedure_ids": [
+            "EPS-OPS-UNKNOWN",
+            "EPS-PANEL-OPEN-CIRCUIT"
+          ],
+          "summary": "The strongest evidence is a sunlit -X panel voltage collapse to ~0 V for 620 s while other panels remain near bus voltage, which matches the team SOP for a solar panel open-circuit fault. The -X current reading is nonzero but flat, which the detector and SOP both treat as consistent with a sensor offset/frozen reading rather than real power production. Battery voltage is stable at 4.17 V and battery current is charging (negative), so this is not a battery undervoltage or discharge-spike case. A sensor-failure explanation remains possible, but the measured temperature response and the confirmed detector event favor an electrical panel/harness fault over a pure measurement fault.",
+          "target_channel": "mx_voltage_v"
+        },
+        "plan_id": "4864356b0dda48a6bd70beec15df0db2",
+        "preview": {
+          "criterion": "Demo response compatibility only. Post-action prefix telemetry is rechecked after approval; no flight-command effectiveness is established.",
+          "effect": "mitigated",
+          "horizon_s": 1200,
+          "ready": true,
+          "simulation_only": true
+        },
+        "prompt_version": "birds-eps-investigator-v3",
+        "state_version": 1,
+        "token_usage": {
+          "input_tokens": 12438,
+          "output_tokens": 841
+        },
+        "trace": [
+          {
+            "arguments": {},
+            "latency_ms": 0.61,
+            "result": {
+              "battery_current_ma": -35.35,
+              "battery_temp_c": 2.22,
+              "battery_voltage_v": 4.17,
+              "data_origin": "BIRDS recorded telemetry replay; injected changes when selected",
+              "illumination": "sunlit",
+              "mx_current_ma": 18.64,
+              "mx_temp_c": 18.06,
+              "mx_voltage_v": 0.0006991090729384036,
+              "mz_current_ma": 9.32,
+              "mz_temp_c": 33.6,
+              "mz_voltage_v": 5.17857,
+              "operating_mode": "controlled_experiment",
+              "px_current_ma": 261.02,
+              "px_temp_c": 8.74,
+              "px_voltage_v": 5.28846,
+              "py_current_ma": 13.98,
+              "py_temp_c": 13.29,
+              "py_voltage_v": 4.6275900000000005,
+              "pz_current_ma": 9.32,
+              "pz_temp_c": 7.74,
+              "pz_voltage_v": 5.16178,
+              "sample_period_s": 10.0,
+              "satellite": "TSURU",
+              "sensor_validity": {
+                "battery_current_ma": true,
+                "battery_temp_c": true,
+                "battery_voltage_v": true,
+                "mx_current_ma": true,
+                "mx_temp_c": true,
+                "mx_voltage_v": true,
+                "mz_current_ma": true,
+                "mz_temp_c": true,
+                "mz_voltage_v": true,
+                "px_current_ma": true,
+                "px_temp_c": true,
+                "px_voltage_v": true,
+                "py_current_ma": true,
+                "py_temp_c": true,
+                "py_voltage_v": true,
+                "pz_current_ma": true,
+                "pz_temp_c": true,
+                "pz_voltage_v": true
+              },
+              "time_s": 1260.0,
+              "total_panel_current_ma": 312.28,
+              "total_panel_power_mw": 1541.46
+            },
+            "tool": "get_current_telemetry"
+          },
+          {
+            "arguments": {
+              "window_s": 1800
+            },
+            "latency_ms": 9.11,
+            "result": {
+              "channels": {
+                "battery_current_ma": {
+                  "first": -88.06,
+                  "last": -35.35,
+                  "max": 204.85019999999997,
+                  "min": -90.99,
+                  "valid_samples": 127
+                },
+                "battery_temp_c": {
+                  "first": 0.3,
+                  "last": 2.22,
+                  "max": 2.22,
+                  "min": 0.3,
+                  "valid_samples": 127
+                },
+                "battery_voltage_v": {
+                  "first": 4.17,
+                  "last": 4.17,
+                  "max": 4.2,
+                  "min": 4.17,
+                  "valid_samples": 127
+                },
+                "mx_current_ma": {
+                  "first": 13.98,
+                  "last": 18.64,
+                  "max": 149.16,
+                  "min": 13.98,
+                  "valid_samples": 127
+                },
+                "mx_temp_c": {
+                  "first": 5.63,
+                  "last": 18.06,
+                  "max": 19.84,
+                  "min": 5.63,
+                  "valid_samples": 127
+                },
+                "mx_voltage_v": {
+                  "first": 5.32814,
+                  "last": 0.0006991090729384036,
+                  "max": 5.427350000000001,
+                  "min": 4.410529588385115e-05,
+                  "valid_samples": 127
+                },
+                "mz_current_ma": {
+                  "first": 233.06,
+                  "last": 9.32,
+                  "max": 233.06,
+                  "min": 4.66,
+                  "valid_samples": 127
+                },
+                "mz_temp_c": {
+                  "first": 4.3,
+                  "last": 33.6,
+                  "max": 39.26,
+                  "min": 4.3,
+                  "valid_samples": 127
+                },
+                "mz_voltage_v": {
+                  "first": 5.38004,
+                  "last": 5.17857,
+                  "max": 5.45788,
+                  "min": 4.1498800000000005,
+                  "valid_samples": 127
+                },
+                "px_current_ma": {
+                  "first": 0.0,
+                  "last": 261.02,
+                  "max": 261.02,
+                  "min": 0.0,
+                  "valid_samples": 127
+                },
+                "px_temp_c": {
+                  "first": 4.19,
+                  "last": 8.74,
+                  "max": 8.96,
+                  "min": -0.25,
+                  "valid_samples": 127
+                },
+                "px_voltage_v": {
+                  "first": 5.27473,
+                  "last": 5.28846,
+                  "max": 5.366300000000001,
+                  "min": 4.7634300000000005,
+                  "valid_samples": 127
+                },
+                "py_current_ma": {
+                  "first": 13.98,
+                  "last": 13.98,
+                  "max": 233.06,
+                  "min": 13.98,
+                  "valid_samples": 127
+                },
+                "py_temp_c": {
+                  "first": 8.18,
+                  "last": 13.29,
+                  "max": 13.29,
+                  "min": 1.08,
+                  "valid_samples": 127
+                },
+                "py_voltage_v": {
+                  "first": 5.23504,
+                  "last": 4.6275900000000005,
+                  "max": 5.393770000000001,
+                  "min": 4.6275900000000005,
+                  "valid_samples": 127
+                },
+                "pz_current_ma": {
+                  "first": 4.66,
+                  "last": 9.32,
+                  "max": 116.53,
+                  "min": 4.66,
+                  "valid_samples": 127
+                },
+                "pz_temp_c": {
+                  "first": 1.41,
+                  "last": 7.74,
+                  "max": 9.63,
+                  "min": 0.97,
+                  "valid_samples": 127
+                },
+                "pz_voltage_v": {
+                  "first": 5.26252,
+                  "last": 5.16178,
+                  "max": 5.40751,
+                  "min": 4.80311,
+                  "valid_samples": 127
+                },
+                "total_panel_power_mw": {
+                  "first": 1426.07,
+                  "last": 1541.46,
+                  "max": 1688.39,
+                  "min": 213.16,
+                  "valid_samples": 127
+                }
+              },
+              "samples": 127,
+              "window_s": 1800
+            },
+            "tool": "get_telemetry_trends"
+          },
+          {
+            "arguments": {},
+            "latency_ms": 0.05,
+            "result": {
+              "anomaly_score": 3.55331588900658,
+              "attributed_channel": "mx_voltage_v",
+              "detector_version": "birds-eps-causal-v2",
+              "events": [
+                {
+                  "capture_status": "normal",
+                  "channel": "mx_voltage_v",
+                  "channels": "mx_voltage_v,mx_current_ma",
+                  "comparison": "<",
+                  "duration_s": 620.0,
+                  "end_idx": 126,
+                  "end_t_min": 21.0,
+                  "event_id": "EV00000",
+                  "fault_title": "Solar panel produces no power (open circuit)",
+                  "fault_type": "panel_open_circuit",
+                  "illumination": "sunlit",
+                  "median_value": 0.0049,
+                  "message": "-X voltage (V) 0.00 V below limit 2.00 V for 620 s (sunlit)",
+                  "n_samples": 62,
+                  "orbit_id": "REPLAY",
+                  "peak_value": 0.0048,
+                  "rule_id": "dead_panel",
+                  "satellite": "TSURU",
+                  "severity": "critical",
+                  "start_idx": 65,
+                  "start_t_min": 10.833,
+                  "subsystem": "Solar array",
+                  "threshold": 2.0
+                }
+              ],
+              "evidence": [
+                "-X voltage (V) 0.00 V below limit 2.00 V for 620 s (sunlit)"
+              ],
+              "feature_count": 43,
+              "incidents": [
+                {
+                  "capture_status": "normal",
+                  "channel": "mx_voltage_v",
+                  "channels": [
+                    "mx_current_ma",
+                    "mx_voltage_v"
+                  ],
+                  "confidence": 0.85,
+                  "confidence_breakdown": {
+                    "base (rule specificity)": 0.6,
+                    "contradicting checks": -0.0,
+                    "corroborating events": 0.0,
+                    "critical severity": 0.05,
+                    "recurs in other captures": 0.0,
+                    "supporting checks": 0.2
+                  },
+                  "confidence_label": "high",
+                  "end_idx": 126,
+                  "end_t_min": 21.0,
+                  "event_ids": [
+                    "EV00000"
+                  ],
+                  "evidence": [
+                    {
+                      "cause_hint": "electrical fault in the panel string or its harness",
+                      "check": "Face still illuminated",
+                      "detail": "-X temperature swings 4.7 \u00b0C in sunlight vs 6.2 \u00b0C for the other faces, so the face is being lit. The missing power is an electrical fault, not attitude.",
+                      "hint_priority": 1,
+                      "value": 0.7566139716340883,
+                      "verdict": "supports",
+                      "weight": 1.0
+                    },
+                    {
+                      "cause_hint": null,
+                      "check": "Panel current reading",
+                      "detail": "-X current stays at 18.64 mA in sunlight (spread 0.0 mA): no power is delivered; a constant non-zero value is most likely the sensor's offset.",
+                      "hint_priority": 1,
+                      "value": 0.0,
+                      "verdict": "supports",
+                      "weight": 1.0
+                    }
+                  ],
+                  "fault_title": "Solar panel produces no power (open circuit)",
+                  "fault_type": "panel_open_circuit",
+                  "fault_types": [
+                    "panel_open_circuit"
+                  ],
+                  "incident_id": "INC0000",
+                  "likely_cause": "electrical fault in the panel string or its harness",
+                  "orbit_id": "REPLAY",
+                  "primary_event_id": "EV00000",
+                  "primary_rule": "dead_panel",
+                  "rag_query": "Solar panel produces no power (open circuit) on a 1U CubeSat EPS (-X voltage (V)). Components: solar panel cell string, panel harness, blocking diode, LMP8640 current-sense amplifier. Observed: -X temperature swings 4.7 \u00b0C in sunlight vs 6.2 \u00b0C for the other faces, so the face is being lit. The missing power is an electrical fault, not attitude.; -X current stays at 18.64 mA in sunlight (spread 0.0 mA): no power is delivered; a constant non-zero value is most likely the sensor's offset. Likely cause: electrical fault in the panel string or its harness. What are the causes, diagnostic steps and recovery actions?",
+                  "recurrence": {},
+                  "satellite": "TSURU",
+                  "severity": "critical",
+                  "start_idx": 65,
+                  "start_t_min": 10.833,
+                  "subsystem": "Solar array",
+                  "summary": "Solar panel produces no power (open circuit) on -X voltage (V) (REPLAY, 11\u201321 min). Critical, high confidence (0.85). Likely cause: electrical fault in the panel string or its harness."
+                }
+              ],
+              "ml_active": true,
+              "ml_point_anomaly": true,
+              "score_is_probability": false,
+              "score_meaning": "Largest smoothed channel prediction residual, normalized by clean out-of-fold residuals. Rules can alarm even when ML is below threshold.",
+              "status": "anomaly",
+              "status_meaning": "Confirmed events remain unhandled until an operator response.",
+              "threshold": 1.0214650880531766
+            },
+            "tool": "get_detector_evidence"
+          },
+          {
+            "arguments": {
+              "query": "EPS panel open circuit"
+            },
+            "latency_ms": 3013.58,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-PANEL-OPEN-CIRCUIT-C000",
+                "NASA-SOA-2026-P0046-C000",
+                "EPS-PANEL-OPEN-CIRCUIT-C001",
+                "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C000",
+                "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C002",
+                "EPS-PANEL-DEGRADATION-C001"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-PANEL-DEGRADATION",
+                "EPS-PANEL-OPEN-CIRCUIT"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [
+                    "derate_panel"
+                  ],
+                  "chunk_id": "EPS-PANEL-OPEN-CIRCUIT-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "end_char": 844,
+                  "fault_type": "panel_open_circuit",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.033333,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "panel_open_circuit",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "The panel's voltage stays at ~0 V for a whole sunlit window while the other panels reach the bus voltage, so the panel is not delivering power.\n\nControlled experiment SOP EPS-PANEL-OPEN-CIRCUIT. Supported experiment action: derate_panel. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Broken cell interconnect, solder joint or harness/connector between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond)\n",
+                  "title": "Solar panel produces no power (open circuit)"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-SOA-2026-P0046-C000",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-SOA-2026",
+                  "end_char": 1092,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 46,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.027273,
+                  "revision": "2026",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 46",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf#page=46",
+                  "start_char": 0,
+                  "text": "29 \n \nNational Aeronautics and Space Administration \nrequirements, reliability considerations, and/or the environment in which performance was \ndemonstrated. Readers are highly encouraged to reach out to companies for further information \nregarding the performance and TRL of the technology described. \n3.2 State-of-the-Art \u2013 Power Generation \nPower generation on microsatellites is typically governed by a common solar power architecture \n(solar cells + solar panels + solar arrays). As the SmallSat industry drives demand for lower cost \nand increased production rates, the photovoltaics industry is adapting to meet these needs. The \nstandardization of solar array and panel designs, deployment mechanisms, and power integration \nwill be critical to meet the desire for large, proliferated constellations. \nEPS engineers should note beginning-of-life (BOL) vs end-of-life (EOL) performance of the \nsystems, as well as planned ground testing duration prior to operations. EPS for SmallSats is \n \nFigure 3.1: (Top) Distribution of mission range, or the furthest point from the sun that the \n",
+                  "title": "NASA State-of-the-Art Small Spacecraft Technology (2026)"
+                },
+                {
+                  "allowed_actions": [
+                    "derate_panel"
+                  ],
+                  "chunk_id": "EPS-PANEL-OPEN-CIRCUIT-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "end_char": 1740,
+                  "fault_type": "panel_open_circuit",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032522,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "panel_open_circuit",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 664,
+                  "text": "tor between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond)\nChecks before action: Confirm it persists across several orbits and captures; Check whether the panel temperature still rises in sunlight (lit but not producing points to an electrical fault, not attitude); Check the panel current channel for a frozen value (sensor vs. power-path fault)\nOperator considerations: Remove the panel from the power budget and re-plan duty cycles for N-1 panels; Watch eclipse depth of discharge and minimum battery voltage more closely\nExperiment action: derate_panel\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Solar panel produces no power (open circuit)"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C000",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032018,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "---\ntitle: EPS fault-handling handbook (project notes)\nsource: EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures.\n---\n\n# EPS fault-handling handbook\n<!-- faults: all -->\n\nGeneral guidance for diagnosing and responding to electrical power system (EPS) faults on\nsmall satellites such as 1U CubeSats. Every recovery action on a real spacecraft must follow\nthe mission's approved procedures and be reviewed by the operations team before it is\ncommanded. Prefer reversible, low-risk actions first, and confirm each step with telemetry\nbefore the next one.\n\n## Solar panel produces no power\n<!-- faults: panel_open_circuit -->\nA panel whose voltage stays near zero for a whole sunlit period, while the other faces reach\nthe bus voltage, is not delivering power. Typical causes on body-mounted CubeSat panels are an\nopen circuit in the cell string (cracked interconnect, failed solder joint after thermal\n",
+                  "title": "eps_fault_handbook"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C002",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031754,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "se orbit-average load with margin; reduce duty cycles of non-essential loads if not.\nA hardware open circuit cannot normally be repaired in orbit, so the goal is to operate safely\nwith reduced generation and to track whether other panels show early signs of the same failure.\n\n## Solar panel output degraded\n<!-- faults: panel_degradation -->\nA panel that still produces some output but whose peak voltage stays well below its siblings'\nhas lost part of its string. When panel cells are wired two in series, losing one cell roughly\nhalves the panel's open-circuit voltage, so a peak near half of the bus voltage is a strong hint\nthat one series cell no longer contributes. Other causes are cracked or partially shorted cells,\ncoverglass or contamination damage, and increased series resistance in the harness.\n\nResponse: derate the panel in the power budget using its measured output, trend its sunlit peak\nvoltage over time to distinguish a sudden step (cell or interconnect failure) from a slow\ndecline (radiation or contamination), and keep monitoring for progression to an open circuit.\n\n",
+                  "title": "eps_fault_handbook"
+                },
+                {
+                  "allowed_actions": [
+                    "derate_panel"
+                  ],
+                  "chunk_id": "EPS-PANEL-DEGRADATION-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-PANEL-DEGRADATION",
+                  "end_char": 1557,
+                  "fault_type": "panel_degradation",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-PANEL-DEGRADATION",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.03009,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "panel_degradation",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 836,
+                  "text": "nel harness\nChecks before action: Trend the panel's sunlit peak voltage over time (sudden step vs. slow decline); Compare panel current at similar sun angles with the other panels\nOperator considerations: Derate the panel in the power budget; Keep monitoring for progression to open circuit\nExperiment action: derate_panel\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Solar panel output degraded"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          },
+          {
+            "arguments": {
+              "query": "EPS battery undervoltage"
+            },
+            "latency_ms": 3032.33,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-BATTERY-UNDERVOLTAGE-C000",
+                "NASA-SOA-2026-P0045-C000",
+                "EPS-BATTERY-UNDERVOLTAGE-C001",
+                "EPS-BATTERY-OVERCURRENT-CHARGE-C000",
+                "EPS-BATTERY-COLD-CHARGING-C000",
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-BATTERY-COLD-CHARGING",
+                "EPS-BATTERY-OVERCURRENT-CHARGE",
+                "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                "EPS-BATTERY-UNDERVOLTAGE"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [
+                    "shed_loads"
+                  ],
+                  "chunk_id": "EPS-BATTERY-UNDERVOLTAGE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-UNDERVOLTAGE",
+                  "end_char": 1057,
+                  "fault_type": "battery_undervoltage",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-UNDERVOLTAGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.033333,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_undervoltage",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Battery voltage below the operating margin (3.85 V for the 3S NiMH pack).\nControlled experiment SOP EPS-BATTERY-UNDERVOLTAGE. Supported experiment action: shed_loads. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Deep discharge from a high load during eclipse; Capacity fade of the NiMH cells; High internal resistance (voltage sag under load)\nChecks before action: Check for a concurrent discharge current spike (sag vs. low state of charge); Trend minimum eclipse voltage across captures\nOperator considerations: Reduce eclipse loads; review low-voltage safe-mode threshold\nExperiment action: shed_loads\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft.",
+                  "title": "Battery voltage low"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-SOA-2026-P0045-C000",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-SOA-2026",
+                  "end_char": 1036,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 45,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.025794,
+                  "revision": "2026",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 45",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf#page=45",
+                  "start_char": 0,
+                  "text": "28 \n \nNational Aeronautics and Space Administration \n3.0 Power \n3.1 Introduction \nThe electrical power system (EPS) is a major, fundamental subsystem that encompasses \nelectrical power generation, storage, and distribution, and typically accounts for a significant \nportion of spacecraft volume and mass. Power generation technologies include photovoltaic cells, \npanels, and arrays, and radioisotope or other radioisotope thermoelectric generators (RTGs) . \nPower storage is typically applied through batteries; either single-use primary batteries or \nrechargeable secondary batteries. Power management and distribution (PMAD) systems facilitate \npower control to spacecraft electrical loads and take a variety of forms that are often custom \ndesigned to meet specific mission requirements. EPS engineers frequently target a high specific \npower or power-to-mass ratio (Wh kg\u22121) when selecting power generation and storage \ntechnologies to minimize system mass. For nanosatellites, EPS volume is often the primary \ndesign constraint. \n",
+                  "title": "NASA State-of-the-Art Small Spacecraft Technology (2026)"
+                },
+                {
+                  "allowed_actions": [
+                    "shed_loads"
+                  ],
+                  "chunk_id": "EPS-BATTERY-UNDERVOLTAGE-C001",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-UNDERVOLTAGE",
+                  "end_char": 1328,
+                  "fault_type": "battery_undervoltage",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-UNDERVOLTAGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031778,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_undervoltage",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 877,
+                  "text": "ge safe-mode threshold\nExperiment action: shed_loads\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment. Missing data, uncertain cause or absent procedure support require escalation.",
+                  "title": "Battery voltage low"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-CHARGE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "end_char": 1035,
+                  "fault_type": "battery_overcurrent_charge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-CHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031281,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_charge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Charge current beyond what the NiMH pack should accept.\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-CHARGE. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Charge regulator failure; Battery current sensor (ACS722) offset or fault\nChecks before action: Check battery temperature and voltage at the same time\nOperator considerations: Limit charge current if the EPS allows it\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure.",
+                  "title": "Battery charge current above limit"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-BATTERY-COLD-CHARGING-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-COLD-CHARGING",
+                  "end_char": 1086,
+                  "fault_type": "battery_cold_charging",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-COLD-CHARGING",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.030579,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_cold_charging",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "NiMH cells should not be charged below about 0 \u00b0C.\nControlled experiment SOP EPS-BATTERY-COLD-CHARGING. Supported experiment action: monitor / escalate. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Cold battery after a long eclipse; heater off or failed\nChecks before action: Check battery heater status and battery temperature trend\nOperator considerations: Enable the battery heater or delay charging\nExperiment action: monitor / escalate\nAuthority and constraints: Team-authored controlled-experiment SOP. Obtain operator approval. Never execute on real spacecraft. Real recordings permit advisory output only. A detector fault label is a hypothesis, not proof of a component failure. Hardware panel failures are mitigated, never repaired by this experiment.",
+                  "title": "Battery charging below 0 \u00b0C"
+                },
+                {
+                  "allowed_actions": [
+                    "shed_loads"
+                  ],
+                  "chunk_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "end_char": 1058,
+                  "fault_type": "battery_overcurrent_discharge",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-BATTERY-OVERCURRENT-DISCHARGE",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.029911,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "battery_overcurrent_discharge",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "Battery discharge current well above the normal eclipse load (~250 mA). Repeating pulses at a regular interval usually come from a scheduled load.\n\nControlled experiment SOP EPS-BATTERY-OVERCURRENT-DISCHARGE. Supported experiment action: shed_loads. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: High-power load switched on (radio transmission, payload, heater); Single-event latch-up in a subsystem drawing excess current; Short or partial short on a distribution line\nChecks before action: Correlate the timing with the operations schedule (downlink, payload, mission mode); Check whether the battery voltage sags at the same time and recovers afterwards; Check whether the spike repeats at the same orbital phase in other captures\n",
+                  "title": "Battery discharge current spike"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          },
+          {
+            "arguments": {
+              "query": "EPS-OPS-UNKNOWN"
+            },
+            "latency_ms": 3083.14,
+            "result": {
+              "allowed_evidence_ids": [
+                "EPS-OPS-UNKNOWN-C000",
+                "NASA-SOA-2026-P0045-C000",
+                "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C000",
+                "EPS-PANEL-OPEN-CIRCUIT-C000",
+                "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                "NASA-SOA-2026-P0396-C001"
+              ],
+              "allowed_procedure_ids": [
+                "EPS-OPS-UNKNOWN",
+                "EPS-PANEL-OPEN-CIRCUIT"
+              ],
+              "chunks": [
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "EPS-OPS-UNKNOWN-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-OPS-UNKNOWN",
+                  "fault_type": "unknown",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-OPS-UNKNOWN",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 1.033333,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "abstention",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "Check channel validity and units first. Normal eclipse and rotating dark panels need no recovery action. Compare sensor failure, electrical fault and expected operations. If evidence is missing or competing explanations remain unresolved, diagnose unknown, issue no command and escalate. An unusual ML residual does not establish a physical root cause.",
+                  "title": "Insufficient evidence and normal-context verification"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-SOA-2026-P0045-C000",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-SOA-2026",
+                  "end_char": 1036,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 45,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032002,
+                  "revision": "2026",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 45",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf#page=45",
+                  "start_char": 0,
+                  "text": "28 \n \nNational Aeronautics and Space Administration \n3.0 Power \n3.1 Introduction \nThe electrical power system (EPS) is a major, fundamental subsystem that encompasses \nelectrical power generation, storage, and distribution, and typically accounts for a significant \nportion of spacecraft volume and mass. Power generation technologies include photovoltaic cells, \npanels, and arrays, and radioisotope or other radioisotope thermoelectric generators (RTGs) . \nPower storage is typically applied through batteries; either single-use primary batteries or \nrechargeable secondary batteries. Power management and distribution (PMAD) systems facilitate \npower control to spacecraft electrical loads and take a variety of forms that are often custom \ndesigned to meet specific mission requirements. EPS engineers frequently target a high specific \npower or power-to-mass ratio (Wh kg\u22121) when selecting power generation and storage \ntechnologies to minimize system mass. For nanosatellites, EPS volume is often the primary \ndesign constraint. \n",
+                  "title": "NASA State-of-the-Art Small Spacecraft Technology (2026)"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK-C000",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-EPS_FAULT_HANDBOOK",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.032787,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "---\ntitle: EPS fault-handling handbook (project notes)\nsource: EPS Guard project notes, written for this project from general small-spacecraft EPS practice. Not an external standard; verify against the mission's own procedures.\n---\n\n# EPS fault-handling handbook\n<!-- faults: all -->\n\nGeneral guidance for diagnosing and responding to electrical power system (EPS) faults on\nsmall satellites such as 1U CubeSats. Every recovery action on a real spacecraft must follow\nthe mission's approved procedures and be reviewed by the operations team before it is\ncommanded. Prefer reversible, low-risk actions first, and confirm each step with telemetry\nbefore the next one.\n\n## Solar panel produces no power\n<!-- faults: panel_open_circuit -->\nA panel whose voltage stays near zero for a whole sunlit period, while the other faces reach\nthe bus voltage, is not delivering power. Typical causes on body-mounted CubeSat panels are an\nopen circuit in the cell string (cracked interconnect, failed solder joint after thermal\n",
+                  "title": "eps_fault_handbook"
+                },
+                {
+                  "allowed_actions": [
+                    "derate_panel"
+                  ],
+                  "chunk_id": "EPS-PANEL-OPEN-CIRCUIT-C000",
+                  "content_hint": "source_text",
+                  "document_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "end_char": 844,
+                  "fault_type": "panel_open_circuit",
+                  "kind": "team_authored_procedure",
+                  "page": null,
+                  "procedure_id": "EPS-PANEL-OPEN-CIRCUIT",
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.031754,
+                  "revision": "eps-v2",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "panel_open_circuit",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "start_char": 0,
+                  "text": "The panel's voltage stays at ~0 V for a whole sunlit window while the other panels reach the bus voltage, so the panel is not delivering power.\n\nControlled experiment SOP EPS-PANEL-OPEN-CIRCUIT. Supported experiment action: derate_panel. For an inserted-fault experiment, a matching confirmed event and valid measured target channel are the eligibility evidence. State of charge, payload demand, attitude and charger status are unavailable and are not prerequisites for this bounded simulation. They may be needed for actual flight decisions, which this application cannot authorize.\nCompeting explanations: Broken cell interconnect, solder joint or harness/connector between panel and EPS; Failed blocking diode or panel input channel on the EPS board; Voltage-sense channel failure (check whether panel current and temperature still respond)\n",
+                  "title": "Solar panel produces no power (open circuit)"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT-C000",
+                  "content_hint": "source_text",
+                  "document_id": "BIRDS-NOTE-ECLIPSE_AND_ORBIT",
+                  "fault_type": null,
+                  "kind": "team_authored_reference",
+                  "page": null,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.03055,
+                  "revision": "contributed-v1",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "authored reference",
+                  "source_url": "https://github.com/BIRDSOpenSource/EPS_dataset",
+                  "text": "---\ntitle: Eclipses, beta angle and EPS behaviour (project notes)\nsource: EPS Guard project notes on orbital geometry, written for this project. Eclipse dates are well-known astronomical events; verify against a published eclipse catalogue.\n---\n\n# Eclipses, beta angle and EPS behaviour\n\n## Earth-shadow eclipses every orbit\n<!-- faults: extended_eclipse, no_eclipse_observed, battery_undervoltage, all -->\nIn low Earth orbit the satellite passes through Earth's shadow once per orbit. At about 400 km\nthe longest possible eclipse is roughly 36 minutes. How long the eclipse lasts depends on the\nbeta angle, the angle between the orbit plane and the Sun direction: near beta zero the eclipse\nis longest, and above a critical beta angle (about 70\u00b0 at this altitude) there is no eclipse at\nall for a few days. For a 51.6\u00b0 orbit the beta angle cycles over weeks, so short or absent\neclipses are a normal seasonal effect, not a fault. Panels reading dark for much longer than the\nlongest possible eclipse means the darkness is not an eclipse: suspect a generation or sensing\nfailure.\n\n",
+                  "title": "eclipse_and_orbit"
+                },
+                {
+                  "allowed_actions": [],
+                  "chunk_id": "NASA-SOA-2026-P0396-C001",
+                  "content_hint": "source_text",
+                  "document_id": "NASA-SOA-2026",
+                  "end_char": 1880,
+                  "fault_type": null,
+                  "kind": "engineering_reference",
+                  "page": 396,
+                  "procedure_id": null,
+                  "retrieval_method": "lexical",
+                  "retrieval_score": 0.030536,
+                  "revision": "2026",
+                  "score_type": "reciprocal_rank_fusion",
+                  "section": "PDF page 396",
+                  "source_url": "https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf#page=396",
+                  "start_char": 864,
+                  "text": "t its original mission control software into a modern suite called HELIX, a \nhighly integrated, end-to-end software platform for the entire mission lifecycle from flight software \ndevelopment, testing and simulation, to ground operations and end user insights and analytics. \nThe HELIX suite includes the HELIX Groundkit, an advanced ground software development \nplatform that assembles complete and bespoke ground software systems; HELIX Ops, the \nmission control environment designed to scale from single CubeSat missions to large multi-\nplatform constellations; and HELIX Flightkit, a modular flight software development environment, \ndesigned to create mission-specific flight software using configurable and pre-validated \ncomponents. Flightkit can reuse and adapt software packages developed for one mission for \nanother mission with different platforms or subsystems. This flexibility allows teams to respond \nrapidly to changing requirements by easily swapping functional elements in and out of the system. \n",
+                  "title": "NASA State-of-the-Art Small Spacecraft Technology (2026)"
+                }
+              ],
+              "embedding_model": null,
+              "retrieval_method": "lexical"
+            },
+            "tool": "search_procedures"
+          },
+          {
+            "arguments": {
+              "actions": [
+                "derate_panel"
+              ],
+              "target_channel": "mx_voltage_v"
+            },
+            "latency_ms": 0.16,
+            "result": {
+              "criterion": "Demo response compatibility only. Post-action prefix telemetry is rechecked after approval; no flight-command effectiveness is established.",
+              "effect": "mitigated",
+              "horizon_s": 1200,
+              "ready": true,
+              "simulation_only": true
+            },
+            "tool": "final_independent_preview"
+          }
+        ],
+        "validation": {
+          "approval_required": true,
+          "policy_version": "birds-eps-policy-v2",
+          "simulation_only": true,
+          "valid": true,
+          "violations": []
+        }
+      },
+      "investigation_success": true,
+      "latency_ms": 15349.44,
+      "mode": "deepagents",
+      "outcome": "mitigated",
+      "response_verification": {
+        "active_events_final_window": 2,
+        "at_s": 2460.0,
+        "detector_clear": false,
+        "effect": "mitigated",
+        "fault_repair_claimed": false,
+        "meaning": "Power-budget mitigation acknowledged; faulty readings persist.",
+        "ml_clear_final_window": false,
+        "simulation_only": true,
+        "verified_window_s": 180
+      },
+      "task_success": true
+    }
+  ],
+  "run_id": "60d7244984f37f58a17b3f71",
+  "scope": "single",
+  "status": "complete",
+  "summary": {
+    "attempted": 1,
+    "completed": 1,
+    "errors": 0,
+    "estimated_cost_usd": null,
+    "investigation_passed": 1,
+    "passed": 1,
+    "planned": 1,
+    "status": "complete",
+    "task_success_rate": 1.0,
+    "token_usage": {
+      "input_tokens": 12438,
+      "output_tokens": 841
+    },
+    "unattempted": 0,
+    "usage_unknown_trials": 0
+  },
+  "updated_utc": "2026-12-01T13:36:04.367545+00:00"
+}

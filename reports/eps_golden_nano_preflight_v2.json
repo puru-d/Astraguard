@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01",
+  "provider": "qgenie-api.qualcomm.com",
+  "model": "azure::gpt-5.4-nano",
+  "reasoning_effort": "none",
+  "model_listing_access_verified": true,
+  "responses_api_connectivity_verified": true,
+  "preflight_chat_usage": {"input_tokens": 9, "output_tokens": 6},
+  "strict_schema_and_tools_verified": false,
+  "note": "Minimal connectivity preflight only; schema and tool compatibility must be established by actual evaluation trials. No inference rate-limit or independent quota guarantee.",
+  "credentials_exported": false
+}
