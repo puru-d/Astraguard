@@ -117,9 +117,17 @@ case. Human review and the 78 panel target-evidence questions remain pending.
 
 ## Run locally
 
-Use Python 3.11+ and the locked dependencies. Evaluation workers require Linux
-(`fcntl.flock`, inherited file descriptors and `/proc`). Other platforms may
-browse saved results but cannot execute golden workers.
+Use Python 3.11+ and the locked dependencies. Evaluation workers support Linux
+and macOS using `fcntl.flock` and inherited file descriptors. On Apple Silicon,
+the checked-in macOS input digest list records 34 locally reproduced prefixes
+whose measured evidence checks passed. A listed digest is accepted only for
+its exact canonical case ID and original digest. Reports include the actual
+observed input digest. The canonical input manifest remains the reference for
+other platforms. Compare platform-specific scores as separate runs. Exact replay-prefix
+checks still apply on both platforms. If a platform produces a different prefix
+hash, offline Rules records an execution error for that case and continues
+with the remaining cases. Runs that use paid services require all requested
+prefixes to match before submission. Other platforms can browse saved reports.
 
 ```bash
 # Rebuild stage manifests from the canonical active v2 definitions, offline.

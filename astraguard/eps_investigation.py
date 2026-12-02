@@ -135,7 +135,8 @@ def rules_plan(tools):
         'Insufficient evidence; escalate.' if cause=='unknown' else 'No confirmed EPS fault in the observed prefix; monitor.'),
         hypotheses=[EPSHypothesis(cause=cause,supporting_evidence=event.get('evidence',[])[:6],
             contradicting_evidence=['Detector labels are evidence candidates; sensor or operating-mode explanations require review.'])],
-        procedure_ids=actual,evidence_ids=list(tools.retrieved),actions=actions,target_channel=channel,
+        procedure_ids=actual,evidence_ids=list(tools.retrieved),actions=actions,
+        target_channel=channel if actions else None,
         escalation_required=escalation,missing_evidence=missing)
 
 def _chat_client(**options):

@@ -12,6 +12,7 @@ import hashlib
 import importlib.metadata
 import json
 import os
+import platform
 from pathlib import Path
 import sqlite3
 import sys
@@ -23,7 +24,7 @@ from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict
 
 from .config import ROOT, REPORT_DIR
-from .eps_golden import PROTOCOL, digest, load_manifest, score_response, summarize, validate_case
+from .eps_golden import MAC_PREFIXES, PROTOCOL, ReplayPrefixMismatch, digest, load_manifest, score_response, summarize, validate_case
 from .eps_golden_catalog import STATUS_FILE, manifest_path, require_active
 from scripts.build_eps_golden import atomic_json
 
@@ -35,8 +36,8 @@ class EvaluationSourceChanged(RuntimeError):
 
 
 def require_execution_platform():
-    if sys.platform != 'linux' or fcntl is None:
-        raise RuntimeError('EPS golden execution requires Linux with fcntl locks and /proc process tracking; report browsing remains available')
+    if sys.platform not in ('linux', 'darwin') or fcntl is None:
+        raise RuntimeError('EPS golden execution requires Linux or macOS with fcntl locks; report browsing remains available')
 
 
 class EvaluationProfile(BaseModel):
@@ -65,7 +66,7 @@ def run_case(case, mode, profile):
     from .eps_service import EPSIncidentService
     from .store import Store
     start = time.perf_counter()
-    validate_case(case, EPSReplay(case.config.model_dump()))
+    observed_sha256 = validate_case(case, EPSReplay(case.config.model_dump()))
     with tempfile.TemporaryDirectory(prefix='astraguard-eps-eval-') as directory, tracing_context(enabled=False):
         service = EPSIncidentService(Store(Path(directory) / 'evaluation.sqlite'),
             retrieval_method=profile.retrieval_method, allow_retrieval_fallback=False)
@@ -76,6 +77,7 @@ def run_case(case, mode, profile):
         final = operator_decision(service, record)
         scored = score_response(case.expected, event, investigation, final['status'])
         return {'case_id':case.case_id, 'mode':mode, 'input_sha256':case.input_sha256,
+                'observed_input_sha256':observed_sha256,
                 **scored, 'error_type':None, 'outcome':final['status'],
                 'response_verification':final.get('outcome'), 'investigation':investigation,
                 'detection':{k:v for k,v in event.items() if k not in ('point_flags', 'incidents')},
@@ -196,6 +198,8 @@ def provenance(profile, mode):
         'scripts/build_eps_golden.py', 'scripts/evaluate_eps_golden.py', 'scripts/evaluate_eps_staged.py',
         'astraguard/golden_suite.py',
         'requirements.lock.txt', 'knowledge/eps/retrieval_config.json'))
+    if sys.platform == 'darwin' and platform.machine() == 'arm64':
+        paths.add(ROOT / 'benchmarks' / MAC_PREFIXES.name)
     if profile.retrieval_method != 'lexical':
         paths.update((ROOT / 'knowledge/eps/embeddings').glob('*'))
     return {**profile.model_dump(), 'mode':mode,
@@ -206,7 +210,8 @@ def provenance(profile, mode):
         'embedding_endpoint_sha256':digest(os.getenv('OPENAI_BASE_URL') or 'https://api.openai.com/v1') if profile.retrieval_method != 'lexical' else None,
         'budgets':{'max_output_tokens':3000, 'timeout_s':60, 'max_retries':1,
                    'agent_model_calls':8, 'recursion_limit':24, 'policy_revisions':1},
-        'tracing_enabled':False}
+        'tracing_enabled':False, 'replay_platform':sys.platform,
+        'replay_architecture':platform.machine()}
 
 
 def run_identity(manifest_sha256, mode, case_ids, provenance_data, nonce=''):
@@ -294,7 +299,13 @@ def evaluate(name, mode='rules', profile=None, *, paid=False, case_id=None,
     # Validate the entire requested scope before submitting any provider work.
     from .eps_backend import EPSReplay
     for case in cases:
-        validate_case(case, EPSReplay(case.config.model_dump()))
+        try:
+            validate_case(case, EPSReplay(case.config.model_dump()))
+        except ReplayPrefixMismatch:
+            if mode != 'rules' or profile.retrieval_method != 'lexical':
+                raise
+            # Offline Rules can still score the rest of the batch. The trial rechecks
+            # this prefix and journals the mismatch as an error before investigation.
     inputs = provenance(profile, mode)
     checksum = hashlib.sha256(path.read_bytes()).hexdigest()
     run_id = run_identity(checksum, mode, [c.case_id for c in cases], inputs, nonce)
