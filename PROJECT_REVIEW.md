@@ -1,5 +1,7 @@
 # AstraGuard AI: project review and two-week delivery plan
 
+> **Historical planning document (12 November 2026).** The implementation and deadline statements below describe that date, not the submitted application. For the current code, verified evidence and remaining submission work, read [README.md](README.md) and [the submission review](docs/SUBMISSION_REVIEW.md).
+
 Reviewed: 12 November 2026. Planning target: 26 November 2026, based on Puru's statement that the presentation is in two weeks; the exact institutional deadline is not yet confirmed.
 
 ## 1. The project in plain English

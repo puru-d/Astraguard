@@ -63,6 +63,8 @@ class EPSIncidentService:
         result=investigate(replay,replay.detect(),mode)
         with self.lock:
             record=self.store.get(incident_id)
+            if record['status'] in COMPLETED:
+                raise Conflict('Incident completed during investigation; result discarded')
             if record['state_version']!=version or (record.get('investigation') or {}).get('plan_id')!=previous:
                 raise Conflict('Incident changed during investigation; result discarded')
             result.update(plan_id=uuid4().hex,state_version=version)

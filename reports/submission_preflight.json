@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "checks": [
+    "saved_detector_integrity",
+    "semantic_index_integrity",
+    "website_and_recording_catalog",
+    "cited_plan_approval_mitigation_and_duplicate_rejection",
+    "control_review_and_resume",
+    "ambiguous_review_and_resume",
+    "original_recording_advisory_only",
+    "missing_key_and_invalid_input_fail_explicitly",
+    "read_only_saved_evaluation_available"
+  ],
+  "paid_calls": 0,
+  "embedding_model": "text-embedding-3-small",
+  "note": "Offline software/artifact preflight, not an agent benchmark or visual browser test.",
+  "checkout_check": {
+    "tracked_files_only": true,
+    "personal_dotenv": false,
+    "existing_runtime_state": false,
+    "dependency_environment": "Existing verified Python 3.13 environment; no fresh dependency installation."
+  }
+}

@@ -83,7 +83,7 @@ A correct diagnosis plus escalation is not a completed actionable recovery. Thes
 
 `tests/` checks causal input boundaries, actual ML invocation, source/target applicability, hidden-label exclusion, citation validation, stale/replayed approval, persistence, API behavior, tracing payloads and embedding/cache integrity. Offline fixtures prevent tests from exporting traces or requiring service keys.
 
-The six JavaScript replay tests use the shipped UI with a fake API/clock to check request serialization, pause during an in-flight update, investigation/approval freezing, end-of-recording, request errors and tab visibility. They do not replace interactive browser visual QA. HTTP checks and JavaScript syntax/DOM checks passed; the supported browser connection and Docker daemon were unavailable for the corresponding visual/image-build checks.
+The 18 JavaScript tests use the shipped UI with a fake API/clock to check replay serialization, six speeds, investigation/approval/review freezing, recommendation-source display, end-of-recording, request errors, tab visibility and read-only saved-report navigation. They do not replace interactive browser visual QA. HTTP checks and JavaScript syntax/DOM checks passed; the supported browser connection and Docker daemon were unavailable for the corresponding visual/image-build checks.
 
 For exact commands and verification history, see [EPS_VALIDATION.md](EPS_VALIDATION.md). For the timed presentation and claims to defend, see [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md).
 
@@ -93,7 +93,7 @@ The **Golden Set & Report** tab presents the colleague's preserved 385-case suit
 with 1,155 selected mode results and 1,589 actual attempts including error-only
 retries. Rules passed 337/385, RAG 263/385 and Deep Agents 127/385. These are strict
 lexical, mixed-model, v3-reference-investigator results; they are separate from
-the unchanged live semantic-retrieval investigator and earlier evaluations above.
+the live semantic-retrieval investigator (currently prompt v2.1) and earlier evaluations above.
 Reference labels remain pending human review, and 115 expected-unknown cases
 were excluded. No fresh benchmark run was made for this integration.
 

@@ -33,7 +33,7 @@ This wording distinguishes real recordings from injected failures and simulated 
 
 1. Start the server beforehand and check `/api/health`. Confirm the intended model, retrieval mode and optional tracing configuration. A cloud trace from an earlier session does not prove the current server is configured.
 2. Open Operations. Choose **Dead solar panel**, **TSURU_2021-04-20**, seed **42**. Start replay and pause promptly if explaining the exact initial thirty-minute snapshot.
-3. Show a panel-voltage chart and a few real measurements. Explain that playback uses recorded sample time, approximately one sample per update, and that fault modifications are deliberate experiment inputs.
+3. Show a panel-voltage chart and a few real measurements. Explain that playback uses recorded sample time: at 1×, one sample interval per update; 2× through 20× receive more intervals while preserving every sample. Fault modifications are deliberate experiment inputs. See [fixed-input alert timings](DEMO_TIMINGS.md).
 4. Point to the latest ML score and the rule evidence separately. The ML number measures unusual relationships; a rule supplies a specific candidate. Do not call the score a failure probability.
 5. Investigate with deterministic mode first for a reliable complete local example. Show a supporting observation, the actual `search_procedures` query and a cited chunk. Explain the team SOP versus NASA-reference distinction.
 6. Inspect policy and preview, enter the operator name and approve. Panel derating leaves failed-panel readings unchanged; report **mitigated**, not repaired.
@@ -51,7 +51,7 @@ Battery-undervoltage recovery is an optional alternate demo, requiring replay to
 | 94.0% recall, 99.7% event precision, 2.4% benign-run alarms | Injected batch detector benchmark, rules + ML hybrid |
 | 16/19 fault recall, 17/25 first-alert diagnosis | Small chronological workflow probe, including retained early/generic failures |
 | Semantic 32/35 versus lexical 24/35 hit@6 | Held-out query wording in a team-authored retrieval benchmark; not answer accuracy |
-| 49 Python / 6 JavaScript tests | Software behavior checks; not statistical evidence of spacecraft safety |
+| 70 Python / 18 JavaScript tests | Software behavior checks; not statistical evidence of spacecraft safety |
 
 The original eleven retrieval probes were wiring checks. The 52-query comparison adds paraphrases and source-passage targets, but judgments remain incomplete. Only two of four held-out reference-passage questions were hits for semantic retrieval. Keeping this limitation visible strengthens the evaluation's credibility.
 

@@ -4,6 +4,8 @@ AstraGuard replays public BIRDS CubeSat electrical-power recordings, detects abn
 
 **Current application:** BIRDS EPS v2 with semantic retrieval v3. **All responses are controlled simulations.** Original recordings support advisory investigation only. The earlier Aurora simulator, NASA SMAP/MSL pilot and their results are preserved as [legacy experiments](docs/LEGACY_README.md).
 
+For the final evidence-to-requirements mapping, remaining deliverables and offline reviewer commands, see [submission review](docs/SUBMISSION_REVIEW.md). A quick check after setup is `.venv/bin/python -m scripts.check_submission`; it uses no API credits and does not run the benchmark.
+
 ## Start from a fresh clone
 
 Python **3.13** is the verified runtime; the system's default `python3` may be older. Git LFS is needed for the original presentation recordings and submission archive. The commands below target macOS/Linux.

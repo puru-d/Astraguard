@@ -67,6 +67,30 @@ def test_actionable_plan_requires_execution_decision_not_acknowledgement(service
     with pytest.raises(Conflict):service.acknowledge(record['id'],review_request(record))
     assert service.store.get(record['id'])['executions']==[]
 
+def test_late_investigation_cannot_reopen_a_rejected_incident(service,monkeypatch):
+    from astraguard import eps_service
+    record=service.create(config('open_circuit'))
+    pending=service.investigate(record['id'],'rules')
+    original=eps_service.investigate
+
+    def reject_while_investigating(replay,event,mode):
+        # Model calls happen outside the service lock. Simulate the operator
+        # rejecting the existing plan while a replacement request is in flight.
+        service.decide(record['id'],{
+            'plan_id':pending['investigation']['plan_id'],
+            'state_version':pending['state_version'],
+            'operator':'reviewer','decision':'reject'})
+        return original(replay,event,mode)
+
+    monkeypatch.setattr(eps_service,'investigate',reject_while_investigating)
+    with pytest.raises(Conflict,match='completed during investigation'):
+        service.investigate(record['id'],'rules')
+    saved=service.store.get(record['id'])
+    assert saved['status']=='rejected' and saved['executions']==[]
+    assert saved['investigation']['plan_id']==pending['investigation']['plan_id']
+    assert saved['approval']['decision']=='reject'
+
+
 def test_real_recording_acknowledgement_remains_advisory(service):
     record=service.create({**config('real'),'source_id':'RAAVANA_2021-02-13'})
     record=service.investigate(record['id'],'rules')

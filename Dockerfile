@@ -13,6 +13,7 @@ COPY knowledge ./knowledge
 COPY models ./models
 COPY reports ./reports
 COPY benchmarks ./benchmarks
+COPY evaluation ./evaluation
 COPY web ./web
 RUN pip install --no-deps --no-build-isolation -e . && useradd --create-home appuser && mkdir -p /app/data/runtime && chown -R appuser:appuser /app
 USER appuser
