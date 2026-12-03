@@ -34,6 +34,20 @@ class EvaluationRequest(BaseModel):
 
 
 def process_start(pid):
+    if sys.platform == 'darwin':
+        # This timestamp is audit metadata. Worker exclusion and recovery use flock.
+        try:
+            status = subprocess.run(
+                ['/bin/ps', '-p', str(pid), '-o', 'stat=', '-o', 'lstart='],
+                capture_output=True, text=True, timeout=2, check=False,
+                env={**os.environ, 'LC_ALL':'C'},
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        fields = status.stdout.split(maxsplit=1)
+        if status.returncode == 0 and len(fields) == 2 and not fields[0].startswith('Z'):
+            return fields[1].strip()
+        return None
     try:
         # After the command's closing parenthesis, starttime is field 20.
         fields = Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()
