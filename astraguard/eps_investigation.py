@@ -205,9 +205,14 @@ def live_plan(tools, mode):
         """Search EPS SOPs, project procedures and references; retain exact citation IDs."""
         return tools.retrieve(query)
     @tool
-    def preview_response(diagnosis:str,action:str,target_channel:str,procedure_ids:list[str]) -> dict:
-        """Check a retrieved SOP and preview a single experiment action; no execution."""
-        return tools.preview(diagnosis,action,target_channel,procedure_ids)
+    def preview_response(diagnosis:str,action:str,target_channel:str) -> dict:
+        """Preview an experiment action using the retrieved EPS SOP for the diagnosis. Search first."""
+        expected_id = 'EPS-' + diagnosis.upper().replace('_', '-')
+        procedure_ids = [expected_id] if any(
+            chunk.get('procedure_id') == expected_id for chunk in tools.retrieved.values()
+        ) else []
+        result = tools.preview(diagnosis,action,target_channel,procedure_ids)
+        return {**result, 'procedure_ids': procedure_ids}
     register_harness_profile('openai:'+name,HarnessProfile(general_purpose_subagent=GeneralPurposeSubagentProfile(enabled=False),
         excluded_tools=frozenset({'ls','read_file','write_file','edit_file','glob','grep','execute'})))
     agent=create_deep_agent(model=model,tools=[get_current_telemetry,get_telemetry_trends,get_detector_evidence,
