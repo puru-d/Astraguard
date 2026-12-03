@@ -3,3 +3,12 @@
 /* EPS replay controls and evidence views. */
 .scenario-bar{flex-wrap:wrap}.scenario-bar label{min-width:160px}.scenario-bar label:nth-child(2){flex:1;max-width:350px}.scenario-bar label:nth-child(3){min-width:80px}#scenario,#source{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:540px;overflow:auto;font-size:11px;line-height:1.6}.history-item{display:flex;justify-content:space-between;gap:20px;width:100%;padding:14px;background:var(--panel);color:var(--ink);border:1px solid var(--border);margin:5px 0;text-align:left}.investigation-panel label{margin:20px 0}.investigation-panel select{width:100%}.detector-word{text-transform:capitalize}.panel label input{width:100%}#knowledge-query{margin-bottom:12px}#power-chart{width:100%;height:270px}.procedure-item{overflow-wrap:anywhere}@media(max-width:760px){.scenario-bar label:nth-child(2){max-width:none;flex-basis:100%}.sim-badge{max-width:160px;text-align:center}.nav{width:auto;flex:1}.metrics strong.detector-word{font-size:22px}}
 .replay-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0}.replay-controls [role=status]{font-size:12px;line-height:1.6;flex:1;min-width:180px}
+
+/* Saved evaluation is read-only and loads separately from operational telemetry. */
+.saved-links{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.saved-links a{display:inline-block;text-decoration:none}#saved-report-frame{width:100%;height:760px;border:1px solid var(--border);margin-top:16px;background:white}#saved-case-select{width:100%;max-width:100%}#saved-evaluation-summary table{margin:16px 0}#saved-evaluation-limitations{color:var(--muted);font-size:12px;line-height:1.7}#saved-evaluation [hidden]{display:none!important}
+
+.replay-speed{display:flex;align-items:center;gap:5px}.replay-speed>span{font-size:10px;color:var(--muted);margin-right:4px}.replay-speed button{min-width:42px;padding:9px 12px}.replay-speed button[aria-pressed=true]{background:var(--amber);color:var(--bg);border-color:var(--amber)}
+
+.replay-speed{flex-wrap:wrap;max-width:100%}
+
+#report-review-controls{border-top:1px solid var(--border);margin-top:18px;padding-top:14px}#report-review-controls input{width:100%}#acknowledge{margin-top:12px}.recommendation-source{border-left:2px solid var(--amber);padding:0 12px;margin:16px 0}.recommendation-source small{overflow-wrap:anywhere}.recommendation-source blockquote{margin:10px 0;white-space:pre-wrap;max-height:280px;overflow:auto;font-size:12px;line-height:1.6}

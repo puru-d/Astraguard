@@ -1,6 +1,6 @@
 """EPS contracts: measured channels, evidence references and bounded demo actions."""
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .schemas import DecisionRequest, InvestigateRequest
 
 Cause = Literal['panel_open_circuit', 'panel_degradation', 'stuck_sensor',
@@ -20,6 +20,12 @@ class EPSHypothesis(BaseModel):
     supporting_evidence: list[str]
     contradicting_evidence: list[str]
 
+class EPSRecommendationBasis(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    procedure_id: str = Field(description='Exact retrieved team-authored SOP procedure_id.')
+    chunk_id: str = Field(description='Exact retrieved and cited chunk_id belonging to that SOP.')
+    explanation: str = Field(min_length=1, description='How this passage supports the proposed action, monitoring or escalation; distinguish interpretation from explicit instructions.')
+
 class EPSPlan(BaseModel):
     model_config = ConfigDict(extra='forbid')
     diagnosis: Cause
@@ -31,6 +37,22 @@ class EPSPlan(BaseModel):
     target_channel: str | None = None
     escalation_required: bool
     missing_evidence: list[str]
+    recommendation_basis: list[EPSRecommendationBasis] = Field(default_factory=list, max_length=5,
+        description='Explain the recommendation using at least one retrieved SOP and its cited chunk. Required for new reports, including monitoring and escalation. Default supports reading older saved plans.')
+
+class AcknowledgeRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    plan_id: str = Field(min_length=1)
+    state_version: int = Field(ge=1)
+    reviewer: str = Field(min_length=1,max_length=80)
+
+    @field_validator('reviewer')
+    @classmethod
+    def reviewer_not_blank(cls,value):
+        value=value.strip()
+        if not value:
+            raise ValueError('Reviewer name cannot be blank')
+        return value
 
 class EPSCreate(BaseModel):
     model_config = ConfigDict(extra='forbid')

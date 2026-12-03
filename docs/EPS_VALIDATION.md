@@ -6,16 +6,18 @@ This record separates the current software checks from versioned experiment arti
 
 | Check | Recorded outcome | Scope |
 |---|---|---|
-| `python -m pytest tests -q` | **49 passed** | Original workflow plus EPS, observability and embedding/retrieval tests |
-| `node --test tests/replay_controls.test.cjs` | **6 passed** | Shipped browser logic with a fake API/clock |
-| JavaScript syntax and DOM IDs | Passed; **48 referenced IDs** present | Source-level UI checks |
+| `python -m pytest tests -q` | **69 passed** | Original workflow, saved-report boundaries, accelerated-prefix equivalence and shared approval gate for mocked external proposals |
+| `node --test tests/replay_controls.test.cjs tests/saved_evaluation.test.cjs` | **18 passed** | Replay/speed, acknowledgement, source escaping and saved-tab/navigation checks |
+| JavaScript syntax and DOM IDs | Passed; Static references and six generated speed-control IDs present, no duplicates | Source-level UI checks |
 | Local HTTP API | Passed | Homepage/assets, configuration, recording/procedure/results endpoints, three retrieval modes and invalid-mode handling |
 | Detector/index/source checksums | Passed | Artifact integrity and frozen benchmark identities |
 | Secret-value checks | Passed | Credentials excluded from source, reports and browser assets; `.env` ignored |
 
 Python tests cover actual ML invocation in prefix replay, raw-sensor cleaning, future-reading independence, hidden-label exclusion, no primary-path Aurora detector, operator/stale-state protection, citation/action/target applicability, persistence and API contracts. Embedding tests cover normalization/cache reuse, corrupted dimensions, stale corpus/checksums, chunk-order mismatches, explicit fallback, source provenance and correct retrieval-metric denominators. Tests force offline service defaults; they do not require real keys.
 
-Replay tests check automatic startup, sample-interval requests and state versions, serialized updates, pause during a pending update, investigation/approval freezing, end-of-recording, request failure and hidden-tab behavior. They do not provide interactive browser visual assurance.
+Replay tests check automatic startup, sample-interval requests and state versions, serialized updates, pause during a pending update, investigation/approval freezing, end-of-recording, request failure and hidden-tab behavior. They also check 2×/3×/5×/10×/20× prefix sizes, one outstanding timer, speed changes while paused/awaiting approval, disabled changes during an in-flight update and stopping at the recording end. They do not provide interactive browser visual assurance.
+
+The read-only Golden Set & Report integration also checks lazy loading, GET-only requests, escaped metadata, obsolete-case response rejection and navigation pausing replay. `python evaluation/verify_saved.py` verified hashes, 385 unique cases, 1,155 rescored selected results and 1,589 total recorded attempts, without rerunning a benchmark or making paid calls. The reference evaluator is included under `evaluation/reference/` and is not imported by the running application. At that integration step the live source was unchanged; the subsequent v2.1 human-review change is documented below. Detector, retrieval and fault-injection behavior remains unchanged. See [evaluation instructions and limits](../evaluation/README.md).
 
 The contributed detector/core suite separately recorded **117 passing tests** with:
 
@@ -67,3 +69,11 @@ The initial citation failures and intermediate conservative proposals remain in 
 Source PDF pages were rendered and visually checked. Interactive browser/responsive QA remains unavailable through the supported browser connection. Docker configuration is supplied, but its image build is unverified because the local daemon was unavailable. No hosted live EPS backend was published; the separate static explorer remains the earlier recorded Aurora experiment.
 
 All response effects are simulated. Panel derating acknowledges persistent faulty readings. Other supported inserted responses use an idealized decay toward a clean counterfactual, followed by recent detector checks and clear ML flags throughout the final 180 seconds. No physical repair or real command effectiveness is established.
+
+The accelerated replay Python check confirms that a 30-second advance retains the same samples and detector evidence as three 10-second advances. Mocked external proposals exercise real retrieval, policy, operator approval and mitigation in both RAG and Deep Agents modes; this verifies the common gate, not the behavior of a fresh paid model call. No investigation prompt or safety rule was changed for speed controls.
+
+Presentation speed extension: 5×/10×/20× deliver 50/100/200 recorded seconds per update for a 10-second source. Accelerated-prefix equivalence checks cover 30, 50, 100 and 200 seconds; all underlying samples and detector evidence are retained. The offline [demo timing guide](DEMO_TIMINGS.md) covers every dropdown experiment with fixed inputs and preserves no-alert/false-alarm cases. This timing scan is rehearsal data, not a rerun of the saved golden evaluation.
+
+## Human review and source explanation v2.1
+
+The current 69 Python and 18 JavaScript checks cover named report acknowledgement, replay hold, no execution from acknowledgement, stale/duplicate review rejection, invalid proposal preservation, advisory recordings and actual retrieved SOP/chunk linkage. New investigations require a linked recommendation rationale; older saved plans remain readable. Live OpenAI smoke evidence is in `reports/human_review_live_smoke_v21.json`: RAG degradation reached awaiting_approval; RAG control and Deep Agents missing-data reports escalated and were acknowledged without execution. The normal-control escalation is retained as a model-quality limitation. No action was approved in those checks and no benchmark was rerun. The frozen reference evaluation is unchanged. See [human-review details](HUMAN_REVIEW.md).

@@ -5,14 +5,16 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from .config import ROOT
-from .eps_schemas import EPSCreate, AdvanceRequest, InvestigateRequest, DecisionRequest
+from .eps_schemas import EPSCreate, AdvanceRequest, InvestigateRequest, DecisionRequest, AcknowledgeRequest
 from .eps_service import EPSIncidentService, Conflict
 from .eps_backend import catalog, MODEL_DIR
 from .eps_knowledge import corpus, search, DIRECTORY, retrieval_status
 from .observability import tracing_status
+from .saved_evaluation import router as saved_evaluation_router
 
 app=FastAPI(title='AstraGuard EPS',version='2.0.0',description='BIRDS recorded telemetry, causal hybrid detection and operator-reviewed investigation')
 service=EPSIncidentService()
+app.include_router(saved_evaluation_router)
 
 @app.exception_handler(KeyError)
 async def missing(request,error):
@@ -85,6 +87,10 @@ def investigate(incident_id:str,request:InvestigateRequest):
 
 @app.post('/api/incidents/{incident_id}/decision')
 def decide(incident_id:str,request:DecisionRequest): return service.decide(incident_id,request.model_dump())
+
+@app.post('/api/incidents/{incident_id}/acknowledge')
+def acknowledge(incident_id:str,request:AcknowledgeRequest):
+    return service.acknowledge(incident_id,request.model_dump())
 
 @app.get('/')
 def home(): return FileResponse(ROOT/'web/index.html')

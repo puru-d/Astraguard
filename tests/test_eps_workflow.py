@@ -123,6 +123,30 @@ def test_preview_is_readonly():
     replay.preview(['derate_panel'],'px_voltage_v')
     assert replay.t==t and replay.observe()==before and replay.executions==[]
 
+@pytest.mark.parametrize('seconds',[30,50,100,200])
+def test_fast_replay_preserves_all_received_samples_and_detector_evidence(seconds):
+    slow=EPSReplay(config()); fast=EPSReplay(config())
+    initial_samples=len(slow.frame())
+    for _ in range(seconds//10): slow.step(10)
+    fast.step(seconds)
+    assert len(fast.frame())==initial_samples+seconds//10
+    pd.testing.assert_frame_equal(slow.frame(),fast.frame())
+    assert slow.detect()==fast.detect()
+
+@pytest.mark.parametrize('mode',['rag','deepagents'])
+def test_valid_external_proposals_reach_the_same_operator_gate(service,monkeypatch,mode):
+    from astraguard import eps_investigation
+    # Stand in for the external model only; use real retrieval, policy, approval
+    # and response verification. This is not a claim about live LLM behavior.
+    monkeypatch.setattr(eps_investigation,'live_plan',
+        lambda tools,selected_mode:(eps_investigation.rules_plan(tools),[],'mock-external-model'))
+    record=service.create(config());record=service.investigate(record['id'],mode)
+    assert record['status']=='awaiting_approval' and record['executions']==[]
+    assert record['investigation']['mode']==mode
+    final=service.decide(record['id'],{'plan_id':record['investigation']['plan_id'],
+        'state_version':record['state_version'],'decision':'approve','operator':'reviewer'})
+    assert final['status']=='mitigated' and len(final['executions'])==1
+
 def test_primary_pipeline_never_loads_aurora_detector(monkeypatch):
     import astraguard.detection
     def forbidden(): raise AssertionError('Legacy model must not run in EPS pipeline')

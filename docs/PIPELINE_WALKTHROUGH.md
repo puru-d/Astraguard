@@ -102,3 +102,7 @@ Real recordings permit advisory output only. The application exposes no executio
 | Independent policy and approval | `astraguard/eps_safety.py`, `eps_service.py` |
 | Browser playback and chart | `web/app.js` |
 | Optional cloud spans | `astraguard/observability.py` |
+
+## Human review of non-executable recommendations
+
+Current v2.1 reports also contain a structured SOP/chunk rationale. The UI displays the actual retrieved document title and passage alongside the investigator's interpretation. A monitoring, escalation or blocked report requires a named acknowledgement before replay resumes; this never approves or executes a response. Acknowledgement and action approval are separate, plan/version-bound audit events. See [human review](HUMAN_REVIEW.md).

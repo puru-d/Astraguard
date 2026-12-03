@@ -1,0 +1,281 @@
+{
+  "protocol": "fixed-input-demo-timing-v1",
+  "initial_time_s": 1800,
+  "requested_default_source": "TSURU_2021-04-20",
+  "seed": 42,
+  "model_sha256": "80d73d9f90ff4c97b212ec71c5094154bbd64cf0ba7b635ca2cafe3968cb0cd0",
+  "notes": [
+    "Times depend on recording, seed, detector and sample interval.",
+    "Times start at the UI initial 30-minute prefix, not at physical fault onset.",
+    "First general alert and first intended-fault label are separate.",
+    "A benign-control alert is a false alarm; missing evidence is an abstention.",
+    "Higher replay speeds can display the first alert at a later update boundary.",
+    "No LLM, retrieval, approval or response simulation was run."
+  ],
+  "cases": [
+    {
+      "scenario": "open_circuit",
+      "label": "Dead solar panel",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "panel_open_circuit"
+      ],
+      "expected_fault": "panel_open_circuit",
+      "first_expected_fault_s": 1800,
+      "first_expected_fault_clock": "T+30:00",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "degradation",
+      "label": "Degraded solar panel",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "panel_degradation"
+      ],
+      "expected_fault": "panel_degradation",
+      "first_expected_fault_s": 1800,
+      "first_expected_fault_clock": "T+30:00",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "stuck_sensor",
+      "label": "Frozen measurement",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 4860,
+      "first_alert_clock": "T+81:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "stuck_sensor"
+      ],
+      "expected_fault": "stuck_sensor",
+      "first_expected_fault_s": 4860,
+      "first_expected_fault_clock": "T+81:00",
+      "first_visible_at_20x_s": 5000,
+      "first_visible_at_20x_clock": "T+83:20",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "panel_overheat",
+      "label": "Panel overheating",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "panel_over_temperature"
+      ],
+      "expected_fault": "panel_over_temperature",
+      "first_expected_fault_s": 1800,
+      "first_expected_fault_clock": "T+30:00",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "overcurrent_pulses",
+      "label": "Battery current spikes",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1900,
+      "first_alert_clock": "T+31:40",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "battery_overcurrent_discharge"
+      ],
+      "expected_fault": "battery_overcurrent_discharge",
+      "first_expected_fault_s": 1900,
+      "first_expected_fault_clock": "T+31:40",
+      "first_visible_at_20x_s": 2000,
+      "first_visible_at_20x_clock": "T+33:20",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "charge_path_fault",
+      "label": "Battery not charging",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "charge_path_fault"
+      ],
+      "expected_fault": "charge_path_fault",
+      "first_expected_fault_s": 1800,
+      "first_expected_fault_clock": "T+30:00",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "deep_discharge",
+      "label": "Battery undervoltage",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 2620,
+      "first_alert_clock": "T+43:40",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "battery_undervoltage"
+      ],
+      "expected_fault": "battery_undervoltage",
+      "first_expected_fault_s": 2620,
+      "first_expected_fault_clock": "T+43:40",
+      "first_visible_at_20x_s": 2800,
+      "first_visible_at_20x_clock": "T+46:40",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "battery_temp_drift",
+      "label": "Subtle battery temperature drift",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "out_of_family"
+      ],
+      "expected_fault": "out_of_family",
+      "first_expected_fault_s": 1800,
+      "first_expected_fault_clock": "T+30:00",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "current_gain_error",
+      "label": "Subtle current sensor gain error",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1830,
+      "first_alert_clock": "T+30:30",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "out_of_family"
+      ],
+      "expected_fault": "out_of_family",
+      "first_expected_fault_s": 1830,
+      "first_expected_fault_clock": "T+30:30",
+      "first_visible_at_20x_s": 2000,
+      "first_visible_at_20x_clock": "T+33:20",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "extended_eclipse",
+      "label": "Extended darkness",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 4000,
+      "first_alert_clock": "T+66:40",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "extended_eclipse"
+      ],
+      "expected_fault": "extended_eclipse",
+      "first_expected_fault_s": 4000,
+      "first_expected_fault_clock": "T+66:40",
+      "first_visible_at_20x_s": 4000,
+      "first_visible_at_20x_clock": "T+66:40",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "partial_solar_eclipse",
+      "label": "Benign partial eclipse",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "out_of_family"
+      ],
+      "expected_fault": null,
+      "first_expected_fault_s": null,
+      "first_expected_fault_clock": "Not applicable",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "control",
+      "label": "Healthy control",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": null,
+      "first_alert_clock": "No confirmed alert in this recording",
+      "first_alert_status": null,
+      "first_alert_faults": [],
+      "expected_fault": null,
+      "first_expected_fault_s": null,
+      "first_expected_fault_clock": "Not applicable",
+      "first_visible_at_20x_s": null,
+      "first_visible_at_20x_clock": "No confirmed alert in this recording",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "ambiguous",
+      "label": "Missing evidence",
+      "source_id": "TSURU_2021-04-20",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "insufficient_data",
+      "first_alert_faults": [],
+      "expected_fault": null,
+      "first_expected_fault_s": null,
+      "first_expected_fault_clock": "Not applicable",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 6010.0,
+      "placement_errors": []
+    },
+    {
+      "scenario": "real",
+      "label": "Original recording \u00b7 advisory only",
+      "source_id": "RAAVANA_2021-02-13",
+      "seed": 42,
+      "first_alert_s": 1800,
+      "first_alert_clock": "T+30:00",
+      "first_alert_status": "anomaly",
+      "first_alert_faults": [
+        "battery_overcurrent_discharge",
+        "panel_open_circuit"
+      ],
+      "expected_fault": null,
+      "first_expected_fault_s": null,
+      "first_expected_fault_clock": "Not applicable",
+      "first_visible_at_20x_s": 1800,
+      "first_visible_at_20x_clock": "T+30:00",
+      "recording_end_s": 5390.0,
+      "placement_errors": []
+    }
+  ],
+  "elapsed_s": 46.09
+}

@@ -1,0 +1,118 @@
+{
+  "protocol": "astraguard-saved-golden-presentation-v1",
+  "source_commit": "87bc1bf",
+  "contribution_commit": "0ca5ed1",
+  "result_basis": "latest_attempt_resolution",
+  "unique_cases": 385,
+  "planned_mode_trials": 1155,
+  "first_pass_summary": {
+    "attempted": 1155,
+    "completed": 721,
+    "errors": 434,
+    "estimated_cost_usd": null,
+    "failed": 162,
+    "investigation_passed": 577,
+    "passed": 559,
+    "planned": 1155,
+    "task_success_rate": 0.48398268398268396,
+    "token_usage": {
+      "input_tokens": 2769484,
+      "output_tokens": 239200
+    },
+    "unattempted": 0,
+    "unique_cases": 385,
+    "usage_unknown_trials": 434
+  },
+  "retry_attempted": 434,
+  "total_actual_attempts": 1589,
+  "summary": {
+    "attempted": 1155,
+    "errors": 0,
+    "estimated_cost_usd": null,
+    "failed": 428,
+    "investigation_passed": 751,
+    "passed": 727,
+    "task_success_rate": 0.6294372294372295,
+    "token_usage": {
+      "input_tokens": 8612557,
+      "output_tokens": 623833
+    },
+    "usage_unknown_trials": 0
+  },
+  "modes": {
+    "deepagents": {
+      "attempted": 385,
+      "completed": 385,
+      "errors": 0,
+      "estimated_cost_usd": null,
+      "failed": 258,
+      "investigation_passed": 131,
+      "passed": 127,
+      "planned": 385,
+      "status": "complete",
+      "task_success_rate": 0.32987012987012987,
+      "token_usage": {
+        "input_tokens": 5924319,
+        "output_tokens": 358222
+      },
+      "unattempted": 0,
+      "usage_unknown_trials": 0
+    },
+    "rag": {
+      "attempted": 385,
+      "completed": 385,
+      "errors": 0,
+      "estimated_cost_usd": null,
+      "failed": 122,
+      "investigation_passed": 273,
+      "passed": 263,
+      "planned": 385,
+      "status": "complete",
+      "task_success_rate": 0.6831168831168831,
+      "token_usage": {
+        "input_tokens": 2688238,
+        "output_tokens": 265611
+      },
+      "unattempted": 0,
+      "usage_unknown_trials": 0
+    },
+    "rules": {
+      "attempted": 385,
+      "completed": 385,
+      "errors": 0,
+      "estimated_cost_usd": null,
+      "failed": 48,
+      "investigation_passed": 347,
+      "passed": 337,
+      "planned": 385,
+      "status": "complete",
+      "task_success_rate": 0.8753246753246753,
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "unattempted": 0,
+      "usage_unknown_trials": 0
+    }
+  },
+  "limitations": [
+    "Latest-attempt resolution, not a fresh same-model benchmark.",
+    "Original and retry results retain separate model provenance; selected results may mix models.",
+    "Known token totals exclude unreported usage and preflight probes; unknown-usage trials are counted.",
+    "Human label review remains pending.",
+    "Strict lexical retrieval; the live application defaults to semantic retrieval.",
+    "115 expected-unknown cases were excluded; this does not measure full ambiguous-case coverage.",
+    "Saved runs use the separate v3 reference investigator; the live application retains its v2 investigator."
+  ],
+  "retrieval_method": "lexical",
+  "models": [
+    "azure::gpt-5.4-nano",
+    "azure::gpt-5.4-mini"
+  ],
+  "manifest": "eps_golden_development_v2",
+  "manifest_sha256": "4dfdc5c7a7e465ae9b81621c3b3f4cd70997c61678065345d49bdad4fb3c76dd",
+  "html_sha256": "7b7799b09b0090ef35d76a9192758593a2c8b7cc410bb0b305044913205e7e3f",
+  "evidence_gzip_sha256": "1977d364f9f8eb1d5bb6f297b320559222f57e5651a304d9a607da7398b6fe28",
+  "original_evidence_sha256": "eaf99494b3e593ec1e04233e9044e4cbcc5c0053af402c39fe6b5693719d73b2",
+  "evidence_source_filename": "eps_golden_resolution_8ba26bf06255938934aa0dec_retry1.json"
+}

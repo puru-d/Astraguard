@@ -19,3 +19,6 @@ data/runtime/
 *.egg-info/
 .claude/
 knowledge/eps/embeddings/.build/
+
+# New standalone evaluation runs are separate from the frozen submitted evidence.
+evaluation/runs/

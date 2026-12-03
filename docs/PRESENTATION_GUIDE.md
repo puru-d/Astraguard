@@ -86,3 +86,7 @@ The following are required handoff tasks, not claims that final course artifacts
 - [ ] Optional deployment link, clearly labeled if it shows only recorded artifacts.
 
 Source for timing, submission date and rubric: [Capstone Project Presentation Guidelines.pdf](../Capstone%20Project%20Presentation%20Guidelines.pdf). Professor feedback remains in `T05_Feedback.pdf`; [PROJECT_REVIEW.md](../PROJECT_REVIEW.md) records the original review.
+
+## Human-in-the-loop demonstration
+
+For an actionable plan, show the cited SOP, independent validation, operator name and Approve/Reject controls. For monitoring or escalation, show the named source in **Why this recommendation?**, expand the exact passage, and enter a reviewer name to **Acknowledge report**. Explain that acknowledgement records review and executes nothing. Playback resumes only when explicitly requested after review. Never describe a model interpretation as a verbatim source instruction. See [the implementation and live-smoke limits](HUMAN_REVIEW.md).

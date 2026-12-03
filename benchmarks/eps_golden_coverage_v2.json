@@ -1,0 +1,749 @@
+{
+  "accepted": 385,
+  "complete": true,
+  "excluded_cases": [
+    {
+      "case_id": "EPS-GOLD-00007",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00008",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00011",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00019",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00023",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00030",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00031",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00034",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00042",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00043",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00047",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00055",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00056",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00060",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00066",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00067",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00071",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00076",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00077",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00080",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00088",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00089",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00092",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00099",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00100",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00104",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00112",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00113",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00116",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00123",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00124",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00127",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00135",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00139",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00147",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00148",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00152",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00160",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00161",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00164",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00171",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00172",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00175",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00182",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00183",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00187",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00194",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00195",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00198",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00206",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00207",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00211",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00217",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00218",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00222",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00229",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00230",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00234",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00240",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00241",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00244",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00251",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00252",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00255",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00262",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00263",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00267",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00274",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00275",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00278",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00285",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00286",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00289",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00297",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00298",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00302",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00310",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00311",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00315",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00323",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00324",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00327",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00332",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00333",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00336",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00344",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00345",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00349",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00355",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00356",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00359",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00367",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00368",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00372",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00380",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00381",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00385",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00391",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00395",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00400",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00401",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00404",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00412",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00413",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00416",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00422",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00423",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00427",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "ambiguous",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00435",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00436",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00444",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "battery_temp_drift",
+      "stage": "rules"
+    },
+    {
+      "case_id": "EPS-GOLD-00445",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00450",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00455",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "paired"
+    },
+    {
+      "case_id": "EPS-GOLD-00461",
+      "reason": "expected diagnosis includes unknown",
+      "scenario": "current_gain_error",
+      "stage": "rules"
+    }
+  ],
+  "excluded_count": 115,
+  "protocol": "birds-eps-golden-v1",
+  "requested": 385,
+  "scenario_counts": {
+    "charge_path_fault": {
+      "paired": 8,
+      "rules": 31
+    },
+    "control": {
+      "paired": 7,
+      "rules": 30
+    },
+    "deep_discharge": {
+      "paired": 8,
+      "rules": 31
+    },
+    "degradation": {
+      "paired": 8,
+      "rules": 31
+    },
+    "extended_eclipse": {
+      "paired": 7,
+      "rules": 31
+    },
+    "open_circuit": {
+      "paired": 8,
+      "rules": 31
+    },
+    "overcurrent_pulses": {
+      "paired": 8,
+      "rules": 31
+    },
+    "panel_overheat": {
+      "paired": 8,
+      "rules": 31
+    },
+    "partial_solar_eclipse": {
+      "paired": 7,
+      "rules": 30
+    },
+    "stuck_sensor": {
+      "paired": 8,
+      "rules": 31
+    }
+  },
+  "selection_policy": "exclude_expected_unknown",
+  "shortfall": 0,
+  "source_count": 500,
+  "stage_counts": {
+    "paired": 77,
+    "rules": 308
+  },
+  "version": 2
+}

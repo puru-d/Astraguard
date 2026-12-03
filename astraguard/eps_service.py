@@ -6,12 +6,13 @@ from .config import RUNTIME_DIR
 from .eps_backend import EPSReplay, clean_json
 from .eps_investigation import investigate
 from .eps_safety import validate_plan
-from .eps_schemas import EPSPlan
+from .eps_schemas import EPSPlan, AcknowledgeRequest
 from .schemas import DecisionRequest
 from .service import Conflict
 from .store import Store
 
 COMPLETED = {'recovered','mitigated','not_stabilized','rejected'}
+REVIEWABLE = {'monitoring','escalated','blocked'}
 
 class EPSIncidentService:
     def __init__(self,store=None):
@@ -34,7 +35,7 @@ class EPSIncidentService:
         replay=EPSReplay(config)
         record={'id':uuid4().hex[:12],'config':config,'created_utc':datetime.now(timezone.utc).isoformat(),
             'time_s':replay.t,'state_version':1,'status':'observing','investigation':None,
-            'executions':[],'approval':None,'outcome':None,'pipeline_version':'birds-eps-v2'}
+            'executions':[],'approval':None,'human_review':None,'outcome':None,'pipeline_version':'birds-eps-v2'}
         # Detect before persistence: no incomplete record if model/data setup fails.
         public=self.public(record)
         self.store.save(record); self.store.audit(record['id'],{'type':'created','state_version':1})
@@ -45,9 +46,11 @@ class EPSIncidentService:
             record=self.store.get(incident_id)
             if record['state_version']!=version: raise Conflict('Stale state version')
             if record['status'] in COMPLETED: raise Conflict('Create a new incident after completion')
+            if record['status'] in REVIEWABLE and record.get('investigation') and not record.get('human_review'):
+                raise Conflict('Acknowledge the current report before resuming telemetry')
             replay=self.restore(record); replay.step(seconds)
             if replay.t==record['time_s']: raise Conflict('End of recording reached')
-            record.update(time_s=replay.t,state_version=version+1,status='observing',investigation=None,approval=None)
+            record.update(time_s=replay.t,state_version=version+1,status='observing',investigation=None,approval=None,human_review=None)
             self.store.save(record); self.store.audit(incident_id,{'type':'advanced','time_s':replay.t})
             return self.public(record)
 
@@ -64,10 +67,28 @@ class EPSIncidentService:
                 raise Conflict('Incident changed during investigation; result discarded')
             result.update(plan_id=uuid4().hex,state_version=version)
             record['investigation']=result
+            record['human_review']=None
             plan=result['plan']
             record['status']='blocked' if not result['validation']['valid'] else 'escalated' if plan['escalation_required'] else 'awaiting_approval' if plan['actions'] else 'monitoring'
             self.store.save(record)
             self.store.audit(incident_id,{'type':'investigated','mode':mode,'plan_id':result['plan_id'],'status':record['status']})
+            return self.public(record)
+
+    def acknowledge(self,incident_id,request):
+        """Record review of a non-executable/blocked report; never approve or execute an action."""
+        request=AcknowledgeRequest.model_validate(request).model_dump()
+        with self.lock:
+            record=self.store.get(incident_id);result=record.get('investigation')
+            if not result or record['status'] not in REVIEWABLE:
+                raise Conflict('No monitoring, escalation or blocked report awaiting acknowledgement')
+            if request['plan_id']!=result['plan_id'] or request['state_version']!=record['state_version']:
+                raise Conflict('Stale report or state version')
+            if record.get('human_review'):
+                raise Conflict('This report has already been acknowledged')
+            record['human_review']={**request,'at_utc':datetime.now(timezone.utc).isoformat(),
+                'report_status':record['status'],'meaning':'Report reviewed; no action authorized or executed.'}
+            self.store.save(record)
+            self.store.audit(incident_id,{'type':'report_acknowledged',**record['human_review']})
             return self.public(record)
 
     def decide(self,incident_id,decision):

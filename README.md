@@ -39,14 +39,20 @@ Set credentials only in `.env` on the server. Each teammate should supply their 
 ## Try the application
 
 1. Select **Dead solar panel**, **TSURU_2021-04-20**, seed **42**, then **Start replay**. The initial received window is thirty recorded minutes. This recording is a worksheet in `TSURU.xlsx`.
-2. Telemetry then advances automatically by approximately one sample interval per update. The chart scrolls over the latest twenty recorded minutes. Use **Pause replay / Resume replay** to inspect it.
+2. Telemetry advances automatically. Choose **1× / 2× / 3× / 5× / 10× / 20×** beside Pause/Resume to receive the selected multiple of source sample intervals per update. For a 10-second recording this means 10 through 200 recorded seconds per update; 1× is the original replay rate, not real-time playback. Every received sample still enters detection. The chart scrolls over the latest twenty recorded minutes. Use **Pause replay / Resume replay** to inspect it.
 3. Click **Investigate incident**. Playback pauses first. Choose the deterministic baseline, OpenAI RAG, or OpenAI Deep Agents, and inspect the actual tool trace and retrieved chunks.
 4. If a valid response awaits approval, enter an operator name and approve or reject it. The panel-derating example acknowledges reduced capacity; its failed measurements stay failed. No physical repair is claimed.
 5. Try **Battery undervoltage** and let replay reach a confirmed alert for an idealized recovery example. Try **Missing evidence** for abstention. Use **Original recording → RAAVANA_2021-02-13** for advisory analysis of recorded fault evidence.
 
-A pending approval freezes playback. Resuming after a monitoring/escalation report receives new evidence and clears that report; a new investigation is required. Loading a saved incident is paused. Playback also pauses when the tab is hidden or a request fails, and stops at the recording end.
+All three investigation modes use the same operator-approval gate: a supported action must pass independent checks before approval controls appear. Monitoring, escalated and blocked reports instead require a named **Acknowledge report** step. This records review without authorizing or executing an action. A pending approval freezes playback, including at 20×. After acknowledging a monitoring/escalation/blocked report, explicitly resuming receives new evidence and clears that report; a new investigation is required. Loading a saved incident is paused. Playback also pauses when the tab is hidden or a request fails, and stops at the recording end.
+
+New responses include **Why this recommendation?**, with the retrieved SOP title, chunk ID, the investigator's explanation, and the exact passage. See [human review and source attribution](docs/HUMAN_REVIEW.md). The v2.1 prompt clarifies controlled-experiment versus original-recording authority; it does not force an action when evidence is uncertain.
+
+For presentation rehearsal, use the [fixed-input alert timing guide](docs/DEMO_TIMINGS.md). Its times apply to the exact recording and seed shown, start from the initial 30-minute window, and distinguish faults, generic residual alerts, missing evidence and a benign-case false alarm. At high speed, the visible alert can appear on a later update boundary.
 
 The **Knowledge library** lets you compare three retrieval methods for the same text query. That selector changes library searches only; investigations use the configured default. **Evaluation** displays model/retrieval comparisons and recorded smoke results.
+
+**Golden Set & Report** is a separate read-only tab for the colleague's saved 385-case evaluation. It shows the recorded comparison, case definitions, offline HTML report and downloadable evidence. It has no benchmark execution controls and makes no model calls. The submitted [evaluation source and instructions](evaluation/README.md) include an isolated reference runner; the saved reference code is isolated from the live investigator and its human-review flow. The saved results use lexical retrieval, a v3 reference investigator and mixed-model retries; human label review is pending. They are not fresh scores of the live semantic-retrieval configuration.
 
 ## How the pipeline connects
 
@@ -129,6 +135,7 @@ This uses API credits and overwrites `reports/eps_live_trials.json`; archive ear
 | [Setup and troubleshooting](docs/SETUP.md) | Fresh/existing checkout, credentials, fallback, operating systems, Docker and common failures |
 | [Pipeline walkthrough](docs/PIPELINE_WALKTHROUGH.md) | One recorded dead-panel example, features, model outputs, query construction and approval |
 | [Evaluation](docs/EVALUATION.md) | Separate detector, workflow, retrieval and agent protocols and denominators |
+| [Golden set and saved report](evaluation/README.md) | Read-only presentation, frozen evidence, isolated reference source and separate execution commands |
 | [Presentation guide](docs/PRESENTATION_GUIDE.md) | Ten-minute presentation/demo outline, Q&A and submission checklist |
 | [LangSmith](docs/LANGSMITH.md) | Optional cloud tracing, safe payload boundaries and verification |
 | [Retrieval comparison](docs/RETRIEVAL_COMPARISON.md) | Lexical/semantic/hybrid results, index provenance and limitations |
