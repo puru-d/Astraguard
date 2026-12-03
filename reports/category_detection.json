@@ -1,0 +1,60 @@
+{
+  "model": "aurora-v1-iforest-2",
+  "eval_seeds": [
+    100,
+    119
+  ],
+  "onset_s": 90,
+  "cases": {
+    "array_deployment": {
+      "category": "Solar",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 1.0
+    },
+    "attitude_misalignment": {
+      "category": "Solar",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 1.0
+    },
+    "payload_overload": {
+      "category": "Load",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 1.0
+    },
+    "thermal_overheat": {
+      "category": "Temperature",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 0.995
+    },
+    "thermal_cold_soak": {
+      "category": "Temperature",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 0.991
+    },
+    "thermal_sensor_stuck": {
+      "category": "Temperature",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 0.69
+    },
+    "voltage_sag": {
+      "category": "Voltage",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 0.974
+    },
+    "voltage_overvoltage": {
+      "category": "Voltage",
+      "detected_at_180s": 1.0,
+      "mean_post_onset_flag_rate": 0.962
+    },
+    "voltage_sensor_dropout": {
+      "category": "Voltage",
+      "detected_at_180s": 0.0,
+      "mean_post_onset_flag_rate": 0.001
+    },
+    "normal": {
+      "category": "Baseline",
+      "detected_at_180s": 0.0,
+      "mean_post_onset_flag_rate": 0.001
+    }
+  }
+}

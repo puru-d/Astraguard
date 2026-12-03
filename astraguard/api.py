@@ -3,13 +3,19 @@ import os
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from .config import ROOT
+from .config import ROOT, REPORT_DIR
+from pydantic import BaseModel, Field
 from .schemas import CreateIncident, InvestigateRequest, DecisionRequest
 from .service import IncidentService, Conflict
+from .esa_replay import EsaReplayService
 from .knowledge import corpus
+
+class EsaReplayRequest(BaseModel):
+    scenario_id: str = Field(min_length=1, max_length=64)
 
 app = FastAPI(title="AstraGuard AI", version="0.1.0", description="Synthetic mission operations and separate real telemetry benchmark")
 service = IncidentService()
+esa_service = EsaReplayService()
 
 @app.exception_handler(KeyError)
 async def missing(request, error):
@@ -66,6 +72,58 @@ def investigate(incident_id: str, request: InvestigateRequest):
 @app.post("/api/incidents/{incident_id}/decision")
 def decide(incident_id: str, request: DecisionRequest):
     return service.decide(incident_id, request.model_dump())
+
+ESA_DIR = ROOT / "esa/mission1/scenarios"
+
+def esa_index() -> list[dict]:
+    return json.loads((ESA_DIR / "index.json").read_text())
+
+@app.get("/api/esa/scenarios")
+def esa_scenarios():
+    return esa_index()
+
+@app.get("/api/esa/metrics")
+def esa_metrics():
+    path = REPORT_DIR / "esa_results.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Run scripts/evaluate_esa.py first")
+    payload = json.loads(path.read_text())
+    # Optional: the Colab run without reshuffle, written by scripts/evaluate_esa_unshuffled.py.
+    unshuffled = REPORT_DIR / "esa_unshuffled_run.json"
+    if unshuffled.exists():
+        payload["unshuffled_colab_run"] = json.loads(unshuffled.read_text())
+    strategies = REPORT_DIR / "esa_strategy_comparison.json"
+    if strategies.exists():
+        payload["strategy_comparison"] = json.loads(strategies.read_text())
+    return payload
+
+@app.get("/api/esa/scenarios/{scenario_id}")
+def esa_scenario(scenario_id: str):
+    # Only IDs listed in index.json are served, so the path is never built from raw user input.
+    if scenario_id not in {item["id"] for item in esa_index()}:
+        raise HTTPException(status_code=404, detail="Scenario not found")
+    return json.loads((ESA_DIR / f"{scenario_id}.json").read_text())
+
+@app.post("/api/esa/replays")
+def esa_create(request: EsaReplayRequest):
+    try:
+        return esa_service.create(request.scenario_id)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Scenario not found") from error
+
+@app.get("/api/esa/replays/{replay_id}")
+def esa_replay(replay_id: str):
+    try:
+        return esa_service.get(replay_id)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Replay not found") from error
+
+@app.post("/api/esa/replays/{replay_id}/decision")
+def esa_decide(replay_id: str, request: DecisionRequest):
+    try:
+        return esa_service.decide(replay_id, request.model_dump())
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="Replay not found") from error
 
 @app.get("/")
 def home():

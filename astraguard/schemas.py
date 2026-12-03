@@ -18,7 +18,7 @@ class InvestigationPlan(BaseModel):
     missing_evidence: list[str]
 
 class CreateIncident(BaseModel):
-    fault: Literal["normal", "array_deployment", "attitude_misalignment", "payload_overload", "eclipse", "ambiguous"] = "array_deployment"
+    fault: Literal["normal", "array_deployment", "attitude_misalignment", "payload_overload", "eclipse", "ambiguous", "thermal_overheat", "thermal_cold_soak", "thermal_sensor_stuck", "voltage_sag", "voltage_overvoltage", "voltage_sensor_dropout"] = "array_deployment"
     seed: int = Field(default=42, ge=0, le=10000000)
     severity: float = Field(default=0.7, ge=0.2, le=0.95)
     noise: float = Field(default=1.0, ge=0, le=4)

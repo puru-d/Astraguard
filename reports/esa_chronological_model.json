@@ -1,0 +1,110 @@
+{
+  "model": "XGBoost retrained chronologically",
+  "training_window": [
+    "2000-01-01",
+    "2010-01-01"
+  ],
+  "threshold_window": [
+    "2010-01-01",
+    "2012-01-01"
+  ],
+  "holdout_window": [
+    "2012-01-01",
+    "2014-01-01"
+  ],
+  "training_rows": 5260320,
+  "training_anomalous_rows": 558924,
+  "scaler": "StandardScaler fit on training rows only; 5 command flags left unscaled",
+  "params": {
+    "n_estimators": 150,
+    "max_depth": 10,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "scale_pos_weight": 2.0,
+    "tree_method": "hist",
+    "device": "cpu",
+    "random_state": 42
+  },
+  "threshold_sweep_validation": [
+    {
+      "threshold": 0.05,
+      "validation_f1": 0.1972
+    },
+    {
+      "threshold": 0.1,
+      "validation_f1": 0.2082
+    },
+    {
+      "threshold": 0.15,
+      "validation_f1": 0.2318
+    },
+    {
+      "threshold": 0.2,
+      "validation_f1": 0.2559
+    },
+    {
+      "threshold": 0.25,
+      "validation_f1": 0.2722
+    },
+    {
+      "threshold": 0.3,
+      "validation_f1": 0.2826
+    },
+    {
+      "threshold": 0.35,
+      "validation_f1": 0.2885
+    },
+    {
+      "threshold": 0.4,
+      "validation_f1": 0.2909
+    },
+    {
+      "threshold": 0.45,
+      "validation_f1": 0.2907
+    },
+    {
+      "threshold": 0.5,
+      "validation_f1": 0.2875
+    },
+    {
+      "threshold": 0.55,
+      "validation_f1": 0.283
+    },
+    {
+      "threshold": 0.6,
+      "validation_f1": 0.2772
+    },
+    {
+      "threshold": 0.65,
+      "validation_f1": 0.2656
+    },
+    {
+      "threshold": 0.7,
+      "validation_f1": 0.2481
+    },
+    {
+      "threshold": 0.75,
+      "validation_f1": 0.228
+    },
+    {
+      "threshold": 0.8,
+      "validation_f1": 0.2071
+    },
+    {
+      "threshold": 0.85,
+      "validation_f1": 0.1853
+    },
+    {
+      "threshold": 0.9,
+      "validation_f1": 0.1698
+    },
+    {
+      "threshold": 0.95,
+      "validation_f1": 0.1738
+    }
+  ],
+  "chosen_threshold": 0.4,
+  "scored_output": "esa/mission1/scored_chronological.parquet",
+  "runtime_s": 66.1
+}

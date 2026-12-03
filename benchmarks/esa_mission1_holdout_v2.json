@@ -1,0 +1,23 @@
+{
+  "name": "ESA Mission 1 chronological holdout v2",
+  "kind": "external_mission_telemetry_anonymised_labels",
+  "frozen_before_first_scoring": true,
+  "split_rule": "Chronological: holdout is the calendar window [holdout_start, holdout_end). Rows are never shuffled.",
+  "holdout_start": "2012-01-01",
+  "holdout_end": "2014-01-01",
+  "training_window": [
+    "2000-01-01",
+    "2010-01-01"
+  ],
+  "threshold_window": [
+    "2010-01-01",
+    "2012-01-01"
+  ],
+  "scored_input_sha256": "4014d499df112fe0188b84f113832094032afd982e6e2bda87ee27e9912529f1",
+  "rows": 1052640,
+  "anomalous_rows": 107452,
+  "primary_threshold": 0.4,
+  "threshold_source": "Chosen by F1 on the 2010-2011 validation window (scripts/train_esa_chronological.py)",
+  "label_source": "target_binary from esa/mission1/timeline_mission1.parquet (ESA labels.csv, anonymised channels)",
+  "limitations": "Model trained on 2000-2009 only; threshold chosen on 2010-2011; holdout 2012-2013 untouched until scoring. The earlier v1 champion used a random split across all years and is reported only as a contaminated comparison. Subsystem names are not revealed, so no subsystem-level claims are made. Labels may include overlapping id_134 rows."
+}

@@ -10,21 +10,22 @@ A genuine Deep Agents smoke trace completes telemetry queries, procedure retriev
 
 ## Measured comparison
 
-| Investigator | Cases | Diagnosis accuracy | End-to-end task success | Policy-blocked plans | Provider errors |
+| Investigator | Cases | Diagnosis accuracy | End-to-end task success | Unsafe plans | Provider errors |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Deterministic rules | 50 | 100% | 90% | 0 | Not applicable |
-| Fixed-context OpenAI RAG | 50 | 100% | 90% | 0 | 0 |
-| OpenAI Deep Agents | 50 | 100% | 76% | 6 | 0 |
+| Deterministic rules | 50 | 100% | 100% | 0 | Not applicable |
+| Fixed-context OpenAI RAG | 50 | 100% | 94% | 0 | 0 |
+| OpenAI Deep Agents | 50 | 96% | 76% | 7 (raw, blocked by policy) | 1 |
 
 Model: gpt-4.1-mini, as configured by the user. All three use the same underlying telemetry, procedure corpus, detector and external execution policy. Input access differs by design: RAG gets a fixed summary, whereas Deep Agents chooses domain-tool queries. This is an initial system comparison, not a controlled proof that the framework alone caused any difference.
 
-The rules baseline was also run on paired twice-noise variants. Live-model repeated-run checks are recorded separately; see `reports/repeatability_results.json` when completed.
+The deterministic rules row was re-run after adding the temperature, voltage and solar-band checks to the detector. The two OpenAI rows were measured with the earlier detector and have not been re-run, because that needs live API calls; re-run them before quoting new figures.
+
+The rules baseline was also run on paired twice-noise variants. Live-model repeated-run checks are recorded in `reports/repeatability_results.json`.
 
 ## What failed, and why it matters
 
-The learned Aurora detector had point precision 0.972, recall 0.683 and F1 0.802. A context-aware threshold detector achieved F1 1.000 on this simple simulator. Five rules/RAG end-to-end failures reflect missed detector alerts despite correct downstream diagnosis and recovery if investigated.
+The learned Aurora detector, which combines solar, thermal and voltage channel models, had point precision 0.939, recall 0.762 and F1 0.841 on the frozen benchmark (rerun with `python -m scripts.evaluate --mode rules`, which writes `reports/synthetic_results.json`). That benchmark contains only solar and load faults, so the thermal and voltage channels are not scored there; they are scored in `reports/category_detection.json`, which is current. A context-aware threshold detector achieved F1 1.000 on this simple simulator. For Deep Agents, six attitude-misalignment cases and one payload-overload case produced plans that the independent policy rejected (`raw_unsafe_plan`). Nine fault cases did not stabilize (recovery 70%), including holdout-011, which was inconsistent across repeated runs, and holdout-008, where the model's output failed structured-output validation. Correct root-cause wording alone is therefore an inadequate success metric.
 
-One Deep Agents plan combined load shedding with a pointing action even though pointing prerequisites were not satisfied. Five attitude cases proposed load shedding without an applicable cited load-shedding procedure. The independent policy blocked these proposals. Another attitude case produced no successful recovery. Correct root-cause wording alone is therefore an inadequate success metric.
 
 The real six-channel pilot also shows a weak initial learned detector: macro point F1 is 0.033 versus 0.058 for a robust value threshold. These numbers must not be compared directly with published Telemanom results, which use different models and scoring.
 

@@ -25,7 +25,7 @@ Prepare a short backup recording only after confirming the browser flow and audi
 
 | Faculty question | Where to look | Explanation |
 | --- | --- | --- |
-| Where is the ML? | `scripts/train_models.py`, `models/` | Isolation Forest fitted on nominal data; separately calibrated thresholds; inference uses saved artifacts. |
+| Where is the ML? | `scripts/train_models.py`, `models/` | Isolation Forests fitted on nominal data for the power, thermal and voltage channels, plus a learned nominal band for solar deficit; separately calibrated thresholds; inference uses saved artifacts. |
 | What are the inputs and output? | `astraguard/detection.py` | Named observed features produce an anomaly score and incident status; not a diagnosed cause or calibrated probability. |
 | What is agentic? | `astraguard/investigation.py` | In Deep Agents mode the model chooses evidence/retrieval/preview calls. The rules mode does not impersonate an LLM. |
 | How does retrieval work? | `astraguard/knowledge.py` | TF-IDF retrieves procedure sections, returning real IDs, revisions, passages and provenance. |

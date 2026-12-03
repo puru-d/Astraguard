@@ -1,0 +1,72 @@
+{
+  "holdout": {
+    "window": [
+      "2012-01-01",
+      "2014-01-01"
+    ],
+    "rows_minutes": 1052640,
+    "anomalous_minutes": 107452
+  },
+  "fixed_threshold": 0.4,
+  "threshold_note": "All strategies use the 0.40 threshold chosen on 2010-2011 for the frozen model. Retrained models were not re-validated, so this is a fixed reference, not a per-strategy choice.",
+  "fine_tune_trees": 50,
+  "strategies": [
+    {
+      "strategy": "Frozen (2000-2009, no update)",
+      "training_window": "2000-2009",
+      "trees": 150,
+      "roc_auc": 0.6068,
+      "average_precision": 0.1745,
+      "threshold": 0.4,
+      "accuracy": 0.629,
+      "precision": 0.1334,
+      "recall": 0.4793,
+      "f1": 0.2087,
+      "events_detected": "16/23",
+      "false_alarm_episodes": 6153
+    },
+    {
+      "strategy": "Fine-tune: +50 trees on 2010-2011",
+      "training_window": "2000-2009 frozen + 2010-2011",
+      "trees": 200,
+      "roc_auc": 0.6997,
+      "average_precision": 0.2128,
+      "threshold": 0.4,
+      "accuracy": 0.7232,
+      "precision": 0.1998,
+      "recall": 0.5694,
+      "f1": 0.2958,
+      "events_detected": "19/23",
+      "false_alarm_episodes": 5362
+    },
+    {
+      "strategy": "Fine-tune: +50 trees on 2011 only",
+      "training_window": "2000-2009 frozen + 2011",
+      "trees": 200,
+      "roc_auc": 0.7399,
+      "average_precision": 0.3426,
+      "threshold": 0.4,
+      "accuracy": 0.6092,
+      "precision": 0.1714,
+      "recall": 0.7378,
+      "f1": 0.2782,
+      "events_detected": "19/23",
+      "false_alarm_episodes": 7967
+    },
+    {
+      "strategy": "Full retrain on 2000-2011",
+      "training_window": "2000-2011",
+      "trees": 150,
+      "roc_auc": 0.5274,
+      "average_precision": 0.148,
+      "threshold": 0.4,
+      "accuracy": 0.7552,
+      "precision": 0.0679,
+      "recall": 0.1098,
+      "f1": 0.0839,
+      "events_detected": "12/23",
+      "false_alarm_episodes": 3228
+    }
+  ],
+  "runtime_s": 105.0
+}

@@ -1,6 +1,6 @@
 {
   "threshold": 0.5902383511115246,
-  "version": "aurora-v1-iforest-1",
+  "version": "aurora-v1-iforest-2",
   "features": [
     "generation_ratio",
     "payload_ratio",
@@ -19,11 +19,17 @@
     49
   ],
   "sklearn_version": "1.9.1",
-  "algorithm": "IsolationForest nominal-state novelty detection",
+  "channel_thresholds": {
+    "thermal": 0.666368153259842,
+    "voltage": 0.6749459412268524,
+    "solar": 0.0
+  },
+  "algorithm": "IsolationForest nominal-state novelty detection: one global power model plus per-channel models for bus temperature and battery voltage; solar deficit uses a learned nominal band fitted on sunlit data",
   "train_samples": 4560,
   "validation_samples": 1140,
-  "threshold_policy": "99th percentile of separate nominal validation scores",
-  "trained_utc": "2026-11-12T10:02:13.242585+00:00",
-  "sha256": "44137558e68e23b2881825261deca725aa7cf1f2ecd93d2db9dd7808021c871e",
+  "threshold_policy": "Forests: 99th percentile of separate nominal validation scores. Solar band: 0.1th and 99.9th percentiles of sunlit nominal solar level, widened by BAND_MARGIN (0.25 scaled units); its channel_thresholds entry is unused",
+  "decision_rule": "A sample is flagged by the global model, a channel model or the solar band (solar masked during eclipse), or by the frozen-sensor check (bus temperature unchanged for 30 samples). Status: anomaly if at least 60% of the last 10 samples are flagged; otherwise unknown if a channel has no readings in at least half of the last 10 samples; otherwise nominal.",
+  "trained_utc": "2026-11-28T06:15:12.689639+00:00",
+  "sha256": "b25fe6002593340c4e3bb6aec5cede1ccd3c550ef03178d915d39713469b0abf",
   "limits": "Toy simulator, no operational validity; anomaly score is not probability"
 }

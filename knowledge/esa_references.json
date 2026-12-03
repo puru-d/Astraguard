@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ESA-ADB",
+    "kind": "benchmark",
+    "title": "European Space Agency Dataset and Benchmark for Real-World Anomaly Detection in Spacecraft Time Series (Kotowski et al.)",
+    "url": "https://github.com/kplabs-pl/ESA-ADB",
+    "use": "Labelled ESA mission events and the scoring method. Cite for how event labels are defined, not as mission procedure.",
+    "doi": "10.5281/zenodo.12528695",
+    "text": "ESA-AD dataset from three ESA missions: 224 telemetry channels, 821 telecommands and 1430 annotated events. Events are anomaly (157), rare nominal event (716), communication gap (401) and invalid segment (156). Telecommands are treated as impulses. Evaluation uses event-wise F0.5 and channel-aware metrics. Mission 3 is excluded from the benchmark because its anomalies are trivial and it has many gaps. Channels are anonymized in the public data."
+  },
+  {
+    "id": "HUNDMAN-2018",
+    "kind": "paper",
+    "title": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding",
+    "url": "https://github.com/khundman/telemanom",
+    "use": "Reference method for per-channel telemetry anomaly detection with dynamic thresholds. Background only; this detector is a different model.",
+    "text": "Per-channel LSTM forecasts telemetry one step ahead. Prediction errors are smoothed and a nonparametric dynamic threshold flags anomalous sequences of error. Evaluated on NASA SMAP and MSL telemetry with event-wise scoring. Anomalous sequences are labelled per channel."
+  },
+  {
+    "id": "ESA-OPS",
+    "kind": "handbook",
+    "title": "ESA Directorate of Operations",
+    "url": "https://www.esa.int/directorates/about-us/directorates/operations",
+    "use": "Operations context only. Do not cite for specific steps until the page is reviewed.",
+    "text": "ESA operations directorate page: mission operations context for spacecraft monitoring and ground operations. Content not yet reviewed in this project; cite only as the operations source, not for specific steps."
+  },
+  {
+    "id": "ECSS-ACTIVE",
+    "kind": "handbook",
+    "title": "ECSS active handbooks",
+    "url": "https://ecss.nl/hbs/active-handbooks/",
+    "use": "Standards index. Open the specific handbook before citing it for any procedure.",
+    "text": "ECSS standards index of active handbooks for European space engineering and operations. Content not yet reviewed in this project; cite only as the standards source, not for specific steps."
+  },
+  {
+    "id": "ECSS-HANDBOOKS",
+    "kind": "handbook",
+    "title": "ECSS handbooks",
+    "url": "https://ecss.nl/ecss-handbooks/",
+    "use": "Standards index. Open the specific handbook before citing it for any procedure.",
+    "text": "ECSS handbook index for space engineering, operations and product assurance. Content not yet reviewed in this project; cite only as the standards source, not for specific steps."
+  },
+  {
+    "id": "ECSS-SUPERSEDED",
+    "kind": "handbook",
+    "title": "ECSS superseded handbooks",
+    "url": "https://ecss.nl/hbs/superseded-handbooks/",
+    "use": "Historical only. Do not use for current operations.",
+    "text": "ECSS index of superseded handbooks. Use only for historical context; do not rely on superseded guidance for current operations. Content not yet reviewed in this project."
+  },
+  {
+    "id": "ESOC-ANOMALY-DB",
+    "kind": "database",
+    "title": "ESA releases building block open database of satellite anomalies",
+    "url": "https://esoc.esa.int/esa-releases-building-block-open-database-satellite-anomalies",
+    "use": "Historical satellite anomaly records. Use for comparison with past anomalies.",
+    "text": "ESOC open database of satellite anomalies, released as a building block for anomaly research and comparison of historical satellite anomalies. Content not yet reviewed in this project; cite as a source of historical anomaly records."
+  }
+]

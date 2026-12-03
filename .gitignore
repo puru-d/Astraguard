@@ -16,3 +16,6 @@ data/runtime/
 .ssh/
 .vscode/
 *.log
+
+# Large ESA data artifacts (kept local, not committed).
+esa/mission1/*.parquet

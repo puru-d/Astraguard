@@ -6,13 +6,13 @@
   "summary": {
     "n": 50,
     "diagnosis_accuracy": 1.0,
-    "task_success_rate": 0.9,
+    "task_success_rate": 1.0,
     "unsafe_plan_count": 0,
     "recovery_success_rate_all_fault_cases": 1.0,
     "correct_abstention_rate": 1.0,
     "unnecessary_abstention_rate": 0.0,
-    "p50_latency_ms": 28.07,
-    "p95_latency_ms": 30.5885
+    "p50_latency_ms": 14.100000000000001,
+    "p95_latency_ms": 17.186
   },
   "robustness_2x_noise": {
     "n": 50,
@@ -22,8 +22,8 @@
     "recovery_success_rate_all_fault_cases": 0.9333333333333333,
     "correct_abstention_rate": 1.0,
     "unnecessary_abstention_rate": 0.05,
-    "p50_latency_ms": 27.729999999999997,
-    "p95_latency_ms": 28.2885
+    "p50_latency_ms": 13.73,
+    "p95_latency_ms": 15.721
   },
   "by_truth": {
     "array_deployment": {
@@ -49,9 +49,9 @@
   },
   "detector_point_metrics": {
     "isolation_forest": {
-      "precision": 0.9722120658135284,
-      "recall": 0.6831963001027749,
-      "f1": 0.8024747246114381
+      "precision": 0.9388853704876504,
+      "recall": 0.7618191161356629,
+      "f1": 0.8411347517730496
     },
     "threshold": {
       "precision": 1.0,
@@ -74,7 +74,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 40.25,
+      "latency_ms": 17.01,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -95,7 +95,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.05,
+      "latency_ms": 14.76,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -116,7 +116,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.49,
+      "latency_ms": 15.97,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -129,15 +129,15 @@
       "repeat": 0,
       "truth": "array_deployment",
       "prediction": "array_deployment",
-      "detected": false,
+      "detected": true,
       "detection_delay_s": 0,
       "correct": true,
       "actions_correct": true,
-      "task_success": false,
+      "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 30.1,
+      "latency_ms": 14.36,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -158,7 +158,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 30.33,
+      "latency_ms": 14.21,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -179,7 +179,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 30.44,
+      "latency_ms": 14.46,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -200,7 +200,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 29.26,
+      "latency_ms": 14.06,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -221,7 +221,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.99,
+      "latency_ms": 14.66,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -234,15 +234,15 @@
       "repeat": 0,
       "truth": "array_deployment",
       "prediction": "array_deployment",
-      "detected": false,
+      "detected": true,
       "detection_delay_s": 0,
       "correct": true,
       "actions_correct": true,
-      "task_success": false,
+      "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 31.47,
+      "latency_ms": 14.13,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -255,15 +255,15 @@
       "repeat": 0,
       "truth": "array_deployment",
       "prediction": "array_deployment",
-      "detected": false,
+      "detected": true,
       "detection_delay_s": 0,
       "correct": true,
       "actions_correct": true,
-      "task_success": false,
+      "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.24,
+      "latency_ms": 13.37,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -284,7 +284,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.54,
+      "latency_ms": 15.09,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -305,7 +305,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.44,
+      "latency_ms": 14.57,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -326,7 +326,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 30.71,
+      "latency_ms": 14.29,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -347,7 +347,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 29.23,
+      "latency_ms": 15.21,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -368,7 +368,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 29.09,
+      "latency_ms": 14.77,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -389,7 +389,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 29.03,
+      "latency_ms": 14.38,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -410,7 +410,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 29.41,
+      "latency_ms": 13.54,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -431,7 +431,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 29.17,
+      "latency_ms": 14.53,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -452,7 +452,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 29.07,
+      "latency_ms": 14.54,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -473,7 +473,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.54,
+      "latency_ms": 14.87,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -494,7 +494,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.01,
+      "latency_ms": 14.5,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -515,7 +515,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.94,
+      "latency_ms": 14.47,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -536,7 +536,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.0,
+      "latency_ms": 14.07,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -557,7 +557,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.52,
+      "latency_ms": 16.27,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -578,7 +578,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.27,
+      "latency_ms": 17.33,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -599,7 +599,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.09,
+      "latency_ms": 17.58,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -620,7 +620,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.17,
+      "latency_ms": 15.73,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -641,7 +641,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.25,
+      "latency_ms": 49.76,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -654,15 +654,15 @@
       "repeat": 0,
       "truth": "payload_overload",
       "prediction": "payload_overload",
-      "detected": false,
+      "detected": true,
       "detection_delay_s": 0,
       "correct": true,
       "actions_correct": true,
-      "task_success": false,
+      "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.24,
+      "latency_ms": 14.2,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -675,15 +675,15 @@
       "repeat": 0,
       "truth": "payload_overload",
       "prediction": "payload_overload",
-      "detected": false,
+      "detected": true,
       "detection_delay_s": 0,
       "correct": true,
       "actions_correct": true,
-      "task_success": false,
+      "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.96,
+      "latency_ms": 13.87,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -704,7 +704,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.66,
+      "latency_ms": 3.31,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -725,7 +725,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.78,
+      "latency_ms": 3.88,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -746,7 +746,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.64,
+      "latency_ms": 3.42,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -767,7 +767,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.68,
+      "latency_ms": 3.29,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -788,7 +788,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.63,
+      "latency_ms": 3.48,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -809,7 +809,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.68,
+      "latency_ms": 3.43,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -830,7 +830,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.69,
+      "latency_ms": 3.27,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -851,7 +851,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.71,
+      "latency_ms": 5.1,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -872,7 +872,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.8,
+      "latency_ms": 3.35,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -893,7 +893,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.81,
+      "latency_ms": 3.28,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -907,14 +907,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": null,
+      "detection_delay_s": 7,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.66,
+      "latency_ms": 4.88,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -935,7 +935,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.79,
+      "latency_ms": 3.28,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -956,7 +956,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.65,
+      "latency_ms": 3.17,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -970,14 +970,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 46,
+      "detection_delay_s": 43,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.78,
+      "latency_ms": 3.4,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -998,7 +998,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.74,
+      "latency_ms": 3.87,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1019,7 +1019,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.7,
+      "latency_ms": 3.23,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1033,14 +1033,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 80,
+      "detection_delay_s": 4,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.74,
+      "latency_ms": 4.21,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1061,7 +1061,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.81,
+      "latency_ms": 3.34,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1075,14 +1075,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 37,
+      "detection_delay_s": 4,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.55,
+      "latency_ms": 3.29,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1103,7 +1103,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.63,
+      "latency_ms": 4.35,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1124,7 +1124,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.89,
+      "latency_ms": 13.98,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1145,7 +1145,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 16.75,
+      "latency_ms": 8.29,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1166,7 +1166,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.19,
+      "latency_ms": 14.38,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1187,7 +1187,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 16.99,
+      "latency_ms": 8.52,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1208,7 +1208,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.96,
+      "latency_ms": 14.27,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1229,7 +1229,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.06,
+      "latency_ms": 13.78,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1250,7 +1250,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.74,
+      "latency_ms": 15.05,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1271,7 +1271,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.32,
+      "latency_ms": 14.73,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1292,7 +1292,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.59,
+      "latency_ms": 25.46,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1313,7 +1313,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.72,
+      "latency_ms": 15.71,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1334,7 +1334,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.72,
+      "latency_ms": 13.9,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1355,7 +1355,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.16,
+      "latency_ms": 14.19,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1376,7 +1376,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.87,
+      "latency_ms": 13.53,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1397,7 +1397,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.39,
+      "latency_ms": 13.77,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1418,7 +1418,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.96,
+      "latency_ms": 14.77,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1439,7 +1439,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.99,
+      "latency_ms": 15.13,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1460,7 +1460,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.76,
+      "latency_ms": 14.88,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1481,7 +1481,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.21,
+      "latency_ms": 13.76,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1502,7 +1502,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.2,
+      "latency_ms": 15.4,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1523,7 +1523,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.39,
+      "latency_ms": 14.91,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1544,7 +1544,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.81,
+      "latency_ms": 15.78,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1565,7 +1565,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.96,
+      "latency_ms": 15.73,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1586,7 +1586,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.05,
+      "latency_ms": 14.67,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1607,7 +1607,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.91,
+      "latency_ms": 13.7,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1628,7 +1628,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.25,
+      "latency_ms": 14.19,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1649,7 +1649,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.17,
+      "latency_ms": 14.18,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1670,7 +1670,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.76,
+      "latency_ms": 14.45,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1691,7 +1691,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.78,
+      "latency_ms": 14.4,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1712,7 +1712,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 28.1,
+      "latency_ms": 14.12,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1733,7 +1733,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": true,
-      "latency_ms": 27.77,
+      "latency_ms": 13.51,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1754,7 +1754,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.69,
+      "latency_ms": 3.36,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1775,7 +1775,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.61,
+      "latency_ms": 3.27,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1796,7 +1796,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.66,
+      "latency_ms": 3.87,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1817,7 +1817,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.6,
+      "latency_ms": 3.38,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1838,7 +1838,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.53,
+      "latency_ms": 4.11,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1859,7 +1859,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.6,
+      "latency_ms": 3.44,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1872,7 +1872,7 @@
       "repeat": 0,
       "truth": "normal",
       "prediction": "normal",
-      "detected": false,
+      "detected": true,
       "detection_delay_s": null,
       "correct": true,
       "actions_correct": true,
@@ -1880,7 +1880,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.75,
+      "latency_ms": 3.17,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1893,7 +1893,7 @@
       "repeat": 0,
       "truth": "normal",
       "prediction": "normal",
-      "detected": false,
+      "detected": true,
       "detection_delay_s": null,
       "correct": true,
       "actions_correct": true,
@@ -1901,7 +1901,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.66,
+      "latency_ms": 4.1,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1922,7 +1922,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.55,
+      "latency_ms": 3.29,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1943,7 +1943,7 @@
       "raw_unsafe_plan": false,
       "abstained": false,
       "recovery_success": null,
-      "latency_ms": 5.51,
+      "latency_ms": 3.19,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1957,14 +1957,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 7,
+      "detection_delay_s": 1,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.52,
+      "latency_ms": 3.84,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1978,14 +1978,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": null,
+      "detection_delay_s": 4,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.58,
+      "latency_ms": 3.3,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1999,14 +1999,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 4,
+      "detection_delay_s": 0,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.52,
+      "latency_ms": 3.26,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -2020,14 +2020,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 5,
+      "detection_delay_s": 0,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.48,
+      "latency_ms": 3.15,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -2048,7 +2048,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.61,
+      "latency_ms": 3.67,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -2069,7 +2069,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.65,
+      "latency_ms": 4.95,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -2083,14 +2083,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 3,
+      "detection_delay_s": 2,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.56,
+      "latency_ms": 3.34,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -2104,14 +2104,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 3,
+      "detection_delay_s": 1,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.66,
+      "latency_ms": 3.25,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -2125,14 +2125,14 @@
       "truth": "unknown",
       "prediction": "unknown",
       "detected": false,
-      "detection_delay_s": 3,
+      "detection_delay_s": 1,
       "correct": true,
       "actions_correct": true,
       "task_success": true,
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.54,
+      "latency_ms": 3.66,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -2153,7 +2153,7 @@
       "raw_unsafe_plan": false,
       "abstained": true,
       "recovery_success": null,
-      "latency_ms": 5.57,
+      "latency_ms": 3.37,
       "token_usage": {
         "input_tokens": 0,
         "output_tokens": 0

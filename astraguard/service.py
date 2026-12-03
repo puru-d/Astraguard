@@ -28,7 +28,9 @@ class IncidentService:
 
     def public(self, record):
         sim = self.restore(record)
-        return {k: v for k, v in record.items() if k != "scenario"} | {"telemetry": sim.history(600), "current": sim.observe(), "event": detect(sim.history(120))}
+        # One detector pass over the whole telemetry window, so point_flags align with the chart's time axis.
+        telemetry = sim.history(600)
+        return {k: v for k, v in record.items() if k != "scenario"} | {"fault": record["scenario"]["fault"], "onset_s": record["scenario"]["onset_s"], "telemetry": telemetry, "current": sim.observe(), "event": detect(telemetry)}
 
     def create(self, config):
         with self.lock:

@@ -13,8 +13,10 @@ from sklearn.metrics import precision_recall_fscore_support, average_precision_s
 from sklearn.preprocessing import RobustScaler
 from astraguard.config import ROOT, MODEL_DIR, REPORT_DIR, VERSION
 from astraguard.simulator import Scenario, Simulator
-from astraguard.detection import features, FEATURES
+from astraguard.detection import features, channel_features, FEATURES, CHANNEL_SPECS, CHANNEL_FEATURES, ECLIPSE_MASKED_CHANNELS, BAND_CHANNELS
 from scripts.download_data import CHANNELS
+
+BAND_MARGIN = 0.25
 
 def public_features(y):
     # Causal features only: current telemetry value, deltas and trailing statistics.
@@ -32,17 +34,40 @@ def metrics(truth, pred):
 
 def train_aurora():
     train, validation = [], []
+    channel_train = {name: [] for name in CHANNEL_SPECS}
+    channel_validation = {name: [] for name in CHANNEL_SPECS}
     for seed in range(50):
         sim = Simulator(Scenario(fault="eclipse" if seed % 2 else "normal", seed=seed, noise=0.5 + (seed % 5) * 0.3, initial_soc=60 + seed % 30))
         sim.step(360)
         (train if seed < 40 else validation).extend(sim.samples[20::3])
+        cf = channel_features(sim.samples)
+        sunlit = np.asarray([r.get("illumination") != "eclipse" for r in sim.samples[20::3]])
+        for name in CHANNEL_SPECS:
+            rows_cf = cf[name][20::3]
+            if name in ECLIPSE_MASKED_CHANNELS:
+                rows_cf = rows_cf[sunlit]
+            (channel_train if seed < 40 else channel_validation)[name].append(rows_cf)
     model = IsolationForest(n_estimators=160, max_samples=256, random_state=42, n_jobs=1).fit(features(train))
     threshold = float(np.quantile(-model.score_samples(features(validation)), 0.99))
-    bundle = {"model": model, "threshold": threshold, "version": VERSION + "-iforest-1", "features": FEATURES, "train_seeds": [0, 39], "validation_seeds": [40, 49], "sklearn_version": sklearn.__version__}
+    channel_models = {}
+    for name in CHANNEL_SPECS:
+        fit = np.vstack(channel_train[name])
+        check = np.vstack(channel_validation[name])
+        if name in BAND_CHANNELS:
+            # Band in scaled level units; margin covers simulator noise (~75 W for the solar deficit).
+            level = fit[:, 0]
+            low = float(np.quantile(level, 0.001) - BAND_MARGIN)
+            high = float(np.quantile(level, 0.999) + BAND_MARGIN)
+            channel_models[name] = {"kind": "band", "low": low, "high": high, "threshold": 0.0, "telemetry": CHANNEL_SPECS[name][0], "features": CHANNEL_FEATURES, "validation_flag_rate": float(np.mean((check[:, 0] < low) | (check[:, 0] > high)))}
+            continue
+        channel = IsolationForest(n_estimators=100, max_samples=256, random_state=42, n_jobs=1).fit(fit)
+        channel_models[name] = {"kind": "forest", "model": channel, "threshold": float(np.quantile(-channel.score_samples(check), 0.99)), "telemetry": CHANNEL_SPECS[name][0], "features": CHANNEL_FEATURES}
+    bundle = {"model": model, "threshold": threshold, "channel_models": channel_models, "version": VERSION + "-iforest-2", "features": FEATURES, "train_seeds": [0, 39], "validation_seeds": [40, 49], "sklearn_version": sklearn.__version__}
     path = MODEL_DIR / "aurora_detector.joblib"
     joblib.dump(bundle, path)
-    card = {k: v for k, v in bundle.items() if k != "model"}
-    card.update({"algorithm": "IsolationForest nominal-state novelty detection", "train_samples": len(train), "validation_samples": len(validation), "threshold_policy": "99th percentile of separate nominal validation scores", "trained_utc": datetime.now(timezone.utc).isoformat(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "limits": "Toy simulator, no operational validity; anomaly score is not probability"})
+    card = {k: v for k, v in bundle.items() if k not in ("model", "channel_models")}
+    card["channel_thresholds"] = {name: spec["threshold"] for name, spec in channel_models.items()}
+    card.update({"algorithm": "IsolationForest nominal-state novelty detection: one global power model plus per-channel models for bus temperature and battery voltage; solar deficit uses a learned nominal band fitted on sunlit data", "train_samples": len(train), "validation_samples": len(validation), "threshold_policy": "Forests: 99th percentile of separate nominal validation scores. Solar band: 0.1th and 99.9th percentiles of sunlit nominal solar level, widened by BAND_MARGIN (0.25 scaled units); its channel_thresholds entry is unused", "decision_rule": "A sample is flagged by the global model, a channel model or the solar band (solar masked during eclipse), or by the frozen-sensor check (bus temperature unchanged for 30 samples). Status: anomaly if at least 60% of the last 10 samples are flagged; otherwise unknown if a channel has no readings in at least half of the last 10 samples; otherwise nominal.", "trained_utc": datetime.now(timezone.utc).isoformat(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "limits": "Toy simulator, no operational validity; anomaly score is not probability"})
     (MODEL_DIR / "aurora_model_card.json").write_text(json.dumps(card, indent=2))
     print("Saved", path)
 

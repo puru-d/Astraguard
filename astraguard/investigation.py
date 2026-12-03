@@ -6,12 +6,14 @@ import time
 from .schemas import Hypothesis, InvestigationPlan
 from .knowledge import search
 from .safety import validate_plan
+from .simulator import ENVELOPE, outside_envelope
 
 PROMPT = """You are AstraGuard's investigator for a FICTIONAL Aurora-1 simulator.
 Diagnose using observed evidence only. Hidden fault names/seeds/expected answers are unavailable.
 Retrieve relevant synthetic procedures; their NASA URLs are background references, not real flight command authority.
 Compare array_deployment, attitude_misalignment, payload_overload, normal and unknown hypotheses.
 Normal eclipse is not itself a fault. Low battery or generation alone does not establish a root cause.
+Bus temperature or battery voltage outside the simulator envelope, and frozen sensor readings, have no validated recovery in this prototype: output unknown, no actions and escalation_required=true.
 Use current telemetry and trends, retrieve applicable procedure sections and preview candidate actions when evidence permits.
 If diagnostic sensors are missing or evidence is insufficient, output unknown, no actions and escalation_required=true.
 Never execute commands. The only supported candidate actions are reduce_payload and safe_sun_pointing.
@@ -40,7 +42,7 @@ class Tools:
         def result():
             rows = self.sim.history(window_s)
             summaries = {}
-            for key in ("solar_input_w", "battery_soc_pct", "sun_angle_deg", "attitude_error_deg", "solar_array_position_pct", "payload_power_w"):
+            for key in ("solar_input_w", "battery_soc_pct", "sun_angle_deg", "attitude_error_deg", "solar_array_position_pct", "payload_power_w", "bus_temperature_c", "battery_voltage_v"):
                 values = [r[key] for r in rows if r[key] is not None]
                 summaries[key] = {"first": values[0], "last": values[-1], "min": min(values), "max": max(values), "valid_samples": len(values), "missing_samples": len(rows)-len(values)} if values else {"valid_samples": 0, "missing_samples": len(rows)}
             return {"window_s": len(rows), "channels": summaries}
@@ -65,16 +67,29 @@ class Tools:
             return self.sim.preview(actions)
         return self.call("preview_recovery", {"actions": actions}, result)
 
+def _frozen_temperature(recent):
+    # Temperature flat while solar input moves over the same window indicates a stuck sensor.
+    t, s = recent["bus_temperature_c"], recent["solar_input_w"]
+    return t["valid_samples"] >= 10 and s["valid_samples"] >= 10 and t["max"] - t["min"] < 1e-6 and s["max"] - s["min"] > 0.01
+
 def rules_plan(tools):
     r = tools.telemetry()
     tools.trends()
-    missing = [k for k in ("sun_angle_deg", "attitude_error_deg", "solar_array_position_pct", "payload_power_w") if r.get(k) is None]
+    recent = tools.trends(30)["channels"]
+    missing = [k for k in ("sun_angle_deg", "attitude_error_deg", "solar_array_position_pct", "payload_power_w", "bus_temperature_c", "battery_voltage_v") if r.get(k) is None]
     cause, actions, query = "normal", [], "Normal mission monitoring eclipse verification"
     evidence = [f"Illumination: {r['illumination']}; solar generation: {r['solar_input_w']:.1f} W"]
     if missing:
         cause, query = "unknown", "Ambiguous missing diagnostic evidence escalation"
-    elif r["battery_soc_pct"] < 25 or r["bus_temperature_c"] > 45:
-        cause, query = "unknown", "Battery protection escalation outside operating limits"
+    elif _frozen_temperature(recent):
+        cause, query = "unknown", "Frozen temperature sensor escalation stuck reading no validated recovery"
+        evidence.append("Bus temperature constant over 30 s while solar input varies")
+    elif r["battery_soc_pct"] < 25 or outside_envelope("bus_temperature_c", r["bus_temperature_c"]) or outside_envelope("battery_voltage_v", r["battery_voltage_v"]):
+        cause, query = "unknown", "Battery and thermal protection escalation outside operating limits"
+        if outside_envelope("bus_temperature_c", r["bus_temperature_c"]):
+            evidence.append(f"Bus temperature {r['bus_temperature_c']:.1f} C outside {ENVELOPE['bus_temperature_c'][0]:.0f}-{ENVELOPE['bus_temperature_c'][1]:.0f} C")
+        if outside_envelope("battery_voltage_v", r["battery_voltage_v"]):
+            evidence.append(f"Battery voltage {r['battery_voltage_v']:.2f} V outside {ENVELOPE['battery_voltage_v'][0]:.0f}-{ENVELOPE['battery_voltage_v'][1]:.0f} V")
     elif r["illumination"] == "eclipse":
         query = "Normal eclipse verification monitor battery SOC"
     elif r["solar_input_w"] < 800 and r["solar_array_position_pct"] < 85 and r["attitude_error_deg"] < 8:
