@@ -18,9 +18,6 @@ def corpus():
 @lru_cache(maxsize=1)
 def index():
     chunks = [json.loads(line) for line in (DIRECTORY/'chunks.jsonl').read_text().splitlines()]
-    return build_index(chunks)
-
-def build_index(chunks):
     inventory_pages={(c['document_id'],c.get('page')) for c in chunks
         if c['document_id']=='NASA-SOA-2026' and 'Company' in c['text'] and
         ('Products' in c['text'] or 'Headquarters' in c['text'])}
@@ -33,10 +30,7 @@ def build_index(chunks):
     return chunks, bm, vectorizer, matrix
 
 def search(query, k=6):
-    return search_index(query, k, index())
-
-def search_index(query, k, retrieval_index):
-    chunks, bm, vectorizer, matrix = retrieval_index
+    chunks, bm, vectorizer, matrix = index()
     k = min(max(k,1),10)
     lexical = bm.get_scores(tokens(query))
     cosine = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
