@@ -1,14 +1,14 @@
 """Primary BIRDS EPS application. Legacy Aurora API remains in legacy_api.py."""
 import json
 import os
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from .config import ROOT
 from .eps_schemas import EPSCreate, AdvanceRequest, InvestigateRequest, DecisionRequest, AcknowledgeRequest
 from .eps_service import EPSIncidentService, Conflict
 from .eps_backend import catalog, MODEL_DIR
-from .eps_knowledge import corpus, search, DIRECTORY, retrieval_status
+from .eps_knowledge import corpus, DIRECTORY, retrieval_status
 from . import eps_library
 from .observability import tracing_status
 from .saved_evaluation import router as saved_evaluation_router
@@ -43,12 +43,8 @@ def recordings(): return catalog()
 def procedures(): return eps_library.documents()
 
 @app.get('/api/knowledge/search')
-def knowledge_search(q:str,method:str | None=None,k:int=Query(6,ge=1,le=10)):
-    return search(q,k=k,method=method)
-
-@app.get('/api/project-procedures/search')
-def project_procedure_search(q:str):
-    return eps_library.search_project_procedures(q)
+def knowledge_search(q:str,method:str | None=None):
+    return eps_library.search_with_project_procedures(q,method)
 
 @app.get('/api/project-procedures/{procedure_id}')
 def project_procedure(procedure_id:str):

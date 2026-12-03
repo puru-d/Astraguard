@@ -49,17 +49,5 @@ $('acknowledge').onclick=()=>{
  const id=incident.id,request={plan_id:incident.investigation.plan_id,state_version:incident.state_version,reviewer};
  return task(async()=>{render(await api(`/api/incidents/${id}/acknowledge`,request));await history();});
 };
-$('approve').onclick=()=>decide('approve');$('reject').onclick=()=>decide('reject');$('search').onclick=()=>task(async()=>{
- const query=$('knowledge-query').value,method=$('retrieval-method').value;
- const corpusParams=new URLSearchParams({q:query,k:'10'});
- if(method)corpusParams.set('method',method);
- const projectParams=new URLSearchParams({q:query});
- const [chunks,procedures]=await Promise.all([
-  api('/api/knowledge/search?'+corpusParams),
-  api('/api/project-procedures/search?'+projectParams)
- ]);
- $('search-results').innerHTML=chunks.map(citation).join('')||'<p class="muted">No EPS corpus chunks matched.</p>';
- $('project-search-results').innerHTML=procedures.map(citation).join('')||'<p class="muted">No project procedures matched.</p>';
- $('knowledge-results').hidden=false;
-});
+$('approve').onclick=()=>decide('approve');$('reject').onclick=()=>decide('reject');$('search').onclick=()=>task(async()=>{$('search-results').innerHTML=(await api('/api/knowledge/search?q='+encodeURIComponent($('knowledge-query').value)+($('retrieval-method').value?'&method='+encodeURIComponent($('retrieval-method').value):''))).map(citation).join('');});
 (async()=>{try{const health=await api('/api/health');connected=health.status==='ok';$('connection').textContent='EPS runtime connected';$('retrieval-status').textContent=health.retrieval?`Investigation default: ${health.retrieval.configured_method}. Embedding index: ${health.retrieval.embeddings.ready?'ready':'not built'}. This selector applies to the EPS corpus. Project procedures use keyword search.`:'Retrieval settings load after the server restarts.';if(!health.detector_available||!health.corpus_available)message('notice','Setup incomplete: run scripts.prepare_eps and scripts.build_eps_corpus.');else if(!health.llm_configured)message('notice','Deterministic mode is ready. Configure OPENAI_API_KEY locally for OpenAI investigations.');const [rs,docs,results]=await Promise.all([api('/api/recordings'),api('/api/procedures'),api('/api/results')]);recordings=rs;sources();$('procedure-list').innerHTML=docs.map(d=>`<details class="procedure-item"><summary>${esc(d.title)} · ${esc(d.kind)}</summary><p>${esc(d.text||d.scope||'Contributed engineering notes')}</p><small>${esc(d.id)} · ${esc(d.revision)}${d.pages?' · '+d.pages+' pages':''}</small>${d.file?'<p><a href="/api/references/'+encodeURIComponent(d.id)+'" target="_blank">Open cached PDF ↗</a></p>':d.kind==='project_procedure'?'<p><a href="'+esc(d.source_url)+'" target="_blank" rel="noreferrer">Open procedure ↗</a></p>':''}</details>`).join('');benchmarks(results);await history();}catch(e){message('error',e.message);$('connection').textContent='Runtime unavailable';}controls();})();
