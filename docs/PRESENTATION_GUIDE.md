@@ -4,7 +4,7 @@ This guide describes the current BIRDS EPS application and semantic retrieval. T
 
 ## Course requirements
 
-The [final presentation guidelines](../Capstone%20Project%20Presentation%20Guidelines.pdf) specify **ten minutes for presentation and demo, followed by five minutes of Q&A**. All team members must attend and be ready to answer questions about their work. Final submission is due **3 December 2026**: report, slides, demo recording and source code; a deployment link is optional. Keep a backup recording. There is no mandatory report/slide template.
+The course presentation guidelines specify **ten minutes for presentation and demo, followed by five minutes of Q&A**. All team members must attend and be ready to answer questions about their work. Final submission is due **3 December 2026**: report, slides, demo recording and source code; a deployment link is optional. Keep a backup recording. There is no mandatory report/slide template. The original course handouts are kept outside this cleaned repository.
 
 The four equally weighted categories are presentation/communication, scope/impact, AI/ML technical depth/evaluation, and system engineering/deployment. The project should demonstrate measured work in each category rather than substitute architecture labels for evidence.
 
@@ -76,16 +76,16 @@ The original eleven retrieval probes were wiring checks. The 52-query comparison
 
 ## Final submission checklist
 
-The following are required handoff tasks, not claims that final course artifacts have already been produced:
+The team is preparing the final report and slides outside the repository and will add them when ready. Final presentation files, the separate learning guide and the demo recording are currently excluded from this checkout. Use [the existing pipeline walkthrough](PIPELINE_WALKTHROUGH.md) to rehearse code connections:
 
-- [ ] Final report describing current EPS implementation, source attribution, assumptions, experiments, failures and team contributions.
-- [ ] Final slides fitting ten minutes, with matching metric definitions and a clearly labeled architecture diagram.
+- [ ] Add the team's final report describing current EPS implementation, source attribution, assumptions, experiments, failures and contribution credit.
+- [ ] Add the team's final slides, with timing rehearsed and metric definitions matching the report.
 - [ ] Current working-application demo recording and a playable local backup.
 - [ ] Source-code repository/commit shared with colleagues, tested from a fresh environment, without credentials.
 - [ ] All members rehearse their actual contributions and the basic data → features → score → evidence → query → plan connection.
 - [ ] Optional deployment link, clearly labeled if it shows only recorded artifacts.
 
-Source for timing, submission date and rubric: [Capstone Project Presentation Guidelines.pdf](../Capstone%20Project%20Presentation%20Guidelines.pdf). Professor feedback remains in `T05_Feedback.pdf`; [PROJECT_REVIEW.md](../PROJECT_REVIEW.md) records the original review.
+The timing, submission date and rubric above were transcribed from the course presentation guidelines before repository cleanup. The original handouts, professor feedback, planning review and midterm assets have been removed from this checkout; they remain available in Git history. See [the submission review](SUBMISSION_REVIEW.md) for the implemented evidence and remaining handoff work.
 
 ## Human-in-the-loop demonstration
 

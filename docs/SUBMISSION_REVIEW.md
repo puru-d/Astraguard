@@ -88,19 +88,21 @@ claim that an image has been built or deployed.
 ## Outstanding submission artifacts
 
 The course requires a final report, slides, demo recording and source; deployment
-is optional. On 3 December, Puru confirmed the **final report, slides and backup
-demo recording are still pending**. The midterm material is not a substitute.
-The code alone is not the complete submission.
+is optional. The team is preparing the final report and presentation outside the
+repository and will add them when ready. These files, the separate learning
+walkthrough and the demo recording are currently excluded from the cleaned
+checkout. **Adding the final submission files, recording the current demo and
+team rehearsal remain pending.** The existing [pipeline walkthrough](PIPELINE_WALKTHROUGH.md)
+still explains the code connections. Removed midterm/planning assets remain in
+Git history and are not needed to run the application.
 
-The next work should package the existing evidence, rather than add an untested
-model or broaden the domain:
+The remaining work should review and rehearse the existing evidence, rather than
+add an untested model or broaden the domain:
 
-1. Write the final report around the operator problem, data/split, causal model,
-   retrieval comparison, bounded investigation, policy/human review and separate
-   evaluations. Include failure analysis, limitations and contribution credit.
-2. Prepare slides for ten minutes including the demo, followed by five minutes
-   of Q&A. Use the [presentation guide](PRESENTATION_GUIDE.md) and include the
-   saved baseline comparison honestly.
+1. Add and review the team's final report with the actual contributors and confirm their
+   individual speaking roles. Do not infer individual ownership from filenames.
+2. Add and rehearse the slides for ten minutes including the demo, followed by five
+   minutes of Q&A. Keep the saved comparison's protocol and limitations visible.
 3. Record a complete replay → investigation → cited plan → human decision →
    simulated mitigation flow, plus an ambiguous/escalation example. Show the
    read-only saved report. Keep a local backup; check that no credentials appear.

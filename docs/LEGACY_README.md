@@ -6,15 +6,14 @@ A working local spacecraft anomaly-response lab with trained anomaly detectors, 
 
 ## Start here
 
-For teammates cloning the shared repository, install Git LFS first so the original recordings and submission archive download correctly:
+This is the historical Aurora guide. The current EPS setup is in the root README. Old presentation recordings and submission archives have been removed from the current checkout and remain in Git history. Git LFS is not required for the current application files:
 
 ```sh
-git lfs install
 git clone https://github.com/puru-d/Astraguard.git
 cd Astraguard
 ```
 
-Then follow **Fresh setup** below, copy `.env.example` to `.env`, and add your own API key locally. The repository excludes `.env`, the virtual environment, runtime databases, caches, and nested Git metadata. Downloaded telemetry, saved models, experiment results, and original project documents are included.
+Then follow **Fresh setup** below, copy `.env.example` to `.env`, and add your own API key locally. The repository excludes `.env`, the virtual environment, runtime databases, caches, and nested Git metadata. Downloaded telemetry, saved models and experiment results are included.
 
 The project virtual environment and trained artifacts already exist on this Mac:
 
@@ -119,7 +118,7 @@ The benchmark generator reuses its existing frozen manifest. Its SHA256 is check
 - `astraguard/api.py`, `web/`: backend routes and connected web interface.
 - `benchmarks/`, `scripts/evaluate.py`, `reports/`: scenario truth, scoring and measured artifacts.
 - `docs/SIMULATOR.md`, `docs/EVALUATION.md`, `docs/PRESENTATION_GUIDE.md`: assumptions, protocol and explanation.
-- `PROJECT_REVIEW.md`: original document audit and two-week delivery plan.
+- Original planning reviews and midterm documents: available in Git history, removed from the current checkout.
 
 ## Deployment
 

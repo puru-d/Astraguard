@@ -2,13 +2,11 @@
 
 ## Fresh checkout
 
-Use Python 3.13 and Git LFS. The repository includes the current EPS model, processed BIRDS data, source workbooks, NASA PDFs and semantic index. A first launch does not require retraining or downloading the corpus.
+Use Python 3.13. The repository includes the current EPS model, processed BIRDS data, source workbooks, NASA PDFs and semantic index. A first launch does not require retraining or downloading the corpus. Git LFS is only needed if large recordings or archives are added later; the current application files do not require it.
 
 ```bash
-git lfs install
 git clone https://github.com/puru-d/Astraguard.git
 cd Astraguard
-git lfs pull
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock.txt
 .venv/bin/python -m pip install --no-build-isolation --no-deps -e .

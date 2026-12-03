@@ -8,13 +8,11 @@ For the final evidence-to-requirements mapping, remaining deliverables and offli
 
 ## Start from a fresh clone
 
-Python **3.13** is the verified runtime; the system's default `python3` may be older. Git LFS is needed for the original presentation recordings and submission archive. The commands below target macOS/Linux.
+Python **3.13** is the verified runtime; the system's default `python3` may be older. The commands below target macOS/Linux. The current application files do not require Git LFS; install it if large recordings or archives are added later.
 
 ```bash
-git lfs install
 git clone https://github.com/puru-d/Astraguard.git
 cd Astraguard
-git lfs pull
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock.txt
 .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
@@ -104,7 +102,7 @@ Twenty clean recordings train the EPS model, and fourteen disjoint recordings pr
 
 All command effects are experiment assumptions. Some injected disturbances decay toward a hidden clean recording after an approved response; this is not a validated physical dynamics model. Hardware panel failures are acknowledged as mitigated without restoring readings. Recovery checks recent events and ML flags over the final 180 seconds. No real spacecraft commands are sent, and zero observed policy violations is not a safety guarantee.
 
-See [evaluation definitions](docs/EVALUATION.md), [verification evidence](docs/EPS_VALIDATION.md), and [current status / remaining work](IMPLEMENTATION_STATUS.md).
+See [evaluation definitions](docs/EVALUATION.md), [verification evidence](docs/EPS_VALIDATION.md), and [current status / remaining work](docs/SUBMISSION_REVIEW.md).
 
 ## Reproduce or extend
 
@@ -131,6 +129,8 @@ For six genuine OpenAI smoke trials with a simulated evaluation operator:
 This uses API credits and overwrites `reports/eps_live_trials.json`; archive earlier live-trial files first. If code, prompts or retrieval change, do not present previous live results as a fresh evaluation of the new version.
 
 ## Documentation and repository map
+
+The repository currently contains the application, supporting technical documentation and saved evaluation evidence. Final course report and presentation files are being prepared by the team and will be added when ready. The separate learning walkthrough and final demo recording are not included in this checkout. For learning the pipeline now, start with the [code walkthrough](docs/PIPELINE_WALKTHROUGH.md).
 
 | Guide / area | Contents |
 |---|---|
