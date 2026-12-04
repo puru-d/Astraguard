@@ -88,22 +88,23 @@ claim that an image has been built or deployed.
 ## Outstanding submission artifacts
 
 The course requires a final report, slides, demo recording and source; deployment
-is optional. The team is preparing the final report and presentation outside the
-repository and will add them when ready. These files, the separate learning
-walkthrough and the demo recording are currently excluded from the cleaned
-checkout. **Adding the final submission files, recording the current demo and
-team rehearsal remain pending.** The existing [pipeline walkthrough](PIPELINE_WALKTHROUGH.md)
-still explains the code connections. Removed midterm/planning assets remain in
-Git history and are not needed to run the application.
+is optional. The team's [final report](../T05_AstraGuard_Project_Report.pdf),
+[presentation](../T05_AstraGuard_Presentation.pptx) and
+[demo recording](../T05_AstraGuard_Demo_Recording.mp4) are now included.
+The separate Word learning guide remains outside this checkout; the existing
+[pipeline walkthrough](PIPELINE_WALKTHROUGH.md) explains the code connections.
+**Final content review, team rehearsal and backup playback still need confirmation.**
+Removed midterm/planning assets remain in Git history and are not needed to run
+the application.
 
 The remaining work should review and rehearse the existing evidence, rather than
 add an untested model or broaden the domain:
 
-1. Add and review the team's final report with the actual contributors and confirm their
+1. Review the team's final report with the actual contributors and confirm their
    individual speaking roles. Do not infer individual ownership from filenames.
-2. Add and rehearse the slides for ten minutes including the demo, followed by five
+2. Rehearse the slides for ten minutes including the demo, followed by five
    minutes of Q&A. Keep the saved comparison's protocol and limitations visible.
-3. Record a complete replay → investigation → cited plan → human decision →
+3. Confirm the submitted recording covers replay → investigation → cited plan → human decision →
    simulated mitigation flow, plus an ambiguous/escalation example. Show the
    read-only saved report. Keep a local backup; check that no credentials appear.
 4. Rehearse with every teammate. Each person should explain their contribution,

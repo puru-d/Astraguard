@@ -76,11 +76,12 @@ The original eleven retrieval probes were wiring checks. The 52-query comparison
 
 ## Final submission checklist
 
-The team is preparing the final report and slides outside the repository and will add them when ready. Final presentation files, the separate learning guide and the demo recording are currently excluded from this checkout. Use [the existing pipeline walkthrough](PIPELINE_WALKTHROUGH.md) to rehearse code connections:
+The team's [final report](../T05_AstraGuard_Project_Report.pdf), [slides](../T05_AstraGuard_Presentation.pptx) and [demo recording](../T05_AstraGuard_Demo_Recording.mp4) are now included. Use [the existing pipeline walkthrough](PIPELINE_WALKTHROUGH.md) to rehearse code connections. File inclusion does not establish that the team has completed rehearsal or a final content review:
 
-- [ ] Add the team's final report describing current EPS implementation, source attribution, assumptions, experiments, failures and contribution credit.
-- [ ] Add the team's final slides, with timing rehearsed and metric definitions matching the report.
-- [ ] Current working-application demo recording and a playable local backup.
+- [x] Include the team's final project report.
+- [x] Include the team's final presentation slides.
+- [x] Include the demo recording.
+- [ ] Confirm final report/slide consistency, presentation timing and a playable local backup.
 - [ ] Source-code repository/commit shared with colleagues, tested from a fresh environment, without credentials.
 - [ ] All members rehearse their actual contributions and the basic data → features → score → evidence → query → plan connection.
 - [ ] Optional deployment link, clearly labeled if it shows only recorded artifacts.

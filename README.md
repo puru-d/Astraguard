@@ -130,7 +130,7 @@ This uses API credits and overwrites `reports/eps_live_trials.json`; archive ear
 
 ## Documentation and repository map
 
-The repository currently contains the application, supporting technical documentation and saved evaluation evidence. Final course report and presentation files are being prepared by the team and will be added when ready. The separate learning walkthrough and final demo recording are not included in this checkout. For learning the pipeline now, start with the [code walkthrough](docs/PIPELINE_WALKTHROUGH.md).
+Final submission files are included: [project report](T05_AstraGuard_Project_Report.pdf), [presentation](T05_AstraGuard_Presentation.pptx), and [demo recording](T05_AstraGuard_Demo_Recording.mp4). The application, supporting technical documentation and saved evaluation evidence remain included. For learning the pipeline, start with the [code walkthrough](docs/PIPELINE_WALKTHROUGH.md). The separate Word learning guide is not included in this checkout.
 
 | Guide / area | Contents |
 |---|---|
